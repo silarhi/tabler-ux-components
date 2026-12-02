@@ -26,6 +26,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - `FileIcon`: a sheet with the file format on a colored label (`.file-icon`), in two sizes and any color.
     - `PhoneInput`: a telephone field with a country picker (`data-bs-toggle="phone-input"`), its start, preferred and
       allowed countries, and a hidden input with the international number.
+- Form options for these components, in the Tabler form themes: `combobox` on a `ChoiceType` rendered as a `<select>`,
+  `dropzone` (`true` or the `Dropzone` props) on a `FileType`, and `phone_input` (`true` or the `PhoneInput` props) on a
+  `TelType`, which then submits the international number.
 
 ## [0.14.0] - 2026-11-27
 
