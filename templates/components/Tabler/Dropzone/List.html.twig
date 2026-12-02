@@ -1,0 +1,13 @@
+{#
+    Dropzone list — the column of file rows (`.dropzone-list`, hidden while empty). tabler.js adds
+    its rows to it, and creates one after the area when the dropzone has none; `aria-live` announces
+    the added files and the errors.
+
+    Usage:
+        <twig:Tabler:Dropzone:List>
+            <twig:Tabler:Dropzone:Item name="invoice.pdf" meta="320 KB" state="success" />
+        </twig:Tabler:Dropzone:List>
+#}
+{% apply trim %}
+<div {{ attributes.defaults({class: 'dropzone-list', 'aria-live': 'polite'}) }}>{## The `Dropzone:Item` rows. #}{%- block content %}{% endblock -%}</div>
+{% endapply ~%}

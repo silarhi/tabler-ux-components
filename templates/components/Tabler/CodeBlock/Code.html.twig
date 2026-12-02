@@ -1,0 +1,43 @@
+{#
+    CodeBlock code — the `<pre><code>` of a <twig:Tabler:CodeBlock>. With `lines`, every line of
+    `code` goes in a `.code-line`, which `numbered` blocks number and `highlight` highlights.
+
+    Usage:
+        <twig:Tabler:CodeBlock:Code id="install" code="composer require silarhi/tabler-ux-components" />
+        <twig:Tabler:CodeBlock:Code code="{{ source }}" lines highlight="{{ [2] }}" />
+
+    The tag content replaces `code`, e.g. the output of a highlighter (already safe markup), or
+    CodeBlock:Line elements, one per line, separated by nothing but a line break:
+        <twig:Tabler:CodeBlock:Code id="config-code">{{ highlighted }}</twig:Tabler:CodeBlock:Code>
+
+    Props:
+      code       — the code, escaped; trailing line breaks are dropped
+      lines      — wrap every line in a `.code-line` (CodeBlock:Line)
+      highlight  — numbers of the lines to highlight, from 1, with `lines`
+#}
+{% apply trim %}
+{% props
+    ## string|null The code, escaped; trailing line breaks are dropped.
+    code = null,
+    ## bool Whether to wrap every line in a `.code-line`, for line numbers and highlighting.
+    lines = false,
+    ## list<int> The numbers of the lines to highlight, from 1, with `lines` (`code-line-highlight`).
+    highlight = [],
+%}
+
+<pre {{ attributes }}><code>
+    {%- if code is not null and lines -%}
+        {%- for line in code|replace({'\r\n': '\n'})|trim('\n', 'right')|split('\n') -%}
+            {#- Inline, not CodeBlock:Line: a component ends with a line break, which a <pre> would show -#}
+            {%- if not loop.first %}{{ '\n' }}{% endif -%}
+            <span class="code-line{% if loop.index in highlight %} code-line-highlight{% endif %}">{{ line }}</span>
+        {%- endfor -%}
+    {%- elseif code is not null -%}
+        {{- code|replace({'\r\n': '\n'})|trim('\n', 'right') -}}
+    {%- endif -%}
+    {#- The line break after the last CodeBlock:Line would show as an empty line -#}
+    {%- apply trim -%}
+        {## The code, instead of the `code` prop: a highlighter's markup or `CodeBlock:Line` elements. #}{% block content %}{% endblock %}
+    {%- endapply -%}
+</code></pre>
+{% endapply ~%}

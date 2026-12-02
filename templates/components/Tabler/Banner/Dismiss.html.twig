@@ -1,0 +1,18 @@
+{#
+    Banner dismiss button — the close button of a banner (`data-bs-dismiss="banner"`). tabler.js
+    removes the banner on a click, and remembers it when the banner has a `rememberId`.
+
+    Rendered by the Banner component when its `dismissible` prop is true, or placed directly:
+
+        <twig:Tabler:Banner variant="primary">
+            We have a new pricing page.
+            <twig:Tabler:Banner:Dismiss aria-label="Hide the announcement" />
+        </twig:Tabler:Banner>
+#}
+{% apply trim %}
+<button type="button" {{ attributes.defaults({
+    class: 'btn-close',
+    'data-bs-dismiss': 'banner',
+    'aria-label': 'Close',
+}) }}></button>
+{% endapply ~%}

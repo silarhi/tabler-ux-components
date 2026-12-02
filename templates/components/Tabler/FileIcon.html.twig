@@ -1,0 +1,69 @@
+{#
+    Tabler FileIcon — a sheet of paper with the file format on a colored label (`.file-icon`,
+    Tabler 1.8+), for uploads, attachments and file lists. The format comes from `data-type`;
+    common formats get their color on their own (`pdf` red, `docx` blue, `xlsx` green, `zip` yellow…).
+
+    Usage:
+        <twig:Tabler:FileIcon type="pdf" label="PDF file" />
+        <twig:Tabler:FileIcon type="json" variant="teal" size="lg" />
+        <twig:Tabler:FileIcon />   (a blank sheet)
+
+    An icon is a picture: with `label`, it is an image named by it (role="img", aria-label);
+    without, it is decoration hidden from assistive technology (aria-hidden="true"), for an icon
+    next to the file name.
+
+    Props:
+      type     — the file format shown on the label (`data-type`), up to four characters; unset, a blank sheet
+      variant  — the label color (file-icon-{variant}), which overrides the color of a known format
+      size     — sm | lg (file-icon-sm / file-icon-lg); any other size with `--tblr-file-icon-size`
+      label    — accessible name, e.g. "PDF file"; unset, the icon is hidden from assistive technology
+#}
+{% apply trim %}
+{% props
+    ## string|null The file format shown on the label (`data-type`), up to four characters; unset, a blank sheet.
+    type = null,
+    ## 'primary'|'secondary'|'success'|'danger'|'warning'|'info'|'dark'|'light'|'muted'|'blue'|'azure'|'indigo'|'purple'|'pink'|'red'|'orange'|'yellow'|'lime'|'green'|'teal'|'cyan'|null The label color (`file-icon-{variant}`), which overrides the color of a known format.
+    variant = null,
+    ## 'sm'|'lg'|null The size (`file-icon-sm`, `file-icon-lg`).
+    size = null,
+    ## string|null The accessible name, e.g. "PDF file" (`role="img"`, `aria-label`); unset, the icon is hidden from assistive technology.
+    label = null,
+%}
+
+{% set file_icon = html_cva(
+    base: 'file-icon',
+    variants: {
+        variant: {
+            primary: 'file-icon-primary',
+            secondary: 'file-icon-secondary',
+            success: 'file-icon-success',
+            danger: 'file-icon-danger',
+            warning: 'file-icon-warning',
+            info: 'file-icon-info',
+            dark: 'file-icon-dark',
+            light: 'file-icon-light',
+            muted: 'file-icon-muted',
+            blue: 'file-icon-blue',
+            azure: 'file-icon-azure',
+            indigo: 'file-icon-indigo',
+            purple: 'file-icon-purple',
+            pink: 'file-icon-pink',
+            red: 'file-icon-red',
+            orange: 'file-icon-orange',
+            yellow: 'file-icon-yellow',
+            lime: 'file-icon-lime',
+            green: 'file-icon-green',
+            teal: 'file-icon-teal',
+            cyan: 'file-icon-cyan',
+        },
+        size: {
+            sm: 'file-icon-sm',
+            lg: 'file-icon-lg',
+        },
+    },
+) %}
+
+<span class="{{ file_icon.apply({variant: variant ?? '', size: size ?? ''}, attributes.render('class')) }}"
+    {%- if type is not null %} data-type="{{ type }}"{% endif %}
+    {%- if label is not null %} role="img" aria-label="{{ label }}"{% else %} aria-hidden="true"{% endif %} {{ attributes.without('class') }}></span>
+{% endapply ~%}

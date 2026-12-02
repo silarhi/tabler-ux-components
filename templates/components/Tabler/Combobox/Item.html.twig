@@ -1,0 +1,61 @@
+{#
+    Combobox item — a selectable option of a combobox menu (`.dropdown-item` with `data-bs-value`).
+    tabler.js shows the `.dropdown-item-label`, or the first line of a description, in the toggle
+    once the item is chosen, with the indicator before it.
+
+    Usage:
+        <twig:Tabler:Combobox:Item value="editor" label="Editor" selected />
+        <twig:Tabler:Combobox:Item value="admin" label="Admin" description="Full access to all resources" icon="shield" check />
+
+    The tag content replaces the indicator, the label and the check mark:
+        <twig:Tabler:Combobox:Item value="cut">
+            <span class="dropdown-item-label">Cut</span>
+            <twig:Tabler:Kbd class="ms-auto">ctrl + X</twig:Tabler:Kbd>
+        </twig:Tabler:Combobox:Item>
+
+    Props:
+      value        — the value submitted when the item is selected (data-bs-value)
+      label        — the text (dropdown-item-label)
+      description  — secondary text under the label (dropdown-item-description)
+      icon         — Tabler icon name before the label (dropdown-item-indicator)
+      selected     — selected on load (selected, aria-selected)
+      disabled     — not selectable
+      check        — show a check mark when selected (dropdown-item-check)
+#}
+{% apply trim %}
+{% props
+    ## string The value submitted when the item is selected (`data-bs-value`).
+    value,
+    ## string|null The text (`dropdown-item-label`).
+    label = null,
+    ## string|null Secondary text under the label (`dropdown-item-description`).
+    description = null,
+    ## string|null The Tabler icon name before the label, rendered with `Tabler:Icon` (`dropdown-item-indicator`).
+    icon = null,
+    ## bool Whether the item is selected on load (`selected`, `aria-selected`).
+    selected = false,
+    ## bool Whether the item cannot be selected.
+    disabled = false,
+    ## bool Whether to show a check mark when the item is selected (`dropdown-item-check`).
+    check = false,
+%}
+
+<button type="button" class="{{ html_cva(base: 'dropdown-item', variants: {selected: {true: 'selected', false: ''}}).apply({selected: selected}, attributes.render('class')) }}" data-bs-value="{{ value }}"
+    {%- if selected %} aria-selected="true"{% endif %}
+    {%- if disabled %} disabled{% endif %} {{ attributes.without('class', 'type') }}>
+    {## The item content: the `icon` indicator, the label or the label and the `description`, and the check mark. -#}
+    {%- block content -%}
+        {%- if icon is not null -%}
+            <span class="dropdown-item-indicator"><twig:Tabler:Icon name="{{ icon }}" /></span>
+        {%- endif -%}
+        {%- if description is not null -%}
+            <span class="dropdown-item-content"><span>{{ label }}</span><small class="dropdown-item-description">{{ description }}</small></span>
+        {%- elseif label is not null -%}
+            <span class="dropdown-item-label">{{ label }}</span>
+        {%- endif -%}
+        {%- if check -%}
+            <twig:Tabler:Icon name="check" class="icon dropdown-item-check" />
+        {%- endif -%}
+    {%- endblock -%}
+</button>
+{% endapply ~%}

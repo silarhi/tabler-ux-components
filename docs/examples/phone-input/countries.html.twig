@@ -1,0 +1,8 @@
+<div class="mb-3">
+    <label class="form-label" for="phone-preferred">Preferred countries</label>
+    <twig:Tabler:PhoneInput id="phone-preferred" country="de" preferredCountries="{{ ['de', 'at', 'ch', 'pl'] }}" />
+</div>
+<div>
+    <label class="form-label" for="phone-only">Only some countries</label>
+    <twig:Tabler:PhoneInput id="phone-only" country="fr" onlyCountries="{{ ['fr', 'be', 'ch', 'lu', 'mc'] }}" />
+</div>

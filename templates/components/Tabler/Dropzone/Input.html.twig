@@ -1,0 +1,38 @@
+{#
+    Dropzone input — the real file input of a dropzone (`.dropzone-input`), hidden visually but still
+    focusable. Other attributes (`form`, `capture`, `data-*`…) are forwarded to it.
+
+    Usage:
+        <twig:Tabler:Dropzone:Input name="images[]" multiple accept="image/*" />
+
+    Props:
+      name, id   — the input's name and id
+      multiple   — accept several files
+      accept     — allowed types: `.pdf`, `image/png`, `image/*`
+      required   — the field is required
+      disabled   — the field is disabled
+#}
+{% apply trim %}
+{% props
+    ## string|null The `name` of the input.
+    name = null,
+    ## string|null The `id` of the input.
+    id = null,
+    ## bool Whether to accept several files.
+    multiple = false,
+    ## string|null The allowed types: `.pdf`, `image/png`, `image/*`.
+    accept = null,
+    ## bool Whether the field is required.
+    required = false,
+    ## bool Whether the field is disabled.
+    disabled = false,
+%}
+
+<input type="file" class="{{ html_cva(base: 'dropzone-input').apply({}, attributes.render('class')) }}"
+    {%- if name is not null %} name="{{ name }}"{% endif %}
+    {%- if id is not null %} id="{{ id }}"{% endif %}
+    {%- if accept is not null %} accept="{{ accept }}"{% endif %}
+    {%- if multiple %} multiple{% endif %}
+    {%- if required %} required{% endif %}
+    {%- if disabled %} disabled{% endif %} {{ attributes.without('class', 'type') }}>
+{% endapply ~%}

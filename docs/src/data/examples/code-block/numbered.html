@@ -1,0 +1,13 @@
+<div class="code-block code-block-numbered" >
+                        <div  class="code-block-header"><span  class="code-block-title">share.js</span>
+<button type="button"  class="code-block-copy" aria-label="Copy code" data-bs-toggle="clipboard" data-bs-target="#share-code">
+    <i class="ti ti-copy icon clipboard-label" ></i>
+        <i class="ti ti-check icon clipboard-feedback" ></i>
+</button>
+</div>
+                    <pre  id="share-code"><code><span class="code-line">const button = document.querySelector(&#039;#share&#039;)</span>
+<span class="code-line"></span>
+<span class="code-line code-line-highlight">Clipboard.getOrCreateInstance(button, {</span>
+<span class="code-line code-line-highlight">    text: window.location.href,</span>
+<span class="code-line code-line-highlight">}).copy()</span></code></pre>
+            </div>

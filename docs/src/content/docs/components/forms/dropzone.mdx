@@ -1,0 +1,126 @@
+---
+title: Dropzone
+description: A file field with a large area to drop files on, a list of the chosen files, and optional uploads with a progress bar.
+---
+
+import Example from '../../../../components/Example.astro'
+
+A file field with a large area to drop files on (`.dropzone`). `tabler.js` (`data-bs-toggle="dropzone"`) lists the
+chosen files below, each with its name, its size and a remove button, and checks their type, size and count. No
+extra library is needed: this is Tabler's own plugin, which replaces Dropzone.js. Requires Tabler 1.8+.
+
+<Example name="dropzone/all-in-one" />
+
+The area is a `<label>` around a real `<input type="file">`, so a click opens the file dialog, the keyboard reaches it,
+and the field works without JavaScript. Without `url`, `tabler.js` writes the chosen files back to the input: they go
+with the form, like any file field, and Symfony's `FileType` receives them.
+
+## Multiple files and icon
+
+`multiple` collects several files; without it, a new file replaces the old one. With PHP, end the `name` with `[]`.
+`icon` adds an icon above the title, `hint` a second line:
+
+<Example name="dropzone/multiple" />
+
+## Restrictions
+
+`accept` sets the allowed types, as the native attribute (`.pdf`, `image/png`, `image/*`), `maxSize` the largest file
+size in bytes, and `maxFiles` how many files the dropzone takes. A file that breaks a rule is listed with the reason in
+red, but it is not part of the value. Check the files on the server too.
+
+<Example name="dropzone/restrictions" />
+
+## Disabled
+
+<Example name="dropzone/disabled" />
+
+## Files from the start
+
+`files` renders rows from the start, for example the files already on the server. Each row shows a
+[FileIcon](/components/content/file-icon/) of the extension, the `meta` line, a progress bar while `uploading`, and the
+`meta` in red on an `error`. `tabler.js` does not track these rows: they are not part of the value.
+
+<Example name="dropzone/files" />
+
+## Uploading files
+
+`url` sends each file to that address as soon as it is added, in its own request (`multipart/form-data`, field
+`paramName`, else the input `name`, else `file`), with a progress bar; the input is then kept empty, so the form does not
+send the files a second time. `autoUpload="{{ false }}"` waits for a call to `upload()`. Add a CSRF token or headers in
+the `upload.bs.dropzone` event:
+
+```js
+document.querySelector('.dropzone').addEventListener('upload.bs.dropzone', (event) => {
+    event.formData.append('_token', token)
+})
+```
+
+## Composed
+
+The tag content replaces the area and the list. `Dropzone:Item` rows rendered by the server get a remove button with
+`removable`; wire it yourself, `tabler.js` does not act on these rows:
+
+<Example name="dropzone/composed" />
+
+## Props
+
+| Prop         | Type    | Default                                | Description                                                                 |
+| ------------ | ------- | -------------------------------------- | --------------------------------------------------------------------------- |
+| `name`       | string? | `null`                                 | The `name` of the file input; with `multiple`, end it with `[]` for PHP     |
+| `id`         | string? | `null`                                 | The `id` of the file input                                                  |
+| `multiple`   | bool    | `false`                                | Accepts several files                                                       |
+| `accept`     | string? | `null`                                 | The allowed types: `.pdf`, `image/png`, `image/*`                           |
+| `required`   | bool    | `false`                                | The field is required                                                       |
+| `disabled`   | bool    | `false`                                | Dims the area, which takes no clicks or drops                               |
+| `maxSize`    | int?    | `null`                                 | The largest file size, in bytes (`data-bs-max-size`)                        |
+| `maxFiles`   | int?    | `null`                                 | How many files it takes (`data-bs-max-files`)                               |
+| `url`        | string? | `null`                                 | Uploads each file there as soon as it is added (`data-bs-url`)              |
+| `paramName`  | string? | `null`                                 | Field name of the file in the upload request (`data-bs-param-name`)         |
+| `autoUpload` | bool    | `true`                                 | Uploads as soon as a file is added; `false` waits for `upload()`            |
+| `icon`       | string? | `null`                                 | Tabler icon above the title                                                 |
+| `title`      | string  | `'Drop files here or click to upload'` | Main line of the area, rendered with `Dropzone:Title`                       |
+| `hint`       | string? | `null`                                 | Second line, for the accepted types and size, rendered with `Dropzone:Hint` |
+| `files`      | array   | `[]`                                   | `{name, meta?, type?, state?, progress?}`, each a `Dropzone:Item`           |
+
+Other attributes go to the root `<div class="dropzone">`, such as the `tabler.js` options without a prop:
+`data-bs-headers`, `data-bs-text-remove`, `data-bs-text-too-large`…
+
+### Dropzone:Item
+
+| Prop          | Type    | Default         | Description                                                      |
+| ------------- | ------- | --------------- | ---------------------------------------------------------------- |
+| `name`        | string  |                 | The file name; its extension is the format of the file icon      |
+| `meta`        | string? | `null`          | Small muted line: the size, or a message                         |
+| `type`        | string? | `null`          | The format on the file icon; defaults to the extension of `name` |
+| `state`       | string? | `null`          | `uploading` `success` `error` (`dropzone-item-{state}`)          |
+| `progress`    | int?    | `null`          | Upload percentage, shown as a progress bar                       |
+| `removable`   | bool    | `false`         | Adds a remove button (`dropzone-item-remove`)                    |
+| `removeLabel` | string  | `'Remove file'` | The accessible name of the remove button                         |
+
+### Dropzone:Input
+
+Takes the `name`, `id`, `multiple`, `accept`, `required` and `disabled` props of `Dropzone`. Other attributes go to the
+`<input type="file">`.
+
+## Sub-components
+
+| Component        | Renders                                                                           |
+| ---------------- | --------------------------------------------------------------------------------- |
+| `Dropzone:Area`  | `<label class="dropzone-area">`, around the input, the icon and the text          |
+| `Dropzone:Input` | `<input type="file" class="dropzone-input">`                                      |
+| `Dropzone:Title` | `<span class="dropzone-title">`                                                   |
+| `Dropzone:Hint`  | `<span class="dropzone-hint">`                                                    |
+| `Dropzone:List`  | `<div class="dropzone-list" aria-live="polite">`, where `tabler.js` adds its rows |
+| `Dropzone:Item`  | `<div class="dropzone-item">`: a file row                                         |
+
+## Blocks
+
+| Block     | Default                                                                          |
+| --------- | -------------------------------------------------------------------------------- |
+| `input`   | `Dropzone:Input` with the input props                                            |
+| `icon`    | A `Tabler:Icon` named `icon`, when set                                           |
+| `title`   | `Dropzone:Title` with the `title` prop                                           |
+| `hint`    | `Dropzone:Hint` with the `hint` prop, when set                                   |
+| `area`    | `Dropzone:Area` with `input`, `icon`, `title` and `hint`                         |
+| `files`   | `Dropzone:List` with a `Dropzone:Item` per entry of `files`, when there are some |
+| `content` | `area` and `files`: replace it to compose                                        |

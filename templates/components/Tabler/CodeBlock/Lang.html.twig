@@ -1,0 +1,10 @@
+{#
+    CodeBlock language — the language label in the header, in small capitals and pushed to the end
+    (`.code-block-lang`).
+
+    Usage:
+        <twig:Tabler:CodeBlock:Lang>JavaScript</twig:Tabler:CodeBlock:Lang>
+#}
+{% apply trim %}
+<span {{ attributes.defaults({class: 'code-block-lang'}) }}>{## The language. #}{%- block content %}{% endblock -%}</span>
+{% endapply ~%}

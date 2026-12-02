@@ -1,0 +1,118 @@
+{#
+    Tabler Dropzone — a file field with a large area to drop files on, and the list of the chosen
+    files below (`.dropzone`, Tabler 1.8+). tabler.js (`data-bs-toggle="dropzone"`) checks the type,
+    size and count of the files and lists them; without `url`, it writes them back to the input, so
+    they go with the form, and with `url` it uploads each one with a progress bar. The area is a
+    <label> around a real file input, so it works with the keyboard and without JavaScript.
+
+    All-in-one:
+        <twig:Tabler:Dropzone name="attachment" />
+        <twig:Tabler:Dropzone name="images[]" multiple accept="image/*" maxSize="2097152" maxFiles="3" icon="cloud-upload" hint="Up to 3 images, 2 MB each" />
+        <twig:Tabler:Dropzone name="files" multiple files="{{ [{name: 'report.pdf', meta: '3.4 MB', state: 'success'}] }}" />
+
+    Composed:
+        <twig:Tabler:Dropzone url="/api/upload">
+            <twig:Tabler:Dropzone:Area>
+                <twig:Tabler:Dropzone:Input name="files" multiple />
+                <twig:Tabler:Dropzone:Title>Drop files here</twig:Tabler:Dropzone:Title>
+            </twig:Tabler:Dropzone:Area>
+            <twig:Tabler:Dropzone:List>
+                <twig:Tabler:Dropzone:Item name="invoice.pdf" meta="320 KB" state="success" />
+            </twig:Tabler:Dropzone:List>
+        </twig:Tabler:Dropzone>
+
+    Props:
+      name        — name of the file input; with `multiple`, end it with [] for PHP (Symfony's FileType does)
+      id          — id of the file input
+      multiple    — accept several files; without, a new file replaces the old one
+      accept      — allowed types, as the native attribute: `.pdf`, `image/png`, `image/*`
+      required    — the field is required
+      disabled    — the area is dimmed and takes no clicks or drops
+      maxSize     — largest file size, in bytes (data-bs-max-size)
+      maxFiles    — how many files it takes (data-bs-max-files)
+      url         — address each file is uploaded to as soon as it is added (data-bs-url); unset, the
+                    files go with the form
+      paramName   — field name of the file in the upload request (data-bs-param-name)
+      autoUpload  — upload as soon as a file is added (default true); false waits for `upload()`
+      icon        — Tabler icon name above the title
+      title       — main line of the area (Dropzone:Title); mirrored by the `title` block
+      hint        — second line, for the accepted types and size (Dropzone:Hint); mirrored by the `hint` block
+      files       — rows to show from the start, e.g. files already on the server: list of
+                    {name, meta?, type?, state?, progress?} (Dropzone:Item); tabler.js does not track them
+#}
+{% apply trim %}
+{% props
+    ## string|null The `name` of the file input; with `multiple`, end it with `[]` for PHP.
+    name = null,
+    ## string|null The `id` of the file input.
+    id = null,
+    ## bool Whether to accept several files; without, a new file replaces the old one.
+    multiple = false,
+    ## string|null The allowed types, as the native `accept` attribute: `.pdf`, `image/png`, `image/*`.
+    accept = null,
+    ## bool Whether the field is required.
+    required = false,
+    ## bool Whether the field is disabled: the area is dimmed and takes no clicks or drops.
+    disabled = false,
+    ## int|null The largest file size, in bytes (`data-bs-max-size`).
+    maxSize = null,
+    ## int|null How many files the dropzone takes (`data-bs-max-files`).
+    maxFiles = null,
+    ## string|null The address each file is uploaded to as soon as it is added (`data-bs-url`); unset, the files go with the form.
+    url = null,
+    ## string|null The field name of the file in the upload request (`data-bs-param-name`); defaults to the input `name`.
+    paramName = null,
+    ## bool Whether to upload a file as soon as it is added; `false` waits for `upload()` (`data-bs-auto-upload`).
+    autoUpload = true,
+    ## string|null The Tabler icon name above the title, rendered with `Tabler:Icon`.
+    icon = null,
+    ## string The main line of the area, rendered with `Dropzone:Title`.
+    title = 'Drop files here or click to upload',
+    ## string|null The second line of the area, for the accepted types and size, rendered with `Dropzone:Hint`.
+    hint = null,
+    ## list<array<string,mixed>> The rows shown from the start: `{name, meta?, type?, state?, progress?}`, each rendered with `Dropzone:Item`.
+    files = [],
+%}
+
+{# Captured blocks are already escaped and marked safe: print them as is, never through |raw, and never joined with ~ #}
+{% set input_html %}{## The file input: `Dropzone:Input` with the input props. #}{% block input %}
+    <twig:Tabler:Dropzone:Input name="{{ name }}" id="{{ id }}" multiple="{{ multiple }}" accept="{{ accept }}" required="{{ required }}" disabled="{{ disabled }}" />
+{% endblock %}{% endset %}
+
+{% set icon_html %}{## The icon: a `Tabler:Icon` named `icon`, when set. #}{% block icon %}
+    {%- if icon is not null -%}<twig:Tabler:Icon name="{{ icon }}" class="icon" />{%- endif -%}
+{% endblock %}{% endset %}
+
+{% set title_html %}{## The title: `Dropzone:Title` with the `title` prop. #}{% block title %}
+    <twig:Tabler:Dropzone:Title>{{ title }}</twig:Tabler:Dropzone:Title>
+{% endblock %}{% endset %}
+
+{% set hint_html %}{## The hint: `Dropzone:Hint` with the `hint` prop, when set. #}{% block hint %}
+    {%- if hint is not null -%}<twig:Tabler:Dropzone:Hint>{{ hint }}</twig:Tabler:Dropzone:Hint>{%- endif -%}
+{% endblock %}{% endset %}
+
+<div class="{{ html_cva(base: 'dropzone').apply({}, attributes.render('class')) }}" data-bs-toggle="dropzone"
+    {%- if maxSize is not null %} data-bs-max-size="{{ maxSize }}"{% endif %}
+    {%- if maxFiles is not null %} data-bs-max-files="{{ maxFiles }}"{% endif %}
+    {%- if url is not null %} data-bs-url="{{ url }}"{% endif %}
+    {%- if paramName is not null %} data-bs-param-name="{{ paramName }}"{% endif %}
+    {%- if not autoUpload %} data-bs-auto-upload="false"{% endif %} {{ attributes.without('class') }}>
+    {## The whole dropzone content: `area` and `files`; replace it to compose freely. -#}
+    {% block content %}
+        {## The drop area: `Dropzone:Area` with `input`, `icon`, `title` and `hint`. -#}
+        {% block area %}
+            <twig:Tabler:Dropzone:Area>{{ input_html }}{{ icon_html }}{{ title_html }}{{ hint_html }}</twig:Tabler:Dropzone:Area>
+        {% endblock %}
+        {## The file list: `Dropzone:List` with a `Dropzone:Item` per entry of `files`, when there are some; tabler.js adds its own list otherwise. -#}
+        {% block files %}
+            {%- if files is not empty -%}
+                <twig:Tabler:Dropzone:List>
+                    {%- for file in files -%}
+                        <twig:Tabler:Dropzone:Item name="{{ file.name }}" meta="{{ file.meta ?? null }}" type="{{ file.type ?? null }}" state="{{ file.state ?? null }}" progress="{{ file.progress ?? null }}" />
+                    {%- endfor -%}
+                </twig:Tabler:Dropzone:List>
+            {%- endif -%}
+        {% endblock %}
+    {% endblock %}
+</div>
+{% endapply ~%}
