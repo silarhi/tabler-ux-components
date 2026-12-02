@@ -86,7 +86,7 @@
                 {%- endif -%}
             {% endblock %}
         {% endset %}
-        {%- if header_html|trim -%}{{ header_html }}{%- else -%}{{ copy_html }}{%- endif -%}
+        {%- if header_html|trim is not empty -%}{{ header_html }}{%- else -%}{{ copy_html }}{%- endif -%}
         {## The code: `CodeBlock:Code` with the `code` prop, its lines numbered or highlighted. -#}
         {% block code %}
             <twig:Tabler:CodeBlock:Code id="{{ id }}" code="{{ code }}" lines="{{ numbered or highlight is not empty }}" highlight="{{ highlight }}" />

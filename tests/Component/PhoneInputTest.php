@@ -51,8 +51,8 @@ final class PhoneInputTest extends ComponentTestCase
     public function testMergesAttributes(): void
     {
         self::assertHtmlSame(
-            '<input type="tel" class="form-control is-invalid" data-bs-toggle="phone-input" data-bs-country="fr" required autocomplete="tel-national">',
-            $this->renderComponent('<twig:Tabler:PhoneInput country="fr" class="is-invalid" type="text" required autocomplete="tel-national" />'),
+            '<input type="tel" class="form-control is-invalid" data-bs-toggle="phone-input" data-bs-country="fr" form="profile" autocomplete="tel-national">',
+            $this->renderComponent('<twig:Tabler:PhoneInput country="fr" class="is-invalid" type="text" form="profile" autocomplete="tel-national" />'),
         );
     }
 }
