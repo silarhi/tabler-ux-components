@@ -9,6 +9,9 @@
       stepper                      — number and integer fields: the input in a NumberInput
       choice_style, choice_icon    — expanded choices: a SegmentedControl or a Selectgroup
       switch                       — checkboxes: a toggle switch (Bootstrap's checkbox-switch)
+      dropzone                     — file fields: a Dropzone (Tabler 1.8+)
+    The `combobox` (choices) and `phone_input` (telephone fields) options only add data attributes to the
+    field, so they need no block.
 #}
 
 {# Widgets #}
@@ -49,6 +52,42 @@
         {%- block input %}{{ tabler_widget_html }}{% endblock -%}
     {%- endcomponent -%}
 {%- endblock tabler_number_input %}
+
+{%- block file_widget -%}
+    {%- if (tabler_dropzone ?? null) is not null -%}
+        {{- block('tabler_dropzone_widget') -}}
+    {%- else -%}
+        {{- block('form_widget_simple') -}}
+    {%- endif -%}
+{%- endblock file_widget %}
+
+{#- A file field in a Dropzone; its texts are translated out here: the blocks of a component cannot reach this theme's blocks -#}
+{%- block tabler_dropzone_widget -%}
+    {%- set tabler_props = tabler_dropzone -%}
+    {%- for tabler_text in ['title', 'hint'] -%}
+        {%- if tabler_props[tabler_text] is defined and translation_domain is not same as(false) -%}
+            {%- set tabler_props = tabler_props|merge({(tabler_text): tabler_props[tabler_text]|trans({}, translation_domain)}) -%}
+        {%- endif -%}
+    {%- endfor -%}
+    {%- set tabler_input_attr = attr -%}
+    {%- if not valid -%}
+        {%- set tabler_input_attr = tabler_input_attr|merge({class: (tabler_input_attr.class|default('') ~ ' is-invalid')|trim}) -%}
+    {%- endif -%}
+    {%- if help is not empty -%}
+        {%- set tabler_input_attr = {'aria-describedby': id ~ '_help'}|merge(tabler_input_attr) -%}
+    {%- endif -%}
+    {#- FileType sets `multiple` as an attribute -#}
+    {%- set tabler_input_props = tabler_input_attr|merge({
+        name: full_name,
+        id: id,
+        multiple: tabler_input_attr.multiple is defined,
+        required: required,
+        disabled: disabled,
+    }) -%}
+    {%- component 'Tabler:Dropzone' with tabler_props -%}
+        {%- block input %}{{ component('Tabler:Dropzone:Input', tabler_input_props) }}{% endblock -%}
+    {%- endcomponent -%}
+{%- endblock tabler_dropzone_widget %}
 
 {%- block choice_widget_expanded -%}
     {%- if tabler_choice_style|default(null) == 'segmented' -%}

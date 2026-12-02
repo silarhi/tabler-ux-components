@@ -50,9 +50,9 @@ content replaces its label: wrap the label in `.dropdown-item-label` and a marke
 
 A `<select>` with `data-bs-toggle="combobox"` becomes a combobox too: `tabler.js` builds the toggle and the menu from
 its options, adds a search field (`data-bs-search="false"` to remove it), and keeps the `<select>` in the page with its
-value. With Symfony Form, set the attribute on a `ChoiceType`:
-`'attr' => ['data-bs-toggle' => 'combobox', 'data-placeholder' => 'Pick a fruit']`. A `multiple` select shows its picks
-as tags, and `data-custom-properties` on an `<option>` adds a flag or an avatar.
+value. A `multiple` select shows its picks as tags, and `data-custom-properties` on an `<option>` adds a flag or an
+avatar. With Symfony Form, the [form theme](/getting-started/form-theme/#comboboxes)'s `combobox: true` option sets the
+attribute on a `ChoiceType`.
 
 <Example name="combobox/native" minHeight="16rem" />
 

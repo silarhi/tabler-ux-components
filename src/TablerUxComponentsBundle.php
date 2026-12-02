@@ -15,8 +15,11 @@ namespace Silarhi\TablerUxComponents;
 
 use Silarhi\TablerUxComponents\DependencyInjection\HtmlExtensionPass;
 use Silarhi\TablerUxComponents\Form\Extension\ChoiceStyleTypeExtension;
+use Silarhi\TablerUxComponents\Form\Extension\ComboboxTypeExtension;
+use Silarhi\TablerUxComponents\Form\Extension\DropzoneTypeExtension;
 use Silarhi\TablerUxComponents\Form\Extension\InputIconTypeExtension;
 use Silarhi\TablerUxComponents\Form\Extension\NumberStepperTypeExtension;
+use Silarhi\TablerUxComponents\Form\Extension\PhoneInputTypeExtension;
 use Silarhi\TablerUxComponents\Form\Extension\SwitchTypeExtension;
 use Symfony\Component\DependencyInjection\Compiler\PassConfig;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -74,8 +77,11 @@ final class TablerUxComponentsBundle extends AbstractBundle
         if (interface_exists(FormTypeExtensionInterface::class)) {
             foreach ([
                 ChoiceStyleTypeExtension::class,
+                ComboboxTypeExtension::class,
+                DropzoneTypeExtension::class,
                 InputIconTypeExtension::class,
                 NumberStepperTypeExtension::class,
+                PhoneInputTypeExtension::class,
                 SwitchTypeExtension::class,
             ] as $extension) {
                 $services->set($extension)->tag('form.type_extension');
