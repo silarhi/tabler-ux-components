@@ -1,0 +1,15 @@
+{#
+    Dropzone area — the dashed area to drop files on (`.dropzone-area`): a <label> around the file
+    input, so a click opens the file dialog and its text names the field.
+
+    Usage:
+        <twig:Tabler:Dropzone:Area>
+            <twig:Tabler:Dropzone:Input name="file" />
+            <twig:Tabler:Icon name="cloud-upload" class="icon" />
+            <twig:Tabler:Dropzone:Title>Drop a file here or click to upload</twig:Tabler:Dropzone:Title>
+            <twig:Tabler:Dropzone:Hint>PNG, JPG or PDF, up to 5 MB</twig:Tabler:Dropzone:Hint>
+        </twig:Tabler:Dropzone:Area>
+#}
+{% apply trim %}
+<label {{ attributes.defaults({class: 'dropzone-area'}) }}>{## The file input, an icon, the title and the hint. #}{%- block content %}{% endblock -%}</label>
+{% endapply ~%}

@@ -1,0 +1,20 @@
+{#
+    Banner link — a link inside a banner. Tabler gives every link of a banner its color and an
+    underline, so it needs no class; this sub-component only defaults the `href`.
+
+    Usage:
+        <twig:Tabler:Banner variant="primary">
+            We have a new pricing page. <twig:Tabler:Banner:Link href="/pricing">Take a look</twig:Tabler:Banner:Link>
+        </twig:Tabler:Banner>
+
+    Props:
+      href  — link target (defaults to #)
+#}
+{% apply trim %}
+{% props
+    ## string|null The link target; defaults to `#`.
+    href = null,
+%}
+
+<a href="{{ href ?? '#' }}" {{ attributes.without('href') }}>{## The link text. #}{%- block content %}{% endblock -%}</a>
+{% endapply ~%}

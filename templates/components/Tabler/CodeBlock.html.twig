@@ -1,0 +1,96 @@
+{#
+    Tabler CodeBlock — a snippet of code on a tinted surface, with an optional header (title,
+    language), a copy button, line numbers and highlighted lines (`.code-block`, Tabler 1.8+). The
+    copy button is tabler.js's clipboard (`data-bs-toggle="clipboard"`): it copies the text of the
+    `<pre>`, so a highlighter's markup never ends up in the clipboard. Without a header, the button
+    floats in the top right corner.
+
+    All-in-one:
+        <twig:Tabler:CodeBlock code="composer require silarhi/tabler-ux-components" />
+        <twig:Tabler:CodeBlock code="{{ source }}" title="share.js" language="JavaScript" numbered highlight="{{ [3, 4] }}" />
+
+    Composed (e.g. the output of a syntax highlighter):
+        <twig:Tabler:CodeBlock>
+            <twig:Tabler:CodeBlock:Header>
+                <twig:Tabler:CodeBlock:Title>tabler.config.js</twig:Tabler:CodeBlock:Title>
+                <twig:Tabler:CodeBlock:Copy target="#config-code" />
+            </twig:Tabler:CodeBlock:Header>
+            <twig:Tabler:CodeBlock:Code id="config-code">{{ highlighted }}</twig:Tabler:CodeBlock:Code>
+        </twig:Tabler:CodeBlock>
+
+    Props:
+      code       — the code, escaped; mirrored by the `code` block
+      title      — title or file name in the header (CodeBlock:Title); mirrored by the `title` block
+      language   — language label in the header (CodeBlock:Lang); mirrored by the `language` block
+      copy       — show the copy button (CodeBlock:Copy, default true); mirrored by the `copy` block
+      copyLabel  — accessible name of the copy button (default "Copy code")
+      numbered   — show a number before every line (code-block-numbered)
+      highlight  — numbers of the lines to highlight, from 1 (code-line-highlight)
+      scroll     — limit the height and scroll vertically (code-block-scroll); change the height with
+                   `style="--tblr-code-block-max-height: 20rem"`
+      id         — id of the <pre>, the target of the copy button; generated when unset
+#}
+{% apply trim %}
+{% props
+    ## string|null The code, escaped; split into lines with `numbered` or `highlight`.
+    code = null,
+    ## string|null The title or file name in the header, rendered with `CodeBlock:Title`.
+    title = null,
+    ## string|null The language label in the header, rendered with `CodeBlock:Lang`.
+    language = null,
+    ## bool Whether to add a copy button (`CodeBlock:Copy`).
+    copy = true,
+    ## string The accessible name of the copy button.
+    copyLabel = 'Copy code',
+    ## bool Whether to show a number before every line (`code-block-numbered`).
+    numbered = false,
+    ## list<int> The numbers of the lines to highlight, from 1 (`code-line-highlight`).
+    highlight = [],
+    ## bool Whether to limit the height of the code and scroll it vertically (`code-block-scroll`).
+    scroll = false,
+    ## string|null The `id` of the `<pre>`, the target of the copy button; generated when unset.
+    id = null,
+%}
+
+{% set code_block = html_cva(
+    base: 'code-block',
+    variants: {
+        numbered: {true: 'code-block-numbered', false: ''},
+        scroll: {true: 'code-block-scroll', false: ''},
+    },
+) %}
+
+{% set id = id ?? ('code-block-' ~ random(100000, 999999)) %}
+
+{# Captured blocks are already escaped and marked safe: print them as is, never through |raw, and never joined with ~ #}
+{% set title_html %}{## The title: `CodeBlock:Title` with the `title` prop, when set. #}{% block title %}
+    {%- if title is not null -%}<twig:Tabler:CodeBlock:Title>{{ title }}</twig:Tabler:CodeBlock:Title>{%- endif -%}
+{% endblock %}{% endset %}
+
+{% set language_html %}{## The language label: `CodeBlock:Lang` with the `language` prop, when set. #}{% block language %}
+    {%- if language is not null -%}<twig:Tabler:CodeBlock:Lang>{{ language }}</twig:Tabler:CodeBlock:Lang>{%- endif -%}
+{% endblock %}{% endset %}
+
+{% set copy_html %}{## The copy button: `CodeBlock:Copy` targeting the `<pre>`, when `copy`; in the header when there is one. #}{% block copy %}
+    {%- if copy -%}<twig:Tabler:CodeBlock:Copy target="#{{ id }}" label="{{ copyLabel }}" />{%- endif -%}
+{% endblock %}{% endset %}
+
+<div class="{{ code_block.apply({numbered: numbered, scroll: scroll}, attributes.render('class')) }}" {{ attributes.without('class') }}>
+    {## The whole block content: `header`, the copy button and `code`; replace it to compose freely. -#}
+    {% block content %}
+        {% set header_html %}
+            {## The header: `CodeBlock:Header` with `title`, `language` and `copy`, when the title or the language renders. -#}
+            {% block header %}
+                {%- if (title_html ~ language_html)|trim -%}
+                    <twig:Tabler:CodeBlock:Header>{{ title_html }}{{ language_html }}{{ copy_html }}</twig:Tabler:CodeBlock:Header>
+                {%- endif -%}
+            {% endblock %}
+        {% endset %}
+        {%- if header_html|trim is not empty -%}{{ header_html }}{%- else -%}{{ copy_html }}{%- endif -%}
+        {## The code: `CodeBlock:Code` with the `code` prop, its lines numbered or highlighted. -#}
+        {% block code %}
+            <twig:Tabler:CodeBlock:Code id="{{ id }}" code="{{ code }}" lines="{{ numbered or highlight is not empty }}" highlight="{{ highlight }}" />
+        {% endblock %}
+    {% endblock %}
+</div>
+{% endapply ~%}

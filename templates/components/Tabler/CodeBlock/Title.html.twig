@@ -1,0 +1,10 @@
+{#
+    CodeBlock title — the title or file name in the header, cut with an ellipsis when too long
+    (`.code-block-title`).
+
+    Usage:
+        <twig:Tabler:CodeBlock:Title>tabler.config.js</twig:Tabler:CodeBlock:Title>
+#}
+{% apply trim %}
+<span {{ attributes.defaults({class: 'code-block-title'}) }}>{## The title. #}{%- block content %}{% endblock -%}</span>
+{% endapply ~%}

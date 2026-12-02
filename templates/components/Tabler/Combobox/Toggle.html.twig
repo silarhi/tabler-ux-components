@@ -1,0 +1,61 @@
+{#
+    Combobox toggle — the button that shows the selected value (`.form-select.combobox-toggle`,
+    `data-bs-toggle="combobox"`); tabler.js fills its `.combobox-value` and reads its options.
+    The menu must follow it: <twig:Tabler:Combobox> renders both.
+
+    Usage:
+        <twig:Tabler:Combobox:Toggle name="country" placeholder="Pick a country…" class="is-invalid" />
+
+    Props:
+      name             — name of the hidden input tabler.js adds for the form (data-bs-name)
+      id               — id of the button, for a <label for>
+      label            — accessible name (aria-label)
+      placeholder      — text shown while nothing is selected (data-bs-placeholder)
+      multiple         — allow several items (data-bs-multiple)
+      searchNormalize  — ignore accents when searching (data-bs-search-normalize)
+      size             — sm | lg (form-select-sm / form-select-lg)
+      disabled         — disable the button
+      container        — where tabler.js appends the menu, e.g. `body` (data-bs-container)
+#}
+{% apply trim %}
+{% props
+    ## string|null The name of the hidden input tabler.js adds for the form (`data-bs-name`).
+    name = null,
+    ## string|null The `id` of the button, for a `<label for>`.
+    id = null,
+    ## string|null The accessible name (`aria-label`).
+    label = null,
+    ## string|null The text shown while nothing is selected (`data-bs-placeholder`).
+    placeholder = null,
+    ## bool Whether several items can be selected (`data-bs-multiple`).
+    multiple = false,
+    ## bool Whether to ignore accents when searching (`data-bs-search-normalize`).
+    searchNormalize = false,
+    ## 'sm'|'lg'|null The size (`form-select-sm`, `form-select-lg`).
+    size = null,
+    ## bool Whether the button is disabled.
+    disabled = false,
+    ## string|null Where tabler.js appends the menu, e.g. `body` (`data-bs-container`).
+    container = null,
+%}
+
+{% set toggle = html_cva(
+    base: 'form-select combobox-toggle',
+    variants: {
+        size: {sm: 'form-select-sm', lg: 'form-select-lg'},
+    },
+) %}
+
+<button type="button" class="{{ toggle.apply({size: size ?? ''}, attributes.render('class')) }}" data-bs-toggle="combobox"
+    {%- if id is not null %} id="{{ id }}"{% endif %}
+    {%- if label is not null %} aria-label="{{ label }}"{% endif %}
+    {%- if placeholder is not null %} data-bs-placeholder="{{ placeholder }}"{% endif %}
+    {%- if name is not null %} data-bs-name="{{ name }}"{% endif %}
+    {%- if multiple %} data-bs-multiple="true"{% endif %}
+    {%- if searchNormalize %} data-bs-search-normalize="true"{% endif %}
+    {%- if container is not null %} data-bs-container="{{ container }}"{% endif %}
+    {%- if disabled %} disabled{% endif %} {{ attributes.without('class', 'type') }}>
+    {## The value tabler.js fills with the selected label or the placeholder. -#}
+    {%- block content %}<span class="combobox-value"></span>{% endblock -%}
+</button>
+{% endapply ~%}

@@ -1,0 +1,2 @@
+{% set source = "import { Clipboard } from '@tabler/core'\n\nconst button = document.querySelector('#share')\nconst clipboard = Clipboard.getOrCreateInstance(button, {\n    text: window.location.href,\n})\n\nclipboard.copy()" %}
+<twig:Tabler:CodeBlock id="scroll-code" code="{{ source }}" numbered scroll style="--tblr-code-block-max-height: 7rem" />

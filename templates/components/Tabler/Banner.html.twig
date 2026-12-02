@@ -1,0 +1,114 @@
+{#
+    Tabler Banner — a one-line strip at the top of the page for an announcement, a trial notice or a
+    maintenance message (`.banner`, Tabler 1.8+). Put it first in `.page`: it sits above the navbar,
+    and next to the sidebar in vertical layouts. tabler.js removes it on a click of its close button
+    (`data-bs-dismiss="banner"`), and keeps it closed on the next visit when it has a `rememberId`.
+
+    All-in-one:
+        <twig:Tabler:Banner variant="primary" icon="speakerphone" message="Tabler 1.8 is out." link="See what's new" href="/blog" />
+        <twig:Tabler:Banner variant="warning" light message="Your trial ends in 3 days." link="Upgrade now" href="/billing" dismissible rememberId="trial-ending" />
+
+    Composed:
+        <twig:Tabler:Banner variant="danger" label="Billing">
+            Your last payment failed. <twig:Tabler:Banner:Link href="/billing">Update the card</twig:Tabler:Banner:Link>
+            <twig:Tabler:Banner:Dismiss />
+        </twig:Tabler:Banner>
+
+    Props:
+      variant      — a theme color or a Tabler color (banner-{variant}); unset, a dark banner
+      light        — tinted background in the variant color (banner-lt)
+      start        — align the text to the start edge instead of the center (banner-start)
+      icon         — optional Tabler icon name (or ux-icons name) before the message
+      message      — the text; mirrored by the `message` block
+      link         — text of a link after the message (Banner:Link); mirrored by the `link` block
+      href         — target of that link (defaults to #)
+      dismissible  — show a close button (Banner:Dismiss); mirrored by the `dismiss` block
+      rememberId   — id saved in localStorage when the banner is closed, so it stays closed
+                     (data-bs-banner-id): lowercase letters, digits and hyphens, up to 32 characters
+      label        — accessible name of the banner as a landmark (role="region", aria-label)
+#}
+{% apply trim %}
+{% props
+    ## 'primary'|'secondary'|'success'|'danger'|'warning'|'info'|'dark'|'light'|'muted'|'blue'|'azure'|'indigo'|'purple'|'pink'|'red'|'orange'|'yellow'|'lime'|'green'|'teal'|'cyan'|null The color (`banner-{variant}`); unset, a dark banner.
+    variant = null,
+    ## bool Whether to tint the background in the variant color instead of filling it (`banner-lt`).
+    light = false,
+    ## bool Whether to align the text to the start edge instead of the center (`banner-start`).
+    start = false,
+    ## string|null The Tabler icon name before the message, rendered with `Tabler:Icon`.
+    icon = null,
+    ## string|null The message.
+    message = null,
+    ## string|null The text of a link after the message, rendered with `Banner:Link`.
+    link = null,
+    ## string|null The target of the `link`; defaults to `#`.
+    href = null,
+    ## bool Whether to add a close button (`Banner:Dismiss`).
+    dismissible = false,
+    ## string|null The id saved when the banner is closed, so it stays closed on the next visit (`data-bs-banner-id`).
+    rememberId = null,
+    ## string|null The accessible name of the banner as a landmark (`role="region"`, `aria-label`).
+    label = null,
+%}
+
+{% set banner = html_cva(
+    base: 'banner',
+    variants: {
+        variant: {
+            primary: 'banner-primary',
+            secondary: 'banner-secondary',
+            success: 'banner-success',
+            danger: 'banner-danger',
+            warning: 'banner-warning',
+            info: 'banner-info',
+            dark: 'banner-dark',
+            light: 'banner-light',
+            muted: 'banner-muted',
+            blue: 'banner-blue',
+            azure: 'banner-azure',
+            indigo: 'banner-indigo',
+            purple: 'banner-purple',
+            pink: 'banner-pink',
+            red: 'banner-red',
+            orange: 'banner-orange',
+            yellow: 'banner-yellow',
+            lime: 'banner-lime',
+            green: 'banner-green',
+            teal: 'banner-teal',
+            cyan: 'banner-cyan',
+        },
+        light: {
+            true: 'banner-lt',
+            false: '',
+        },
+        start: {
+            true: 'banner-start',
+            false: '',
+        },
+    },
+) %}
+
+<div class="{{ banner.apply({variant: variant ?? '', light: light, start: start}, attributes.render('class')) }}"
+    {%- if label is not null %} role="region" aria-label="{{ label }}"{% endif %}
+    {%- if rememberId is not null %} data-bs-banner-id="{{ rememberId }}"{% endif %} {{ attributes.without('class') }}>
+    {## The whole banner content: `icon`, `message`, `link` and `dismiss`; replace it to compose freely. -#}
+    {% block content %}
+        {## The icon: a `Tabler:Icon` named `icon`, when set. -#}
+        {% block icon %}
+            {%- if icon is not null -%}<twig:Tabler:Icon name="{{ icon }}" class="icon" />{%- endif -%}
+        {% endblock %}
+        {## The message: the `message` prop. -#}
+        {% block message %}
+            {%- if message is not null -%}{{ message }}{%- endif -%}
+        {% endblock %}
+        {## The link: `Banner:Link` with the `link` prop and `href`, when `link` is set. -#}
+        {% block link %}
+            {%- if link is not null -%}<twig:Tabler:Banner:Link href="{{ href ?? '#' }}">{{ link }}</twig:Tabler:Banner:Link>{%- endif -%}
+        {% endblock %}
+        {## The close button: `Banner:Dismiss`, when `dismissible`. -#}
+        {% block dismiss %}
+            {%- if dismissible -%}<twig:Tabler:Banner:Dismiss />{%- endif -%}
+        {% endblock %}
+    {% endblock %}
+</div>
+{% endapply ~%}

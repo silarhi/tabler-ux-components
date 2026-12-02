@@ -1,0 +1,14 @@
+{#
+    CodeBlock header — the bar above the code, with the title, the language and the copy button
+    (`.code-block-header`).
+
+    Usage:
+        <twig:Tabler:CodeBlock:Header>
+            <twig:Tabler:CodeBlock:Title>share.js</twig:Tabler:CodeBlock:Title>
+            <twig:Tabler:CodeBlock:Lang>JavaScript</twig:Tabler:CodeBlock:Lang>
+            <twig:Tabler:CodeBlock:Copy target="#share-code" />
+        </twig:Tabler:CodeBlock:Header>
+#}
+{% apply trim %}
+<div {{ attributes.defaults({class: 'code-block-header'}) }}>{## The title, the language and the copy button. #}{%- block content %}{% endblock -%}</div>
+{% endapply ~%}

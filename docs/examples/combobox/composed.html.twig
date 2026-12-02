@@ -1,0 +1,14 @@
+<twig:Tabler:Combobox name="status" label="Status" placeholder="Set status…">
+    <twig:Tabler:Dropdown:Header>Available</twig:Tabler:Dropdown:Header>
+    {% for status in [{value: 'online', label: 'Online', color: 'green'}, {value: 'away', label: 'Away', color: 'yellow'}] %}
+        <twig:Tabler:Combobox:Item value="{{ status.value }}">
+            <twig:Tabler:Dropdown:Indicator><span class="badge bg-{{ status.color }}"></span></twig:Tabler:Dropdown:Indicator>
+            <span class="dropdown-item-label">{{ status.label }}</span>
+        </twig:Tabler:Combobox:Item>
+    {% endfor %}
+    <twig:Tabler:Dropdown:Divider />
+    <twig:Tabler:Combobox:Item value="busy">
+        <span class="dropdown-item-label">Do not disturb</span>
+        <twig:Tabler:Kbd class="ms-auto">ctrl + D</twig:Tabler:Kbd>
+    </twig:Tabler:Combobox:Item>
+</twig:Tabler:Combobox>

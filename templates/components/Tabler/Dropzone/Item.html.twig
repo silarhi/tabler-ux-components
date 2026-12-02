@@ -1,0 +1,62 @@
+{#
+    Dropzone item — one file row (`.dropzone-item`): a file icon with the format, the name, a meta
+    line and, while uploading, a progress bar. For files rendered by the server, e.g. the ones already
+    uploaded: tabler.js does not track these rows, so wire their remove button yourself.
+
+    Usage:
+        <twig:Tabler:Dropzone:Item name="annual-report-2025.pdf" meta="3.4 MB" state="uploading" progress="62" />
+        <twig:Tabler:Dropzone:Item name="product-demo.mp4" meta="Upload failed" state="error" removable />
+
+    Props:
+      name         — the file name; its extension is the format of the file icon
+      meta         — small muted line: the size, or a message (dropzone-item-meta)
+      type         — the format shown on the file icon; defaults to the extension of `name`
+      state        — uploading | success | error (dropzone-item-{state}); an error shows `meta` in red
+      progress     — upload percentage, from 0 to 100: a progress bar, hidden once `success` or `error`
+      removable    — add a remove button (dropzone-item-remove)
+      removeLabel  — accessible name of the remove button (default "Remove file")
+#}
+{% apply trim %}
+{% props
+    ## string The file name; its extension is the format of the file icon.
+    name,
+    ## string|null A small muted line: the size, or a message (`dropzone-item-meta`).
+    meta = null,
+    ## string|null The format shown on the file icon; defaults to the extension of `name`.
+    type = null,
+    ## 'uploading'|'success'|'error'|null The state of the row (`dropzone-item-{state}`); an error shows `meta` in red.
+    state = null,
+    ## int|null The upload percentage, from 0 to 100, shown as a progress bar.
+    progress = null,
+    ## bool Whether to add a remove button (`dropzone-item-remove`).
+    removable = false,
+    ## string The accessible name of the remove button.
+    removeLabel = 'Remove file',
+%}
+
+{% set item = html_cva(
+    base: 'dropzone-item',
+    variants: {
+        state: {
+            uploading: 'dropzone-item-uploading',
+            success: 'dropzone-item-success',
+            error: 'dropzone-item-error',
+        },
+    },
+) %}
+
+{% set type = type ?? ('.' in name ? name|split('.')|last|lower : null) %}
+
+<div class="{{ item.apply({state: state ?? ''}, attributes.render('class')) }}" {{ attributes.without('class') }}>
+    {## The row content: the file icon, the name, `meta`, the progress bar and the remove button; replace it to compose freely. -#}
+    {% block content %}
+        <twig:Tabler:FileIcon type="{{ type }}" size="sm" />
+        <div class="dropzone-item-body">
+            <div class="dropzone-item-name">{{ name }}</div>
+            {%- if meta is not null -%}<div class="dropzone-item-meta">{{ meta }}</div>{%- endif -%}
+            {%- if progress is not null -%}<twig:Tabler:Progress value="{{ progress }}" size="sm" label="{{ name }}" />{%- endif -%}
+        </div>
+        {%- if removable -%}<button type="button" class="btn-close dropzone-item-remove" aria-label="{{ removeLabel }}"></button>{%- endif -%}
+    {% endblock %}
+</div>
+{% endapply ~%}

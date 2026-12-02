@@ -1,0 +1,41 @@
+{#
+    CodeBlock copy button — copies the code with tabler.js's clipboard (`.code-block-copy`,
+    `data-bs-toggle="clipboard"`): a copy icon, then a check mark for a moment after a copy. In a
+    CodeBlock:Header it sits at the end of the bar; as a direct child of the block, in its top right
+    corner.
+
+    Usage:
+        <twig:Tabler:CodeBlock:Copy target="#install" />
+        <twig:Tabler:CodeBlock:Copy text="pnpm add @tabler/core" label="Copy the command" />
+
+    The tag content replaces the two icons:
+        <twig:Tabler:CodeBlock:Copy target="#install">
+            <twig:Tabler:Clipboard:Label><twig:Tabler:Icon name="clipboard" class="icon" /></twig:Tabler:Clipboard:Label>
+            <twig:Tabler:Clipboard:Feedback><twig:Tabler:Icon name="clipboard-check" class="icon" /></twig:Tabler:Clipboard:Feedback>
+        </twig:Tabler:CodeBlock:Copy>
+
+    Props:
+      target  — selector of the element to copy, e.g. the `#id` of the <pre>
+      text    — a literal string to copy (wins over `target`)
+      label   — accessible name of the button (default "Copy code")
+#}
+{% apply trim %}
+{% props
+    ## string|null The selector of the element to copy (`data-bs-target`), e.g. the `#id` of the `<pre>`.
+    target = null,
+    ## string|null A literal string to copy, which wins over `target` (`data-bs-text`).
+    text = null,
+    ## string The accessible name of the button (`aria-label`).
+    label = 'Copy code',
+%}
+
+<button type="button" {{ attributes.defaults({class: 'code-block-copy', 'aria-label': label}).without('type') }} data-bs-toggle="clipboard"
+    {%- if target is not null %} data-bs-target="{{ target }}"{% endif %}
+    {%- if text is not null %} data-bs-text="{{ text }}"{% endif %}>
+    {## The copy and check icons, shown before and after a copy. -#}
+    {%- block content -%}
+        <twig:Tabler:Icon name="copy" class="icon clipboard-label" />
+        <twig:Tabler:Icon name="check" class="icon clipboard-feedback" />
+    {%- endblock -%}
+</button>
+{% endapply ~%}

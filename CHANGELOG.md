@@ -5,6 +5,28 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.15.0] - Unreleased
+
+### Added
+
+- The components added in Tabler 1.8 (they require Tabler 1.8+):
+    - `Banner`: a one-line strip at the top of the page (`.banner`), in a theme or Tabler color, `light` or `start`
+      aligned, with an `icon`, a `link` and a close button that keeps it closed on the next visit with `rememberId`
+      (`data-bs-banner-id`). Sub-components `Banner:Link` and `Banner:Dismiss`.
+    - `CodeBlock`: a snippet of code (`.code-block`) with a header (`title`, `language`), a copy button built on the
+      clipboard of `tabler.js`, `numbered` lines, `highlight`ed lines and a `scroll` max height. Sub-components
+      `CodeBlock:Header`, `CodeBlock:Title`, `CodeBlock:Lang`, `CodeBlock:Copy`, `CodeBlock:Code` and `CodeBlock:Line`,
+      for the output of a syntax highlighter.
+    - `Combobox`: a select-like field built from a toggle and a dropdown menu (`data-bs-toggle="combobox"`), with
+      `items` that take a description, an icon and a check mark, a `search` field, `multiple` selection and a hidden
+      input for the form. Sub-components `Combobox:Toggle`, `Combobox:Item`, `Combobox:Search` and `Combobox:NoResults`.
+    - `Dropzone`: a file field with a drop area (`data-bs-toggle="dropzone"`), its type, size and count restrictions,
+      optional uploads to a `url`, and `files` rows rendered by the server. Sub-components `Dropzone:Area`,
+      `Dropzone:Input`, `Dropzone:Title`, `Dropzone:Hint`, `Dropzone:List` and `Dropzone:Item`.
+    - `FileIcon`: a sheet with the file format on a colored label (`.file-icon`), in two sizes and any color.
+    - `PhoneInput`: a telephone field with a country picker (`data-bs-toggle="phone-input"`), its start, preferred and
+      allowed countries, and a hidden input with the international number.
+
 ## [0.14.0] - 2026-11-27
 
 ### Added
@@ -251,6 +273,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 First release: Tabler components as anonymous Symfony UX Twig Components (`<twig:Tabler:…>`), each with an all-in-one form driven by props and sub-components for fine-grained composition. Alert, Avatar, Badge, Breadcrumb, Button, Card, Carousel, Datagrid, Divider, Dropdown, Empty, Icon, Modal, Nav, Navbar, Offcanvas, PageHeader, Pagination, Placeholder, Popover, Progress, Prose, Ribbon, SegmentedControl, Spinner, Status, Step, SwitchIcon, Table, Tabs, Timeline, Toast, Tooltip and Tracking. Requires PHP 8.2+, Symfony 6.4 / 7.x / 8.x, Symfony UX Twig Component 2.21+ / 3.x and Twig 3.12+.
 
+[0.15.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.14.0...HEAD
 [0.14.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.11.0...v0.12.0

@@ -1,0 +1,9 @@
+{#
+    Dropzone title — the main line of the drop area, saying what to do (`.dropzone-title`).
+
+    Usage:
+        <twig:Tabler:Dropzone:Title>Drop a file here or click to upload</twig:Tabler:Dropzone:Title>
+#}
+{% apply trim %}
+<span {{ attributes.defaults({class: 'dropzone-title'}) }}>{## The title. #}{%- block content %}{% endblock -%}</span>
+{% endapply ~%}

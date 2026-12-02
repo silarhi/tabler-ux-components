@@ -1,0 +1,122 @@
+---
+title: Combobox
+description: A select-like field built from a toggle button and a dropdown menu, with rich items, search and multiple selection.
+---
+
+import Example from '../../../../components/Example.astro'
+
+A field that looks like a select, but whose items are ordinary HTML: an icon, a description, a badge, a shortcut.
+`tabler.js` (`data-bs-toggle="combobox"`) handles the menu, the selection, the search, the keyboard, and adds a hidden
+input named `name`, so the value goes with the form. Requires Tabler 1.8+.
+
+<Example name="combobox/all-in-one" minHeight="12rem" />
+
+`id` pairs the toggle with a `<label for>`; without a visible label, give it an accessible name with `label`.
+
+## Descriptions, icons and check mark
+
+An item takes a `description`, a leading `icon`, and `disabled`. `check` shows a check mark on the selected items:
+
+<Example name="combobox/descriptions" minHeight="18rem" />
+
+## Search
+
+`search` adds a search field above the items, and a `noResults` message. `searchNormalize` ignores accents: "reunion"
+finds "Réunion".
+
+<Example name="combobox/search" minHeight="22rem" />
+
+## Multiple
+
+With `multiple`, items toggle on click and the menu stays open. The toggle lists the chosen labels, and the hidden
+input holds a comma-separated list of the values.
+
+<Example name="combobox/multiple" minHeight="18rem" />
+
+## Sizes and disabled
+
+<Example name="combobox/sizes" minHeight="14rem" />
+
+## Composed
+
+The tag content replaces the items: place `Combobox:Item`, `Combobox:Search` and `Combobox:NoResults` yourself,
+with [Dropdown](/components/actions/dropdown/)'s `Dropdown:Header` and `Dropdown:Divider` for groups. An item's
+content replaces its label: wrap the label in `.dropdown-item-label` and a marker in `Dropdown:Indicator`, and
+`tabler.js` shows both in the toggle once the item is chosen, with a `Kbd` or a badge that is a direct child.
+
+<Example name="combobox/composed" minHeight="14rem" />
+
+## Native select
+
+A `<select>` with `data-bs-toggle="combobox"` becomes a combobox too: `tabler.js` builds the toggle and the menu from
+its options, adds a search field (`data-bs-search="false"` to remove it), and keeps the `<select>` in the page with its
+value. With Symfony Form, set the attribute on a `ChoiceType`:
+`'attr' => ['data-bs-toggle' => 'combobox', 'data-placeholder' => 'Pick a fruit']`. A `multiple` select shows its picks
+as tags, and `data-custom-properties` on an `<option>` adds a flag or an avatar.
+
+<Example name="combobox/native" minHeight="16rem" />
+
+## Props
+
+| Prop                | Type    | Default              | Description                                                                         |
+| ------------------- | ------- | -------------------- | ----------------------------------------------------------------------------------- |
+| `items`             | array   | `[]`                 | `{value, label, description?, icon?, selected?, disabled?}`, each a `Combobox:Item` |
+| `name`              | string? | `null`               | Name of the hidden input `tabler.js` adds for the form (`data-bs-name`)             |
+| `id`                | string? | `null`               | The `id` of the toggle, for a `<label for>`                                         |
+| `label`             | string? | `null`               | The accessible name of the toggle (`aria-label`)                                    |
+| `placeholder`       | string? | `null`               | Text shown while nothing is selected (`data-bs-placeholder`)                        |
+| `multiple`          | bool    | `false`              | Several items can be selected; the menu stays open (`data-bs-multiple`)             |
+| `check`             | bool    | `false`              | Shows a check mark on the selected items (`dropdown-item-check`)                    |
+| `search`            | bool    | `false`              | Adds a search field (`Combobox:Search`) and a `Combobox:NoResults` message          |
+| `searchPlaceholder` | string  | `'Search…'`          | The placeholder of the search field                                                 |
+| `noResults`         | string  | `'No results found'` | The message shown when the search finds nothing                                     |
+| `searchNormalize`   | bool    | `false`              | Ignores accents when searching (`data-bs-search-normalize`)                         |
+| `size`              | string? | `null`               | `sm` `lg` (`form-select-sm`, `form-select-lg`)                                      |
+| `disabled`          | bool    | `false`              | Disables the toggle                                                                 |
+| `container`         | string? | `null`               | Where `tabler.js` appends the menu, e.g. `body` (`data-bs-container`)               |
+
+Other attributes go to the root `<div>`; override the `toggle` block with `Combobox:Toggle` to set any attribute of the
+toggle (`class="is-invalid"`, `aria-describedby`…).
+
+### Combobox:Item
+
+| Prop          | Type    | Default | Description                                                     |
+| ------------- | ------- | ------- | --------------------------------------------------------------- |
+| `value`       | string  |         | The value submitted when the item is selected (`data-bs-value`) |
+| `label`       | string? | `null`  | The text (`dropdown-item-label`)                                |
+| `description` | string? | `null`  | Secondary text under the label (`dropdown-item-description`)    |
+| `icon`        | string? | `null`  | Tabler icon before the label (`dropdown-item-indicator`)        |
+| `selected`    | bool    | `false` | Selected on load (`selected`, `aria-selected`)                  |
+| `disabled`    | bool    | `false` | Cannot be selected                                              |
+| `check`       | bool    | `false` | Shows a check mark when selected                                |
+
+### Combobox:Toggle
+
+Takes the `name`, `id`, `label`, `placeholder`, `multiple`, `searchNormalize`, `size`, `disabled` and `container` props
+of `Combobox`. Other attributes go to the `<button>`.
+
+### Combobox:Search
+
+| Prop          | Type   | Default     | Description                                     |
+| ------------- | ------ | ----------- | ----------------------------------------------- |
+| `placeholder` | string | `'Search…'` | The placeholder of the field                    |
+| `label`       | string | `'Search'`  | The accessible name of the field (`aria-label`) |
+
+## Sub-components
+
+| Component            | Renders                                                                                     |
+| -------------------- | ------------------------------------------------------------------------------------------- |
+| `Combobox:Toggle`    | `<button class="form-select combobox-toggle" data-bs-toggle="combobox">`                    |
+| `Combobox:Item`      | `<button class="dropdown-item" data-bs-value="…">`                                          |
+| `Combobox:Search`    | `<div class="combobox-search">` with the search `<input>`; other attributes go to the input |
+| `Combobox:NoResults` | `<div class="combobox-no-results d-none">`, shown by `tabler.js` when nothing matches       |
+
+## Blocks
+
+| Block       | Default                                                           |
+| ----------- | ----------------------------------------------------------------- |
+| `toggle`    | `Combobox:Toggle` with the field props                            |
+| `search`    | `Combobox:Search` with `searchPlaceholder`, when `search`         |
+| `items`     | A `Combobox:Item` per entry of `items`                            |
+| `noResults` | `Combobox:NoResults` with `noResults`, when `search`              |
+| `content`   | `search`, `items` and `noResults`: replace it to compose the menu |

@@ -1,0 +1,89 @@
+{#
+    Tabler PhoneInput — a telephone field with a country picker in front of it, showing flags and dial
+    codes (Tabler 1.8+). tabler.js (`data-bs-toggle="phone-input"`) builds the picker, a combobox with
+    search, around the `<input type="tel">`, formats the number as the user types and picks the
+    country of a pasted `+` number. The input holds the national number; `hiddenInput` adds a field
+    with the full international number (`+48600100200`). Needs Tabler's `tabler-flags.css`.
+
+    Usage:
+        <twig:Tabler:PhoneInput name="phone_national" country="fr" hiddenInput="phone" />
+        <twig:Tabler:PhoneInput id="phone" country="de" preferredCountries="{{ ['de', 'at', 'ch'] }}" size="sm" />
+        <twig:Tabler:PhoneInput country="fr" onlyCountries="fr,be,ch,lu,mc" value="+33 6 12 34 56 78" class="is-invalid" />
+
+    Other attributes (`required`, `autocomplete="tel-national"`, `form`…) go to the <input>.
+
+    Props:
+      name                — name of the input (the national number)
+      id                  — id of the input, for a <label for>
+      value               — initial number; a dial code at the start picks the country
+      placeholder         — placeholder of the input
+      country             — two-letter code of the country selected first (data-bs-country; tabler.js
+                            defaults to `us`)
+      preferredCountries  — codes listed first: a list or a comma-separated string
+      onlyCountries       — limit the picker to these codes: a list or a comma-separated string
+      hiddenInput         — name of a hidden input tabler.js keeps the international number in
+      format              — format the number as the user types (default true)
+      autoDetect          — pick the country of a number starting with + or 00 (default true)
+      size                — sm | lg (form-control-sm / form-control-lg); the picker follows
+      disabled            — disable the input and the picker
+      countryLabel        — accessible name of the picker (data-bs-country-label; tabler.js says "Country")
+      searchPlaceholder   — placeholder of the search field of the picker
+      container           — where tabler.js appends the menu, e.g. `body` (data-bs-container)
+#}
+{% apply trim %}
+{% props
+    ## string|null The `name` of the input, which holds the national number.
+    name = null,
+    ## string|null The `id` of the input, for a `<label for>`.
+    id = null,
+    ## string|null The initial number; a dial code at the start selects the country.
+    value = null,
+    ## string|null The placeholder of the input.
+    placeholder = null,
+    ## string|null The two-letter code of the country selected first (`data-bs-country`); tabler.js defaults to `us`.
+    country = null,
+    ## list<string>|string|null The codes of the countries listed first, a list or a comma-separated string (`data-bs-preferred-countries`).
+    preferredCountries = null,
+    ## list<string>|string|null The codes of the only countries in the picker, a list or a comma-separated string (`data-bs-only-countries`).
+    onlyCountries = null,
+    ## string|null The name of a hidden input tabler.js keeps the international number in (`data-bs-hidden-input`).
+    hiddenInput = null,
+    ## bool Whether to format the number as the user types (`data-bs-format="false"` when not).
+    format = true,
+    ## bool Whether to select the country of a number starting with `+` or `00` (`data-bs-auto-detect="false"` when not).
+    autoDetect = true,
+    ## 'sm'|'lg'|null The size (`form-control-sm`, `form-control-lg`); the picker follows.
+    size = null,
+    ## bool Whether the input and the picker are disabled.
+    disabled = false,
+    ## string|null The accessible name of the country picker (`data-bs-country-label`); tabler.js says "Country".
+    countryLabel = null,
+    ## string|null The placeholder of the search field of the picker (`data-bs-search-placeholder`).
+    searchPlaceholder = null,
+    ## string|null Where tabler.js appends the menu, e.g. `body` (`data-bs-container`).
+    container = null,
+%}
+
+{% set input = html_cva(
+    base: 'form-control',
+    variants: {
+        size: {sm: 'form-control-sm', lg: 'form-control-lg'},
+    },
+) %}
+
+<input type="tel" class="{{ input.apply({size: size ?? ''}, attributes.render('class')) }}" data-bs-toggle="phone-input"
+    {%- if name is not null %} name="{{ name }}"{% endif %}
+    {%- if id is not null %} id="{{ id }}"{% endif %}
+    {%- if value is not null %} value="{{ value }}"{% endif %}
+    {%- if placeholder is not null %} placeholder="{{ placeholder }}"{% endif %}
+    {%- if country is not null %} data-bs-country="{{ country|lower }}"{% endif %}
+    {%- if preferredCountries is not null %} data-bs-preferred-countries="{{ preferredCountries is iterable ? preferredCountries|join(',') : preferredCountries }}"{% endif %}
+    {%- if onlyCountries is not null %} data-bs-only-countries="{{ onlyCountries is iterable ? onlyCountries|join(',') : onlyCountries }}"{% endif %}
+    {%- if hiddenInput is not null %} data-bs-hidden-input="{{ hiddenInput }}"{% endif %}
+    {%- if not format %} data-bs-format="false"{% endif %}
+    {%- if not autoDetect %} data-bs-auto-detect="false"{% endif %}
+    {%- if countryLabel is not null %} data-bs-country-label="{{ countryLabel }}"{% endif %}
+    {%- if searchPlaceholder is not null %} data-bs-search-placeholder="{{ searchPlaceholder }}"{% endif %}
+    {%- if container is not null %} data-bs-container="{{ container }}"{% endif %}
+    {%- if disabled %} disabled{% endif %} {{ attributes.without('class', 'type') }}>
+{% endapply ~%}
