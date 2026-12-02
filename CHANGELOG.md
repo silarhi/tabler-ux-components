@@ -5,7 +5,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.15.0] - Unreleased
+## [0.15.0] - 2026-12-02
 
 ### Added
 
@@ -26,6 +26,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     - `FileIcon`: a sheet with the file format on a colored label (`.file-icon`), in two sizes and any color.
     - `PhoneInput`: a telephone field with a country picker (`data-bs-toggle="phone-input"`), its start, preferred and
       allowed countries, and a hidden input with the international number.
+- Form options for these components, in the Tabler form themes: `combobox` on a `ChoiceType` rendered as a `<select>`,
+  `dropzone` (`true` or the `Dropzone` props) on a `FileType`, and `phone_input` (`true` or the `PhoneInput` props) on a
+  `TelType`, which then submits the international number.
 
 ## [0.14.0] - 2026-11-27
 
@@ -273,7 +276,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 First release: Tabler components as anonymous Symfony UX Twig Components (`<twig:Tabler:…>`), each with an all-in-one form driven by props and sub-components for fine-grained composition. Alert, Avatar, Badge, Breadcrumb, Button, Card, Carousel, Datagrid, Divider, Dropdown, Empty, Icon, Modal, Nav, Navbar, Offcanvas, PageHeader, Pagination, Placeholder, Popover, Progress, Prose, Ribbon, SegmentedControl, Spinner, Status, Step, SwitchIcon, Table, Tabs, Timeline, Toast, Tooltip and Tracking. Requires PHP 8.2+, Symfony 6.4 / 7.x / 8.x, Symfony UX Twig Component 2.21+ / 3.x and Twig 3.12+.
 
-[0.15.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.14.0...HEAD
+[0.15.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.11.0...v0.12.0

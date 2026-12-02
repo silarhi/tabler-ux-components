@@ -7,7 +7,8 @@
  *     <Example name="alert/all-in-one" />
  *
  * Reads docs/examples/<name>.html.twig and its render, docs/src/data/examples/<name>.html
- * (`php docs/scripts/render-examples.php`). The preview is an iframe, so Tabler's CSS never reaches the page.
+ * (`php docs/scripts/render-examples.php`). A form example is docs/examples/<name>.php instead, which adds fields
+ * to `$builder`, shown in a PHP tab without its file header. The preview is an iframe, so Tabler's CSS never reaches the page.
  */
 import { Code, TabItem, Tabs } from '@astrojs/starlight/components'
 import { format } from 'prettier'
@@ -30,16 +31,25 @@ const sources = import.meta.glob<string>('../../examples/**/*.html.twig', {
     import: 'default',
     eager: true,
 })
+const phpSources = import.meta.glob<string>('../../examples/**/*.php', {
+    query: '?raw',
+    import: 'default',
+    eager: true,
+})
 const renders = import.meta.glob<string>('../data/examples/**/*.html', { query: '?raw', import: 'default', eager: true })
 
 const { name, minHeight = '0', background = 'surface' } = Astro.props
 const twig = sources[`../../examples/${name}.html.twig`]
+const php = phpSources[`../../examples/${name}.php`]
 const html = renders[`../data/examples/${name}.html`]
-if (twig === undefined || html === undefined) {
+if ((twig === undefined && php === undefined) || html === undefined) {
     throw new Error(
-        `Example "${name}" not found: add docs/examples/${name}.html.twig, then run php docs/scripts/render-examples.php`
+        `Example "${name}" not found: add docs/examples/${name}.html.twig (or .php for a form), then run php docs/scripts/render-examples.php`
     )
 }
+// A form example without the `declare` and the license header PHP-CS-Fixer keeps in the file; the `<?php` stays, which
+// the PHP highlighter needs
+const source = twig ?? (php ?? '').replace(/^(<\?php\s*)declare\(strict_types=1\);\s*\/\*[\s\S]*?\*\/\s*/, '$1')
 
 const formatted = await format(html, { parser: 'html', printWidth: 120, tabWidth: 4, htmlWhitespaceSensitivity: 'ignore' })
 const srcdoc = `<!doctype html>
@@ -77,8 +87,8 @@ document.addEventListener('click', (event) => { const a = event.target.closest('
                 style={`min-height: ${minHeight}`}></iframe>
         </div>
     </TabItem>
-    <TabItem label="Twig">
-        <Code code={twig.trimEnd()} lang="twig" />
+    <TabItem label={twig === undefined ? 'PHP' : 'Twig'}>
+        <Code code={source.trimEnd()} lang={twig === undefined ? 'php' : 'twig'} />
     </TabItem>
     <TabItem label="HTML">
         <Code code={formatted.trimEnd()} lang="html" />

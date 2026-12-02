@@ -13,7 +13,8 @@ extra library is needed: this is Tabler's own plugin, which replaces Dropzone.js
 
 The area is a `<label>` around a real `<input type="file">`, so a click opens the file dialog, the keyboard reaches it,
 and the field works without JavaScript. Without `url`, `tabler.js` writes the chosen files back to the input: they go
-with the form, like any file field, and Symfony's `FileType` receives them.
+with the form, like any file field, and Symfony's `FileType` receives them. With Symfony Form, the
+[form theme](/getting-started/form-theme/#dropzones)'s `dropzone` option renders a `FileType` in a Dropzone.
 
 ## Multiple files and icon
 

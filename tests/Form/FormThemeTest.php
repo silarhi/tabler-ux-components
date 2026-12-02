@@ -18,9 +18,11 @@ use function sprintf;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Extension\Core\Type\NumberType;
+use Symfony\Component\Form\Extension\Core\Type\TelType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
@@ -288,5 +290,125 @@ final class FormThemeTest extends FormThemeTestCase
 
         $stepper = $this->renderForm($this->createField(IntegerType::class, ['stepper' => true]), 'form_row', self::HORIZONTAL_LAYOUT);
         self::assertMatches(1, $stepper, '//div[@class="col-sm-10"]/div[@class="number-input"]/input');
+    }
+
+    public function testCombobox(): void
+    {
+        $html = $this->renderForm($this->createField(ChoiceType::class, ['choices' => self::PERIODS, 'combobox' => true, 'placeholder' => 'Pick a period']));
+
+        self::assertMatches(1, $html, '/html/body/select[@data-bs-toggle="combobox" and ' . self::hasClass('form-select') . ' and @name="field"]');
+        self::assertMatches(1, $html, '//select/option[@value="" and text()="Pick a period"]');
+    }
+
+    public function testMultipleComboboxKeepsExplicitAttributes(): void
+    {
+        $html = $this->renderForm($this->createField(ChoiceType::class, [
+            'choices' => self::PERIODS,
+            'multiple' => true,
+            'combobox' => true,
+            'attr' => ['data-placeholder' => 'Periods', 'data-bs-toggle' => 'custom'],
+        ]));
+
+        self::assertMatches(1, $html, '//select[@multiple and @name="field[]" and @data-placeholder="Periods" and @data-bs-toggle="custom"]');
+    }
+
+    public function testComboboxIsIgnoredWhenExpanded(): void
+    {
+        $html = $this->renderForm($this->createField(ChoiceType::class, ['choices' => self::PERIODS, 'expanded' => true, 'combobox' => true]));
+
+        self::assertMatches(0, $html, '//*[@data-bs-toggle="combobox"]');
+    }
+
+    public function testDropzone(): void
+    {
+        $html = $this->renderForm($this->createField(FileType::class, [
+            'multiple' => true,
+            'attr' => ['accept' => 'image/*', 'data-max' => '3'],
+            'help' => 'Up to 3 images.',
+            'dropzone' => ['title' => 'Drop <images>', 'hint' => 'PNG or JPG', 'icon' => 'cloud-upload', 'maxSize' => 2097152, 'maxFiles' => 3],
+        ]), 'form_row');
+
+        $root = '//div[@class="dropzone" and @data-bs-toggle="dropzone" and @data-bs-max-size="2097152" and @data-bs-max-files="3"]';
+        self::assertMatches(1, $html, $root . '/label[@class="dropzone-area"]/input[@type="file" and @class="dropzone-input" and @name="field[]" and @id="field"'
+            . ' and @multiple and @accept="image/*" and @data-max="3" and @aria-describedby="field_help"]');
+        self::assertMatches(1, $html, $root . '/label/i[' . self::hasClass('ti-cloud-upload') . ']');
+        self::assertMatches(1, $html, $root . '/label/span[@class="dropzone-title" and text()="Drop <images>"]');
+        self::assertMatches(1, $html, $root . '/label/span[@class="dropzone-hint" and text()="PNG or JPG"]');
+        self::assertMatches(1, $html, '//small[@id="field_help" and @class="form-hint"]');
+        self::assertMatches(0, $html, '//*[' . self::hasClass('form-control') . ']');
+    }
+
+    public function testInvalidDropzone(): void
+    {
+        $form = $this->createField(FileType::class, ['dropzone' => true, 'required' => false]);
+        $form->submit(null);
+        $form->addError(new FormError('The file is too large.'));
+
+        $html = $this->renderForm($form, 'form_row');
+
+        self::assertMatches(1, $html, '//div[@class="dropzone"]/label/input[@name="field" and not(@multiple) and not(@required) and ' . self::hasClass('is-invalid') . ']');
+        self::assertMatches(1, $html, '//div[@class="dropzone"]/label/span[@class="dropzone-title" and text()="Drop files here or click to upload"]');
+        self::assertMatches(1, $html, '//div[text()="The file is too large."]');
+    }
+
+    public function testDisabledDropzone(): void
+    {
+        $html = $this->renderForm($this->createField(FileType::class, ['dropzone' => true, 'disabled' => true]));
+
+        self::assertMatches(1, $html, '//div[@class="dropzone"]/label/input[@disabled and @required]');
+    }
+
+    public function testFileWithoutDropzone(): void
+    {
+        $html = $this->renderForm($this->createField(FileType::class, ['icon' => 'paperclip']));
+
+        self::assertMatches(1, $html, '//div[@class="input-icon"]/input[@type="file" and ' . self::hasClass('form-control') . ']');
+        self::assertMatches(0, $html, '//*[' . self::hasClass('dropzone') . ']');
+    }
+
+    public function testUnknownDropzoneOption(): void
+    {
+        $this->expectException(InvalidOptionsException::class);
+
+        $this->createField(FileType::class, ['dropzone' => ['label' => 'Drop']]);
+    }
+
+    public function testPhoneInputSubmitsTheInternationalNumber(): void
+    {
+        $html = $this->renderForm($this->createField(TelType::class, ['phone_input' => true], '+33612345678'));
+
+        self::assertMatches(1, $html, '/html/body/input[@type="tel" and @class="form-control" and @name="field" and @value="+33612345678"'
+            . ' and @data-bs-toggle="phone-input" and @data-bs-hidden-input="field"]');
+    }
+
+    public function testPhoneInputProps(): void
+    {
+        $html = $this->renderForm($this->createField(TelType::class, ['phone_input' => [
+            'country' => 'FR',
+            'preferredCountries' => ['fr', 'be'],
+            'onlyCountries' => 'fr,be,ch',
+            'hiddenInput' => null,
+            'format' => false,
+            'autoDetect' => true,
+            'countryLabel' => 'Pays',
+        ], 'attr' => ['data-bs-country' => 'be']]));
+
+        self::assertMatches(1, $html, '//input[@data-bs-toggle="phone-input" and @data-bs-country="be" and @data-bs-preferred-countries="fr,be"'
+            . ' and @data-bs-only-countries="fr,be,ch" and @data-bs-format="false" and @data-bs-auto-detect="true" and @data-bs-country-label="Pays"'
+            . ' and not(@data-bs-hidden-input)]');
+    }
+
+    public function testTelWithoutPhoneInput(): void
+    {
+        $html = $this->renderForm($this->createField(TelType::class));
+
+        self::assertMatches(0, $html, '//*[@data-bs-toggle]');
+    }
+
+    public function testUnknownPhoneInputOption(): void
+    {
+        $this->expectException(InvalidOptionsException::class);
+
+        $this->createField(TelType::class, ['phone_input' => ['countries' => ['fr']]]);
     }
 }
