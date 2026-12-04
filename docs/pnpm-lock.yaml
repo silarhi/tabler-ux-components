@@ -192,8 +192,8 @@ importers:
         specifier: ^0.10.1
         version: 0.10.1(@astrojs/markdown-satteri@0.4.10)(@astrojs/starlight@0.43.2(astro@7.4.13(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1)))(astro@7.4.13(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1))
       '@tabler/icons-webfont':
-        specifier: 3.54.0
-        version: 3.54.0
+        specifier: 3.55.0
+        version: 3.55.0
       astro:
         specifier: ^7.4.7
         version: 7.4.13(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1)
@@ -1239,11 +1239,11 @@ packages:
       '@astrojs/starlight': '>=0.42.0'
       astro: ^7.2.10
 
-  '@tabler/icons-webfont@3.54.0':
-    resolution: {integrity: sha512-VBHJUf5l0RW+jazg112iD26FEFymcA2g+NYG/4CB2hH1K+PtNm0Ms7o0Mv3NbpoVeNW94XaJhriqBfcZCMcEOw==}
+  '@tabler/icons-webfont@3.55.0':
+    resolution: {integrity: sha512-NeEfNiKxkoAk3u+IylOO8W5iznTPImCWHTdvgxJXkQb6WFydKm7m9AlC1htkPZOaDKta1lZuZ3pEphCnxgggDw==}
 
-  '@tabler/icons@3.54.0':
-    resolution: {integrity: sha512-Qak+rt5Q89k2fa5yQOE8IulUDoUJneuzEHMJ3NOQf5mvSnmlCY5xARiCi60ba4Doxqv+KbYOhzWtCauehEitBA==}
+  '@tabler/icons@3.55.0':
+    resolution: {integrity: sha512-ngGMQcduaI9os/6YY7tcWaJamGBNSwZXdpPtfuqw+zV42//tb1JFMZNqJoFeXnLQU9EwHqX9UfR9vxUodNKZkg==}
 
   '@tybys/wasm-util@0.10.4':
     resolution: {integrity: sha512-W3c4gRigFS0T/Ma4qIYF3GDAc5AQdHb1yL5znJT1Zv1YaD9Kitx656wBjvr19qbiosmZT8lWDM5BEMynUqX65A==}
@@ -3322,11 +3322,11 @@ snapshots:
       - '@astrojs/markdown-satteri'
       - supports-color
 
-  '@tabler/icons-webfont@3.54.0':
+  '@tabler/icons-webfont@3.55.0':
     dependencies:
-      '@tabler/icons': 3.54.0
+      '@tabler/icons': 3.55.0
 
-  '@tabler/icons@3.54.0': {}
+  '@tabler/icons@3.55.0': {}
 
   '@tybys/wasm-util@0.10.4':
     dependencies:
