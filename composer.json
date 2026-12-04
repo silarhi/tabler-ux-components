@@ -64,7 +64,7 @@
         "symfony/http-kernel": "<6.4"
     },
     "suggest": {
-        "symfony/form": "To use the Tabler form themes and their options (icon, stepper, choice_style, switch)",
+        "symfony/form": "To use the Tabler form themes and their options (icon, stepper, choice_style, switch, combobox, dropzone, phone_input)",
         "symfony/framework-bundle": "Register Silarhi\\TablerUxComponents\\TablerUxComponentsBundle, with symfony/twig-bundle, for zero-config wiring (optional: from symfony/ux-twig-component 3.2, a plain Twig environment renders the components without symfony/dependency-injection nor symfony/http-kernel, see the README)",
         "symfony/ux-icons": "To render any icon of Iconify or your own SVG files with the Icon component and the icon props (names with an icon set prefix, e.g. \"lucide:check\")"
     },
