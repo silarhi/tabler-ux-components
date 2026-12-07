@@ -80,16 +80,16 @@ Its `type` is `button` unless you pass another one, such as `type="submit"`.
 
 `SegmentedControl:Option` takes these props:
 
-| Prop       | Type   | Default   | Description                                        |
-| ---------- | ------ | --------- | -------------------------------------------------- |
-| `id`       | string | required  | The input id, referenced by the label's `for`      |
-| `name`     | string | `null`    | The input name, shared by the options of a control |
-| `value`    | string | `null`    | The input value                                    |
-| `type`     | string | `'radio'` | `radio` or `checkbox`                              |
-| `checked`  | bool   | `false`   | The selected segment                               |
-| `disabled` | bool   | `false`   | An inactive segment                                |
-| `label`    | string | `null`    | The label text; children replace it                |
-| `icon`     | string | `null`    | An icon before the label (`nav-link-icon`)         |
+| Prop       | Type    | Default   | Description                                        |
+| ---------- | ------- | --------- | -------------------------------------------------- |
+| `id`       | string  | required  | The input id, referenced by the label's `for`      |
+| `name`     | string? | `null`    | The input name, shared by the options of a control |
+| `value`    | string? | `null`    | The input value                                    |
+| `type`     | string  | `'radio'` | `radio` or `checkbox`                              |
+| `checked`  | bool    | `false`   | The selected segment                               |
+| `disabled` | bool    | `false`   | An inactive segment                                |
+| `label`    | string? | `null`    | The label text; children replace it                |
+| `icon`     | string? | `null`    | An icon before the label (`nav-link-icon`)         |
 
 `class` and the attributes prefixed with `label:` go on the `<label>`; every other attribute (`required`,
 `aria-describedby`, `data-*`…) goes on the `<input>`. The `icon` and `content` blocks hold the icon and the label.
