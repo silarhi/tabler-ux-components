@@ -1,0 +1,36 @@
+---
+title: Upgrading
+description: How to move to a newer 0.x release of Tabler UX Components, and what changed in the last releases.
+---
+
+While the bundle is in 0.x, a minor release may break compatibility, so Composer treats it as a major one: `^0.14` does
+not install 0.15. Require the new release to upgrade:
+
+```bash
+composer require silarhi/tabler-ux-components:^0.15
+```
+
+Read the [CHANGELOG](https://github.com/silarhi/tabler-ux-components/blob/main/CHANGELOG.md) first: it starts each
+breaking change with **BC break:** and says what to change. Then check:
+
+- the templates you copied to change their markup (see [Customizing components](/reference/customizing/#the-markup)):
+  they keep the markup of the release you copied them from;
+- the components you installed with the Symfony UX Toolkit: run `ux:install` again to compare them with the new release
+  (see [Installation](/getting-started/installation/#with-the-symfony-ux-toolkit));
+- the Tabler version on the front-end: a component added for a newer Tabler release says "Requires Tabler 1.7+" or
+  "Requires Tabler 1.8+" on its page, and the others keep working with Tabler 1.6+.
+
+## From 0.12 to 0.15
+
+No release from 0.13 to 0.15 breaks compatibility: they add components, props and form options. One case needs a
+look: a component reads a new prop from the attribute of the same name, which it forwarded to the HTML before.
+
+| Release | New prop               | An attribute of that name, given before, now                                       |
+| ------- | ---------------------- | ---------------------------------------------------------------------------------- |
+| 0.13    | `tag` on `Card`        | Sets the root element, instead of a `tag` attribute on the `<div>`                 |
+| 0.13    | `tag` on `Card:Header` | Sets the element, instead of a `tag` attribute on the `<div>`                      |
+| 0.14    | `tag` on `Button`      | Sets the root element, instead of a `tag` attribute on the `<button>` or the `<a>` |
+| 0.14    | `tooltip` on `Card`    | Sets the `title` and `data-bs-toggle="tooltip"` of the card                        |
+
+The components added in 0.15 (`Banner`, `CodeBlock`, `Combobox`, `Dropzone`, `FileIcon`, `PhoneInput`) and the
+`combobox`, `dropzone` and `phone_input` form options require Tabler 1.8+.
