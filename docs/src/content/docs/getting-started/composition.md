@@ -22,6 +22,7 @@ Props cover the common case in a single tag:
 Sub-components take over when the content is more than a string:
 
 ```twig
+{# templates/profile/edit.html.twig #}
 <twig:Tabler:Alert variant="success">
     <twig:Tabler:Alert:Icon><twig:Tabler:Icon name="check" /></twig:Tabler:Alert:Icon>
     <twig:Tabler:Alert:Title>Saved!</twig:Tabler:Alert:Title>
@@ -37,6 +38,7 @@ On composite components, each prop has a matching Twig block whose default rende
 value. Override one block and keep the others:
 
 ```twig
+{# templates/profile/edit.html.twig #}
 <twig:Tabler:Alert variant="success" title="Saved!" description="Your changes are live.">
     <twig:block name="title">
         <twig:Tabler:Alert:Title class="display-6">Custom heading</twig:Tabler:Alert:Title>
@@ -88,6 +90,7 @@ For a row of components, a list component (`Badge:List`, `Avatar:List`, `ButtonL
 gap gives a consistent spacing:
 
 ```twig
+{# templates/invoice/index.html.twig #}
 <twig:Tabler:Badge:List>
     <twig:Tabler:Badge variant="success">Paid</twig:Tabler:Badge>
     <twig:Tabler:Badge variant="warning">Pending</twig:Tabler:Badge>
@@ -101,11 +104,12 @@ through blocks and sub-components only. A prop that names something renders it f
 [Tabler icon](https://tabler.io/icons) name, and custom markup, such as an inline SVG, goes in its `icon` block:
 
 ```twig
+{# templates/dashboard/index.html.twig #}
 <twig:Tabler:Alert variant="info" icon="info-circle" title="Heads up" />
 
 <twig:Tabler:Alert variant="info" title="Heads up">
     <twig:block name="icon">
-        <twig:Tabler:Alert:Icon><svg class="icon">…</svg></twig:Tabler:Alert:Icon>
+        <twig:Tabler:Alert:Icon><svg class="icon">{# ... #}</svg></twig:Tabler:Alert:Icon>
     </twig:block>
 </twig:Tabler:Alert>
 ```
@@ -118,10 +122,15 @@ Classes are declared with [`html_cva()`](https://twig.symfony.com/doc/3.x/functi
 `twig/html-extra`, Twig's take on shadcn's CVA:
 
 ```twig
+{# templates/components/Tabler/Alert.html.twig, in the bundle (simplified) #}
 {% set alert = html_cva(
     base: 'alert',
     variants: {
-        variant: { success: 'alert-success', danger: 'alert-danger', ... },
+        variant: {
+            success: 'alert-success',
+            danger: 'alert-danger',
+            # ...
+        },
         important: { true: 'alert-important', false: '' },
         minor: { true: 'alert-minor', false: '' },
         dismissible: { true: 'alert-dismissible', false: '' },
@@ -133,17 +142,23 @@ Classes are declared with [`html_cva()`](https://twig.symfony.com/doc/3.x/functi
 
 {# html_cva converts boolean recipe values to the string keys 'true'/'false' #}
 <div class="{{ alert.apply({variant, important, minor, dismissible}, attributes.render('class')) }}">
+    {# ... #}
+</div>
 ```
 
 When two axes both emit a color-dependent class (Button's `appearance` × `variant`, Badge's `light` × `variant`), the
 classes live entirely in `compound_variants`, so only one wins:
 
 ```twig
-compound_variants: [
-    { appearance: ['outline'], variant: ['primary'], class: 'btn-outline-primary' },
-    { appearance: ['ghost'],   variant: ['primary'], class: 'btn-ghost-primary' },
-    ...
-]
+{# templates/components/Tabler/Button.html.twig, in the bundle (simplified) #}
+{% set button = html_cva(
+    # ...
+    compound_variants: [
+        { appearance: ['outline'], variant: ['primary'], class: 'btn-outline-primary' },
+        { appearance: ['ghost'], variant: ['primary'], class: 'btn-ghost-primary' },
+        # ...
+    ],
+) %}
 ```
 
 ## File layout

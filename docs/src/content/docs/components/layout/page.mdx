@@ -33,7 +33,7 @@ Tabler's narrower `narrow`, `tight` and `slim`. `fluid` adds `layout-fluid` to t
 the page full-width, those of the navbar and the footer included.
 
 ```twig
-<twig:Tabler:Page title="Reports" fluid>…</twig:Tabler:Page>
+<twig:Tabler:Page title="Reports" fluid>{# ... #}</twig:Tabler:Page>
 ```
 
 ## Composed
@@ -75,12 +75,13 @@ the `id` it points at, replace the `body` block with a `Page:Body`, and render t
 `outerBlocks`:
 
 ```twig
+{# templates/dashboard/index.html.twig #}
 {# in <body>: <a href="#content" class="visually-hidden-focusable skip-link">Skip to main content</a> #}
 <twig:Tabler:Page title="Dashboard">
     <twig:block name="body">
         <twig:Tabler:Page:Body id="content">{{ block(outerBlocks.content) }}</twig:Tabler:Page:Body>
     </twig:block>
-    …
+    {# ... #}
 </twig:Tabler:Page>
 ```
 
@@ -91,13 +92,14 @@ A page can render both navbars, the vertical one first. Since Tabler 1.5, the ve
 both on screen:
 
 ```twig
-{# <html data-bs-navbar-position="combined"> #}
+{# templates/dashboard/index.html.twig #}
+{# with <html data-bs-navbar-position="combined"> #}
 <twig:Tabler:Page title="Dashboard">
     <twig:block name="navbar">
-        <twig:Tabler:Navbar vertical expand="lg">…</twig:Tabler:Navbar>
-        <twig:Tabler:Navbar>…</twig:Tabler:Navbar>
+        <twig:Tabler:Navbar vertical expand="lg">{# ... #}</twig:Tabler:Navbar>
+        <twig:Tabler:Navbar>{# ... #}</twig:Tabler:Navbar>
     </twig:block>
-    …
+    {# ... #}
 </twig:Tabler:Page>
 ```
 

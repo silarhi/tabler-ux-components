@@ -67,6 +67,16 @@ the [`docs/`](docs) folder with [Starlight](https://starlight.astro.build). Each
 with the components themselves: run the script after changing an example or a template, and commit its output. The
 CI fails when a committed render is missing or out of date (`--check`).
 
+The pages follow the [writing guide](https://docs.silarhi.dev/theme/writing/) of the SILARHI documentation:
+
+- a Twig example of more than one line starts with the template it would live in, `{# templates/invoice/index.html.twig #}`;
+  a form example (`docs/examples/form-theme/*.php`) is a whole form type, `App\Form\…Type`, whose initial data follows
+  a `// Preview data` comment that the page leaves out;
+- a prop, a section or a component added in the last three minor releases gets a `<Since version="0.15" />` badge (the
+  kit's READMEs show it as "Added in 0.15"), and a change that needs an action from users a section of the
+  [Upgrading](https://tabler-ux-components.silarhi.dev/upgrading/) page;
+- a new component goes in the [components list](https://tabler-ux-components.silarhi.dev/reference/components/) too.
+
 ```bash
 php docs/scripts/render-examples.php          # every example
 php docs/scripts/render-examples.php card     # the examples of docs/examples/card/ only

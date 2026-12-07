@@ -3,7 +3,10 @@ title: CodeBlock
 description: A snippet of code with an optional header, a copy button, line numbers and highlighted lines.
 ---
 
+import Since from '@silarhi/docs-kit/components/Since.astro'
 import Example from '../../../../components/Example.astro'
+
+<Since version="0.15" />
 
 A snippet of code on a tinted surface (`.code-block`), with a copy button: the `tabler.js` clipboard
 (`data-bs-toggle="clipboard"`) copies the text of the `<pre>`. Without a header, the button floats in the top right

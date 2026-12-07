@@ -65,6 +65,12 @@ function readme(string $page, string $examples): array
 
         return "```twig {\"preview\":true}\n" . trim((string) file_get_contents($file)) . "\n```";
     }, $body);
+    // <Since version="0.14" /> becomes the text of its badge
+    $body = (string) preg_replace_callback('/<Since version="(?<version>[^"]+)"(?: type="(?<type>[a-z]+)")? \/>/', static function (array $since): string {
+        $label = ['changed' => 'Changed', 'deprecated' => 'Deprecated'][$since['type'] ?? ''] ?? 'Added';
+
+        return "*{$label} in {$since['version']}*";
+    }, $body);
     // Links to other pages of the site
     $body = str_replace('](/', '](' . SITE . '/', $body);
     // The Toolkit renders the installation steps in place of the directive, before the first section

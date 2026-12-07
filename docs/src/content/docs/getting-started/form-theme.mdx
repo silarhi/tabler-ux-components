@@ -5,6 +5,7 @@ sidebar:
     order: 3
 ---
 
+import Since from '@silarhi/docs-kit/components/Since.astro'
 import Example from '../../../components/Example.astro'
 
 The bundle ships two [Symfony form themes](https://symfony.com/doc/current/form/form_themes.html) built on Symfony's
@@ -36,6 +37,7 @@ Symfony's `bootstrap_5_horizontal_layout.html.twig` does. Override its `form_lab
 to change the widths. A theme can also apply to a single form:
 
 ```twig
+{# templates/invoice/new.html.twig #}
 {% form_theme form '@TablerUxComponents/form/tabler_horizontal_layout.html.twig' %}
 
 {{ form(form) }}
@@ -97,6 +99,8 @@ receiving the choice, its key and its value, like `choice_attr`'s. The labels ar
 
 ## Comboboxes
 
+<Since version="0.15" />
+
 `combobox: true` on a `ChoiceType` rendered as a `<select>` (not `expanded`), and its subtypes (`EntityType`,
 `EnumType`, `CountryType`…), lets `tabler.js` turn it into a [Combobox](/components/forms/combobox/#native-select)
 (`data-bs-toggle="combobox"`, Tabler 1.8+): a search field, and tags for a `multiple` choice. The `<select>` stays in the
@@ -110,6 +114,8 @@ The `placeholder` option becomes the combobox placeholder; Symfony gives a `mult
 
 ## Dropzones
 
+<Since version="0.15" />
+
 `dropzone` on a `FileType` renders it in a [Dropzone](/components/forms/dropzone/) (`data-bs-toggle="dropzone"`, Tabler
 1.8+): a large area to drop files on, with the list of the chosen files. It takes `true`, or the props of the component:
 `title` and `hint` (translated with the field's `translation_domain`), `icon`, `maxSize`, `maxFiles`, `url`,
@@ -121,6 +127,8 @@ Without `url`, `tabler.js` writes the files back to the input and they go with t
 `UploadedFile`s as usual. The field's `attr` goes on the input.
 
 ## Phone inputs
+
+<Since version="0.15" />
 
 `phone_input` on a `TelType` lets `tabler.js` put a country picker in front of the input and format the number
 ([PhoneInput](/components/forms/phone-input/), `data-bs-toggle="phone-input"`, Tabler 1.8+; load `tabler-flags.css`). It
@@ -135,18 +143,18 @@ an initial value with its dial code selects the country. `'hiddenInput' => null`
 
 ## Options
 
-| Option          | Types                       | Default | Description                                                                      |
-| --------------- | --------------------------- | ------- | -------------------------------------------------------------------------------- |
-| `icon`          | every field                 | `null`  | An icon in the field (`InputIcon`)                                               |
-| `icon_position` | every field                 | `'end'` | `start` or `end`                                                                 |
-| `loader`        | every field                 | `false` | A spinner in the field instead of the icon                                       |
-| `stepper`       | `IntegerType`, `NumberType` | `false` | Decrease and increase buttons (`NumberInput`, Tabler 1.7+)                       |
-| `choice_style`  | `ChoiceType`                | `null`  | `segmented`, `selectgroup`, `pills` or `boxes`, when `expanded`                  |
-| `choice_icon`   | `ChoiceType`                | `null`  | The icon of each choice: an array keyed like `choices`, or a callable            |
-| `switch`        | `CheckboxType`              | `false` | A toggle switch (`form-switch`)                                                  |
-| `combobox`      | `ChoiceType`                | `false` | A combobox, when not `expanded` (`data-bs-toggle="combobox"`, Tabler 1.8+)       |
-| `dropzone`      | `FileType`                  | `false` | A `Dropzone`: `true`, or its props (Tabler 1.8+)                                 |
-| `phone_input`   | `TelType`                   | `false` | A country picker and formatting: `true`, or the `PhoneInput` props (Tabler 1.8+) |
+| Option          | Types                       | Default | Description                                                                                               |
+| --------------- | --------------------------- | ------- | --------------------------------------------------------------------------------------------------------- |
+| `icon`          | every field                 | `null`  | An icon in the field (`InputIcon`)                                                                        |
+| `icon_position` | every field                 | `'end'` | `start` or `end`                                                                                          |
+| `loader`        | every field                 | `false` | A spinner in the field instead of the icon                                                                |
+| `stepper`       | `IntegerType`, `NumberType` | `false` | Decrease and increase buttons (`NumberInput`, Tabler 1.7+)                                                |
+| `choice_style`  | `ChoiceType`                | `null`  | `segmented`, `selectgroup`, `pills` or `boxes`, when `expanded`                                           |
+| `choice_icon`   | `ChoiceType`                | `null`  | The icon of each choice: an array keyed like `choices`, or a callable                                     |
+| `switch`        | `CheckboxType`              | `false` | A toggle switch (`form-switch`)                                                                           |
+| `combobox`      | `ChoiceType`                | `false` | <Since version="0.15" /> A combobox, when not `expanded` (`data-bs-toggle="combobox"`, Tabler 1.8+)       |
+| `dropzone`      | `FileType`                  | `false` | <Since version="0.15" /> A `Dropzone`: `true`, or its props (Tabler 1.8+)                                 |
+| `phone_input`   | `TelType`                   | `false` | <Since version="0.15" /> A country picker and formatting: `true`, or the `PhoneInput` props (Tabler 1.8+) |
 
 The theme blocks are in `templates/form/tabler_widgets.html.twig`, shared by both themes: override them in your own form
-theme, used after the Tabler one, to change a widget.
+theme, used after the Tabler one, to change a widget (see [Customizing components](/reference/customizing/#form-themes)).
