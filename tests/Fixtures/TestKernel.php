@@ -34,13 +34,16 @@ use Twig\Extra\TwigExtraBundle\TwigExtraBundle;
  * under test. Used by KernelTestCase to render components and assert HTML.
  *
  * The WITHOUT_TWIG_EXTRA_BUNDLE environment leaves TwigExtraBundle out, so
- * the bundle registers `html_cva()` itself.
+ * the bundle registers `html_cva()` itself. The WITH_APP_TEMPLATES one uses
+ * tests/Fixtures/app/templates as the application's templates, which override
+ * some components.
  */
 final class TestKernel extends Kernel
 {
     use MicroKernelTrait;
 
     public const WITHOUT_TWIG_EXTRA_BUNDLE = 'test_without_twig_extra';
+    public const WITH_APP_TEMPLATES = 'test_app_templates';
 
     /**
      * @return iterable<BundleInterface>
@@ -87,7 +90,9 @@ final class TestKernel extends Kernel
         }
 
         $container->extension('twig', [
-            'default_path' => '%kernel.project_dir%/tests/Fixtures/templates',
+            'default_path' => self::WITH_APP_TEMPLATES === $this->environment
+                ? '%kernel.project_dir%/tests/Fixtures/app/templates'
+                : '%kernel.project_dir%/tests/Fixtures/templates',
             'strict_variables' => true,
         ]);
 
