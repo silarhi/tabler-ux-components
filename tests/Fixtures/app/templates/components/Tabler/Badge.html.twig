@@ -1,0 +1,3 @@
+{# Replaces the bundle's Badge: the override test of TablerUxComponentsBundleTest #}
+{% props variant = 'primary' %}
+<span {{ attributes.defaults({class: 'app-badge app-badge-' ~ variant}) }}>{% block content %}{% endblock %}</span>

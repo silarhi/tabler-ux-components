@@ -1,0 +1,8 @@
+{# Extends the bundle's Alert and replaces its icon block: the example of reference/customizing.md #}
+{% extends '@TablerUxComponents/components/Tabler/Alert.html.twig' %}
+
+{% block icon %}
+    <twig:Tabler:Alert:Icon>
+        <twig:Tabler:Icon name="{{ icon ?? (variant == 'success' ? 'check' : 'info-circle') }}" />
+    </twig:Tabler:Alert:Icon>
+{% endblock %}

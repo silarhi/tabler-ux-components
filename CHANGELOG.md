@@ -5,6 +5,16 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.16.0] - Unreleased
+
+### Changed
+
+- The application's templates now come before the bundle's: `templates/components/Tabler/Alert.html.twig` replaces the
+  bundle's `Alert` wherever it renders, including inside the other components and the form themes, and can extend it
+  through `@TablerUxComponents/components/Tabler/Alert.html.twig` to override one block. The bundle used to prepend its
+  `templates/` directory to the Twig paths, so such a file had no effect. See
+  [Customizing components](https://tabler-ux-components.silarhi.dev/reference/customizing/).
+
 ## [0.15.0] - 2026-12-02
 
 ### Added
@@ -276,6 +286,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 First release: Tabler components as anonymous Symfony UX Twig Components (`<twig:Tabler:…>`), each with an all-in-one form driven by props and sub-components for fine-grained composition. Alert, Avatar, Badge, Breadcrumb, Button, Card, Carousel, Datagrid, Divider, Dropdown, Empty, Icon, Modal, Nav, Navbar, Offcanvas, PageHeader, Pagination, Placeholder, Popover, Progress, Prose, Ribbon, SegmentedControl, Spinner, Status, Step, SwitchIcon, Table, Tabs, Timeline, Toast, Tooltip and Tracking. Requires PHP 8.2+, Symfony 6.4 / 7.x / 8.x, Symfony UX Twig Component 2.21+ / 3.x and Twig 3.12+.
 
+[0.16.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.13.0...v0.14.0
 [0.13.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.12.0...v0.13.0

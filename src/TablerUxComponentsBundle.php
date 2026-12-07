@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Silarhi\TablerUxComponents;
 
 use Silarhi\TablerUxComponents\DependencyInjection\HtmlExtensionPass;
+use Silarhi\TablerUxComponents\DependencyInjection\TemplatePathPass;
 use Silarhi\TablerUxComponents\Form\Extension\ChoiceStyleTypeExtension;
 use Silarhi\TablerUxComponents\Form\Extension\ComboboxTypeExtension;
 use Silarhi\TablerUxComponents\Form\Extension\DropzoneTypeExtension;
@@ -34,9 +35,10 @@ use Twig\Extra\Html\HtmlExtension;
  * Components live under templates/components/Tabler/ and are invoked
  * with the `Tabler:` prefix, e.g. <twig:Tabler:Alert>.
  *
- * The bundle prepends its templates/ dir as a non-namespaced Twig path
- * so ux-twig-component's anonymous component finder discovers everything
- * under components/Tabler/.
+ * The bundle adds its templates/ dir to Twig's main namespace, after the
+ * application's paths, so ux-twig-component's anonymous component finder
+ * discovers everything under components/Tabler/ and an application template
+ * at the same path replaces the bundle's.
  *
  * It registers twig/html-extra's HtmlExtension (`html_cva()`, which the
  * components use) unless the application already does, as TwigExtraBundle
@@ -54,15 +56,8 @@ final class TablerUxComponentsBundle extends AbstractBundle
 
         // After the autoconfiguration (100) and before TwigBundle collects the extensions (0)
         $container->addCompilerPass(new HtmlExtensionPass(), PassConfig::TYPE_BEFORE_OPTIMIZATION, 1);
-    }
-
-    public function prependExtension(ContainerConfigurator $container, ContainerBuilder $builder): void
-    {
-        $container->extension('twig', [
-            'paths' => [
-                __DIR__ . '/../templates' => null,
-            ],
-        ]);
+        // After TwigBundle's extension has registered the application's paths
+        $container->addCompilerPass(new TemplatePathPass(__DIR__ . '/../templates'));
     }
 
     /**
