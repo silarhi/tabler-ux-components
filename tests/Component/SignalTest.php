@@ -17,7 +17,7 @@ use Silarhi\TablerUxComponents\Tests\ComponentTestCase;
 
 final class SignalTest extends ComponentTestCase
 {
-    public function testLabelledSignalIsAnImage(): void
+    public function testLabeledSignalIsAnImage(): void
     {
         $html = $this->renderComponent('<twig:Tabler:Signal value="2" variant="orange" aria-label="Priority: high" />');
 
@@ -31,7 +31,7 @@ final class SignalTest extends ComponentTestCase
         );
     }
 
-    public function testUnlabelledSignalIsHiddenAndHonoursMax(): void
+    public function testUnlabeledSignalIsHiddenAndHonorsMax(): void
     {
         $html = $this->renderComponent('<twig:Tabler:Signal value="1" max="4" />');
 
