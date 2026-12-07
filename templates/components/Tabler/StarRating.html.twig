@@ -54,7 +54,7 @@
 {#- Composed stars ignore `value` and `max`: an "N out of M" label built from them would be wrong, so a composed
     rating only gets role="img" when it has its own aria-label -#}
 {% set composed = stars != default_stars %}
-{% set labelled = 'aria-label' in attributes.all|keys %}
+{% set labeled = 'aria-label' in attributes.all|keys %}
 
-<div {{ attributes.defaults({class: 'stars'}|merge(labelled or not composed ? {role: 'img'} : {})|merge(composed ? {} : {'aria-label': value ~ ' out of ' ~ max})) }}>{{ stars }}</div>
+<div {{ attributes.defaults({class: 'stars'}|merge(labeled or not composed ? {role: 'img'} : {})|merge(composed ? {} : {'aria-label': value ~ ' out of ' ~ max})) }}>{{ stars }}</div>
 {% endapply ~%}
