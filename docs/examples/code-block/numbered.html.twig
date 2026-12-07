@@ -1,2 +1,3 @@
+{# templates/docs/clipboard.html.twig #}
 {% set share = "const button = document.querySelector('#share')\n\nClipboard.getOrCreateInstance(button, {\n    text: window.location.href,\n}).copy()" %}
 <twig:Tabler:CodeBlock id="share-code" code="{{ share }}" title="share.js" numbered highlight="{{ [3, 4, 5] }}" />

@@ -1,3 +1,4 @@
+{# templates/document/index.html.twig #}
 <div class="d-flex flex-wrap gap-3">
     {% for type in ['pdf', 'doc', 'xls', 'ppt', 'zip', 'png', 'mp4', 'json'] %}
         <twig:Tabler:FileIcon type="{{ type }}" label="{{ type|upper }} file" />
