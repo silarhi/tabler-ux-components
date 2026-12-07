@@ -11,10 +11,24 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  */
 
-use Symfony\Component\Form\Extension\Core\Type\TelType;
+// src/Form/ContactType.php
 
-$builder->add('phone', TelType::class, [
-    'data' => '+33612345678',
-    'phone_input' => ['country' => 'fr', 'preferredCountries' => ['fr', 'be', 'ch']],
-    'help' => 'Submitted as +33612345678.',
-]);
+namespace App\Form;
+
+use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\TelType;
+use Symfony\Component\Form\FormBuilderInterface;
+
+final class ContactType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder->add('phone', TelType::class, [
+            'phone_input' => ['country' => 'fr', 'preferredCountries' => ['fr', 'be', 'ch']],
+            'help' => 'Submitted as +33612345678.',
+        ]);
+    }
+}
+
+// Preview data, left out of the documentation
+return ['phone' => '+33612345678'];

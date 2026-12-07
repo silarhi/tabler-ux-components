@@ -11,15 +11,27 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  */
 
-use Symfony\Component\Form\Extension\Core\Type\FileType;
+// src/Form/ExpenseReportType.php
 
-$builder->add('attachments', FileType::class, [
-    'multiple' => true,
-    'attr' => ['accept' => 'image/*,.pdf'],
-    'dropzone' => [
-        'icon' => 'cloud-upload',
-        'hint' => 'Images or PDF, 5 MB each',
-        'maxSize' => 5 * 1024 * 1024,
-        'maxFiles' => 5,
-    ],
-]);
+namespace App\Form;
+
+use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
+use Symfony\Component\Form\FormBuilderInterface;
+
+final class dropzone extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder->add('attachments', FileType::class, [
+            'multiple' => true,
+            'attr' => ['accept' => 'image/*,.pdf'],
+            'dropzone' => [
+                'icon' => 'cloud-upload',
+                'hint' => 'Images or PDF, 5 MB each',
+                'maxSize' => 5 * 1024 * 1024,
+                'maxFiles' => 5,
+            ],
+        ]);
+    }
+}

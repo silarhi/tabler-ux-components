@@ -11,8 +11,23 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  */
 
-use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+// src/Form/NotificationSettingsType.php
 
-$builder
-    ->add('notifications', CheckboxType::class, ['switch' => true, 'required' => false, 'data' => true])
-    ->add('newsletter', CheckboxType::class, ['switch' => true, 'required' => false]);
+namespace App\Form;
+
+use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
+use Symfony\Component\Form\FormBuilderInterface;
+
+final class NotificationSettingsType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        $builder
+            ->add('notifications', CheckboxType::class, ['switch' => true, 'required' => false])
+            ->add('newsletter', CheckboxType::class, ['switch' => true, 'required' => false]);
+    }
+}
+
+// Preview data, left out of the documentation
+return ['notifications' => true];

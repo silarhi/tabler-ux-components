@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 use Silarhi\TablerUxComponents\Tests\Fixtures\TestKernel;
 use Symfony\Component\Filesystem\Filesystem;
-use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormFactoryInterface;
+use Symfony\Component\Form\FormTypeInterface;
 use Twig\Environment;
 
 // Renders the examples of the documentation with the components themselves, so the previews and the HTML the pages
@@ -25,8 +25,9 @@ use Twig\Environment;
 //     php docs/scripts/render-examples.php --check    # fails when a committed render is missing or out of date (CI)
 //
 // Reads docs/examples/<component>/<example>.html.twig, writes docs/src/data/examples/<component>/<example>.html.
-// A docs/examples/<group>/<example>.php file is a form example instead: it adds fields to `$builder`, a form named
-// `form`, rendered with `form_widget()` through the Tabler form theme.
+// A docs/examples/<group>/<example>.php file is a form example instead: it declares a form type, rendered as a form
+// named `form` with `form_widget()` through the Tabler form theme. It may then return the initial data of the form,
+// after a `// Preview data` comment that the page leaves out.
 
 require \dirname(__DIR__, 2) . '/vendor/autoload.php';
 
@@ -64,11 +65,17 @@ foreach ($files as $file) {
     }
 
     if (str_ends_with($path, '.php')) {
-        $builder = $formFactory->createNamedBuilder('form');
-        (static function (FormBuilderInterface $builder, string $path): void {
-            require $path;
-        })($builder, $path);
-        $html = $formTheme->render(['form' => $builder->getForm()->createView()]);
+        $declared = get_declared_classes();
+        $data = (static fn (string $path): mixed => require $path)($path);
+        $types = array_values(array_filter(
+            array_diff(get_declared_classes(), $declared),
+            static fn (string $class): bool => is_subclass_of($class, FormTypeInterface::class) && (new ReflectionClass($class))->getFileName() === realpath($path),
+        ));
+        if (1 !== \count($types)) {
+            throw new RuntimeException("{$path}: declare one form type.");
+        }
+        $form = $formFactory->createNamed('form', $types[0], \is_array($data) ? $data : null);
+        $html = $formTheme->render(['form' => $form->createView()]);
     } else {
         $html = $twig->createTemplate((string) file_get_contents($path), $name)->render();
     }
