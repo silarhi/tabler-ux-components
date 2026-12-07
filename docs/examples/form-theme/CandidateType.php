@@ -21,7 +21,7 @@ use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\FormBuilderInterface;
 
-final class combobox extends AbstractType
+final class CandidateType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
@@ -42,6 +42,3 @@ final class combobox extends AbstractType
             ]);
     }
 }
-
-// Preview data, left out of the documentation
-return ['skills' => ['php', 'js']];

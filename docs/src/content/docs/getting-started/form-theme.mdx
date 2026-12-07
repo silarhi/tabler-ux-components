@@ -53,7 +53,7 @@ Tabler's red asterisk from the `required` class Symfony adds to their label.
 or a name with an icon set prefix (`lucide:search`) with [Symfony UX Icons](/components/content/icon/). `loader: true`
 shows a spinner instead, for a field that is checking its value.
 
-<Example name="form-theme/input-icon" />
+<Example name="form-theme/UserFilterType" />
 
 Any field rendered as a single input takes it: text, email, password, search, URL, a date or a time with
 `widget: 'single_text'`… Hidden fields ignore it.
@@ -64,7 +64,7 @@ Any field rendered as a single input takes it: text, email, password, search, UR
 Tabler's number input (`data-bs-toggle="number-input"`, Tabler 1.7+). `tabler.js` keeps the value within the `min` and
 `max` attributes and rounds it to `step`:
 
-<Example name="form-theme/stepper" />
+<Example name="form-theme/BookingType" />
 
 A disabled field disables its buttons too. The stepper takes the place of an `icon`.
 
@@ -82,7 +82,7 @@ radios, or its checkboxes with `multiple: true`:
 
 Without `choice_style`, or on a choice that is not expanded, the field keeps Bootstrap's checks or `<select>`.
 
-<Example name="form-theme/choice-style" />
+<Example name="form-theme/ProjectFilterType" />
 
 `choice_icon` gives each choice an icon: an array keyed like the `choices` option (as `choice_attr`), or a callable
 receiving the choice, its key and its value, like `choice_attr`'s. The labels are translated with
@@ -95,7 +95,7 @@ receiving the choice, its key and its value, like `choice_attr`'s. The labels ar
 `switch: true` on a `CheckboxType` renders it as a toggle switch (`form-check form-switch`). It adds Symfony's
 `checkbox-switch` label class, so it works with the Bootstrap 5 themes too.
 
-<Example name="form-theme/switch" />
+<Example name="form-theme/NotificationSettingsType" />
 
 ## Comboboxes
 
@@ -106,7 +106,7 @@ receiving the choice, its key and its value, like `choice_attr`'s. The labels ar
 (`data-bs-toggle="combobox"`, Tabler 1.8+): a search field, and tags for a `multiple` choice. The `<select>` stays in the
 page with its value, so the form and its validation work as before.
 
-<Example name="form-theme/combobox" minHeight="16rem" />
+<Example name="form-theme/CandidateType" minHeight="16rem" />
 
 The `placeholder` option becomes the combobox placeholder; Symfony gives a `multiple` choice none, so set its
 `data-placeholder` attribute. Other `tabler.js` options go in `attr` too (`data-bs-search`, `data-bs-max-items`,
@@ -121,7 +121,7 @@ The `placeholder` option becomes the combobox placeholder; Symfony gives a `mult
 `title` and `hint` (translated with the field's `translation_domain`), `icon`, `maxSize`, `maxFiles`, `url`,
 `paramName` and `autoUpload`.
 
-<Example name="form-theme/dropzone" />
+<Example name="form-theme/ExpenseReportType" />
 
 Without `url`, `tabler.js` writes the files back to the input and they go with the form, so the field gets its
 `UploadedFile`s as usual. The field's `attr` goes on the input.
@@ -135,7 +135,7 @@ Without `url`, `tabler.js` writes the files back to the input and they go with t
 takes `true`, or the props of the component: `country`, `preferredCountries`, `onlyCountries`, `hiddenInput`, `format`,
 `autoDetect`, `countryLabel`, `searchPlaceholder` and `container`.
 
-<Example name="form-theme/phone-input" minHeight="20rem" />
+<Example name="form-theme/ContactType" minHeight="20rem" />
 
 The field submits the international number (`+33612345678`): `tabler.js` adds a hidden input with the field's name after
 the visible one, so its value wins, and without JavaScript the number as typed is sent. Store and validate that number;

@@ -70,8 +70,8 @@ CI fails when a committed render is missing or out of date (`--check`).
 The pages follow the [writing guide](https://docs.silarhi.dev/theme/writing/) of the SILARHI documentation:
 
 - a Twig example of more than one line starts with the template it would live in, `{# templates/invoice/index.html.twig #}`;
-  a form example (`docs/examples/form-theme/*.php`) is a whole form type, `App\Form\…Type`, whose initial data follows
-  a `// Preview data` comment that the page leaves out;
+  a form example is a whole form type, `docs/examples/form-theme/ContactType.php` for `App\Form\ContactType`, starting
+  with `// src/Form/ContactType.php`; its initial data goes in `docs/examples/form-theme/preview-data.json`;
 - a prop, a section or a component added in the last three minor releases gets a `<Since version="0.15" />` badge (the
   kit's READMEs show it as "Added in 0.15"), and a change that needs an action from users a section of the
   [Upgrading](https://tabler-ux-components.silarhi.dev/upgrading/) page;

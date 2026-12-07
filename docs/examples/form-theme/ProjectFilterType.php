@@ -43,6 +43,3 @@ final class ProjectFilterType extends AbstractType
             ]);
     }
 }
-
-// Preview data, left out of the documentation
-return ['period' => 'week', 'tags' => ['feature']];

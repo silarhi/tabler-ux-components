@@ -11,24 +11,21 @@ declare(strict_types=1);
  * with this source code in the file LICENSE.
  */
 
-// src/Form/ContactType.php
+// src/Form/BookingType.php
 
 namespace App\Form;
 
 use Symfony\Component\Form\AbstractType;
-use Symfony\Component\Form\Extension\Core\Type\TelType;
+use Symfony\Component\Form\Extension\Core\Type\IntegerType;
+use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\FormBuilderInterface;
 
-final class ContactType extends AbstractType
+final class BookingType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $builder->add('phone', TelType::class, [
-            'phone_input' => ['country' => 'fr', 'preferredCountries' => ['fr', 'be', 'ch']],
-            'help' => 'Submitted as +33612345678.',
-        ]);
+        $builder
+            ->add('seats', IntegerType::class, ['stepper' => true, 'attr' => ['min' => 1, 'max' => 20]])
+            ->add('hours', NumberType::class, ['stepper' => true, 'scale' => 2, 'attr' => ['min' => 0, 'step' => 0.25]]);
     }
 }
-
-// Preview data, left out of the documentation
-return ['phone' => '+33612345678'];
