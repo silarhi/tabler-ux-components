@@ -8,12 +8,12 @@
         "preview": "astro preview"
     },
     "dependencies": {
-        "@astrojs/starlight": "^0.43.0",
+        "@astrojs/starlight": "^0.43.2",
         "@silarhi/docs-kit": "^0.12.0",
         "@tabler/icons-webfont": "3.55.0",
-        "astro": "^7.4.7",
-        "prettier": "^3.9.10",
-        "sass": "^1.108.1"
+        "astro": "^7.4.14",
+        "prettier": "^3.10.2",
+        "sass": "^1.108.2"
     },
     "packageManager": "pnpm@12.26.0"
 }
