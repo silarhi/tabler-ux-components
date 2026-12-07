@@ -46,19 +46,42 @@ your layout:
 
 ## The markup
 
-Twig searches the bundle's templates before the application's `templates/` directory: a file of yours at
-`templates/components/Tabler/Alert.html.twig`, or under `templates/bundles/TablerUxComponentsBundle/`, does not
-replace the bundle's `Alert`.
+A template of your application replaces the bundle's: Twig searches your `templates/` directory first. To change the
+markup of `Alert` everywhere, write `templates/components/Tabler/Alert.html.twig`; every `<twig:Tabler:Alert>` then
+renders it, including the ones the other components and the form themes render. A sub-component is a template of its
+own: `templates/components/Tabler/Alert/Title.html.twig` replaces `Alert:Title`, and the bundle's `Alert` renders
+yours.
 
-To change the markup of a component, copy its template under a prefix of your own, for example from
-`vendor/silarhi/tabler-ux-components/templates/components/Tabler/Alert.html.twig` to
-`templates/components/App/Alert.html.twig`, and render it as `<twig:App:Alert>`. The sub-components it renders stay
-the bundle's: copy them as well to change them.
+To change one block and keep the rest, extend the bundle's template through the `@TablerUxComponents` namespace and
+override the block. Here an alert without `icon` gets one from its variant:
+
+```twig
+{# templates/components/Tabler/Alert.html.twig #}
+{% extends '@TablerUxComponents/components/Tabler/Alert.html.twig' %}
+
+{% block icon %}
+    <twig:Tabler:Alert:Icon>
+        <twig:Tabler:Icon name="{{ icon ?? (variant == 'success' ? 'check' : 'info-circle') }}" />
+    </twig:Tabler:Alert:Icon>
+{% endblock %}
+```
+
+The blocks see the props of the component, here `icon` and `variant`. The blocks of each component are listed on its
+page.
+
+To replace the whole template, copy it from `vendor/silarhi/tabler-ux-components/templates/components/Tabler/` and edit
+the copy. It no longer follows the releases of the bundle: compare it with the new template when you upgrade. An
+extending template keeps the props and the other blocks of the bundle, so it only breaks if the block you override is
+renamed.
 
 To own every component, install them with the [Symfony UX Toolkit](/getting-started/installation/#with-the-symfony-ux-toolkit)
 instead of the bundle: their templates are then files of your application, in `templates/components/Tabler/`.
 
-Either way, a copy no longer follows the releases of the bundle: compare it with the new template when you upgrade.
+:::note
+Before 0.16, Twig searched the bundle's templates first, so `templates/components/Tabler/` had no effect. Components
+are replaced there, not in `templates/bundles/TablerUxComponentsBundle/`, which only replaces the form themes (see
+below).
+:::
 
 ## Form themes
 
