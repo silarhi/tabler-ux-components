@@ -1,0 +1,91 @@
+---
+title: Bundle services
+description: What TablerUxComponentsBundle registers, its Twig paths, the html_cva() extension and the form type extensions, and the exceptions of the form options.
+sidebar:
+    order: 2
+---
+
+import Since from '@silarhi/docs-kit/components/Since.astro'
+
+`Silarhi\TablerUxComponents\TablerUxComponentsBundle` has no configuration options, no console command, and
+dispatches no event. It registers Twig paths, one Twig extension and, with `symfony/form`, the form type extensions
+behind the [form themes](/getting-started/form-theme/).
+
+An application without a Symfony kernel uses none of them: it wires UX Twig Component's runtime by hand, as
+[Without the bundle](https://github.com/silarhi/tabler-ux-components#without-the-bundle) in the README shows.
+
+## Twig paths
+
+The bundle adds its `templates/` directory to TwigBundle's `paths`, so it is reachable two ways:
+
+| Name                  | Resolves                                                                                                                       |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| No namespace          | `components/Tabler/…`: the components, found by UX Twig Component's anonymous component finder as `Tabler:…`                   |
+| `@TablerUxComponents` | `form/tabler_layout.html.twig`, `form/tabler_horizontal_layout.html.twig` and `form/tabler_widgets.html.twig`: the form themes |
+
+Twig searches the bundle's directory before the application's `templates/`: a file of yours at the path of a
+component does not replace it. See [Customizing components](/reference/customizing/) for what to do instead.
+
+## Services
+
+None of the services is public.
+
+| Service ID                                 | Class                           | Tag              |
+| ------------------------------------------ | ------------------------------- | ---------------- |
+| `tabler_ux_components.twig.html_extension` | `Twig\Extra\Html\HtmlExtension` | `twig.extension` |
+
+It provides [`html_cva()`](https://twig.symfony.com/doc/3.x/functions/html_cva.html), which the components use for
+their classes. Twig refuses an extension registered twice, so the bundle removes this service when the application
+registers another `HtmlExtension`: TwigExtraBundle's `twig.extension.html`, or a service of its own.
+
+### Form type extensions
+
+The bundle registers them only when `symfony/form` is installed, each under its class name, with the
+`form.type_extension` tag. They are in the `Silarhi\TablerUxComponents\Form\Extension` namespace and are `final`: to
+change what an option does, override the form theme block that renders it (see
+[Customizing components](/reference/customizing/#form-themes)).
+
+| Class                                              | Extends                     | Options                           | Sets in the view                                                      |
+| -------------------------------------------------- | --------------------------- | --------------------------------- | --------------------------------------------------------------------- |
+| `ChoiceStyleTypeExtension`                         | `ChoiceType`                | `choice_style`, `choice_icon`     | `tabler_choice_style`, `tabler_choice_icons`                          |
+| `ComboboxTypeExtension` <Since version="0.15" />   | `ChoiceType`                | `combobox`                        | `data-bs-toggle="combobox"` in `attr`, unless already set             |
+| `DropzoneTypeExtension` <Since version="0.15" />   | `FileType`                  | `dropzone`                        | `tabler_dropzone`                                                     |
+| `InputIconTypeExtension`                           | `FormType` (every field)    | `icon`, `icon_position`, `loader` | `tabler_icon`, `tabler_icon_position`, `tabler_loader`                |
+| `NumberStepperTypeExtension`                       | `IntegerType`, `NumberType` | `stepper`                         | `tabler_stepper`                                                      |
+| `PhoneInputTypeExtension` <Since version="0.15" /> | `TelType`                   | `phone_input`                     | `data-bs-toggle="phone-input"` and the props as `data-bs-*` in `attr` |
+| `SwitchTypeExtension`                              | `CheckboxType`              | `switch`                          | The `checkbox-switch` class in `label_attr`                           |
+
+The options, their types and their defaults are listed in the [form theme](/getting-started/form-theme/#options)
+page. An attribute you set in `attr` wins over the ones the extensions add.
+
+## Exceptions
+
+The bundle defines no exception class. Symfony's OptionsResolver checks the form options when the form is built, and
+throws `Symfony\Component\OptionsResolver\Exception\InvalidOptionsException` for:
+
+- a value outside the allowed ones: `choice_style` other than `segmented`, `selectgroup`, `pills`, `boxes` or `null`,
+  `icon_position` other than `start` or `end`;
+- a value of the wrong type: `combobox`, `loader`, `stepper` or `switch` that is not a `bool`, `icon` that is not a
+  string;
+- an unknown key in the array given to `dropzone` or `phone_input`, with the keys it supports in the message.
+
+```php
+// src/Form/ExpenseReportType.php
+namespace App\Form;
+
+use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
+use Symfony\Component\Form\FormBuilderInterface;
+
+final class ExpenseReportType extends AbstractType
+{
+    public function buildForm(FormBuilderInterface $builder, array $options): void
+    {
+        // Throws an InvalidOptionsException, its message ending with: The "dropzone" option does not
+        // support "maxFileSize"; use title, hint, icon, maxSize, maxFiles, url, paramName, autoUpload.
+        $builder->add('attachments', FileType::class, [
+            'dropzone' => ['maxFileSize' => 5 * 1024 * 1024],
+        ]);
+    }
+}
+```

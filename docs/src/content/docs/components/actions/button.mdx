@@ -3,6 +3,7 @@ title: Button
 description: A button or a link styled as a button, with colors, appearances, sizes and states.
 ---
 
+import Since from '@silarhi/docs-kit/components/Since.astro'
 import Example from '../../../../components/Example.astro'
 
 Renders a `<button type="button">`, an `<a role="button">` when `href` is set, or the element named by
@@ -98,6 +99,8 @@ default:
 
 ## Other elements
 
+<Since version="0.14" />
+
 `tag` picks the element: `button`, `a`, `label` or `span`. Left `null` (the default), it is an `<a>` with `href` and a
 `<button>` without; an explicit `tag` wins over `href`. A `label` or a `span` gets no `type`, `href` nor `role`, and
 `disabled` sets the `disabled` class and `aria-disabled="true"` on it.
@@ -133,7 +136,7 @@ forwarded to the button:
 | `appearance`  | string  | `'filled'`  | `filled` `outline` `ghost` `link` (`btn-link`) `action` (`btn-action`); `link` and `action` ignore `variant`  |
 | `size`        | string  | `'md'`      | `sm` `md` `lg` `xl`                                                                                           |
 | `href`        | string? | `null`      | Renders `<a href role="button">` instead of `<button>`, unless `tag` names another element                    |
-| `tag`         | string? | `null`      | `button` `a` `label` `span`; `null` for `<a>` with `href`, else `<button>`                                    |
+| `tag`         | string? | `null`      | <Since version="0.14" /> `button` `a` `label` `span`; `null` for `<a>` with `href`, else `<button>`           |
 | `type`        | string  | `'button'`  | `button` `submit` `reset`, only on a `<button>`                                                               |
 | `pill`        | bool    | `false`     | Fully rounded corners (`btn-pill`)                                                                            |
 | `square`      | bool    | `false`     | No border radius (`btn-square`)                                                                               |

@@ -7,8 +7,9 @@
  *     <Example name="alert/all-in-one" />
  *
  * Reads docs/examples/<name>.html.twig and its render, docs/src/data/examples/<name>.html
- * (`php docs/scripts/render-examples.php`). A form example is docs/examples/<name>.php instead, which adds fields
- * to `$builder`, shown in a PHP tab without its file header. The preview is an iframe, so Tabler's CSS never reaches the page.
+ * (`php docs/scripts/render-examples.php`). A form example is docs/examples/<name>.php instead, the file of a form type,
+ * shown in a PHP tab; its initial data is in preview-data.json next to it. The preview is an iframe, so Tabler's CSS never
+ * reaches the page.
  */
 import { Code, TabItem, Tabs } from '@astrojs/starlight/components'
 import { format } from 'prettier'
@@ -47,9 +48,9 @@ if ((twig === undefined && php === undefined) || html === undefined) {
         `Example "${name}" not found: add docs/examples/${name}.html.twig (or .php for a form), then run php docs/scripts/render-examples.php`
     )
 }
-// A form example without the `declare` and the license header PHP-CS-Fixer keeps in the file; the `<?php` stays, which
-// the PHP highlighter needs
-const source = twig ?? (php ?? '').replace(/^(<\?php\s*)declare\(strict_types=1\);\s*\/\*[\s\S]*?\*\/\s*/, '$1')
+// A form example from its file name comment on, as the Symfony documentation shows a class: without the `declare` and
+// the license header PHP-CS-Fixer adds to the file, nor the blank line it keeps above `namespace`
+const source = twig ?? (php ?? '').slice((php ?? '').indexOf('// src/')).replace(/^(\/\/ src\/.*\n)\n/, '$1')
 
 const formatted = await format(html, { parser: 'html', printWidth: 120, tabWidth: 4, htmlWhitespaceSensitivity: 'ignore' })
 const srcdoc = `<!doctype html>

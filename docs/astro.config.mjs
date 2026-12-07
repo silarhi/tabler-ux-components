@@ -16,5 +16,7 @@ export default defineSilarhiDocs({
         group('Navigation', 'components/navigation'),
         group('Layout', 'components/layout'),
         group('Data display', 'components/data'),
+        { label: 'Reference', items: [{ autogenerate: { directory: 'reference' } }] },
+        { label: 'Upgrading', items: [{ autogenerate: { directory: 'upgrading' } }] },
     ],
 })

@@ -64,16 +64,16 @@ See [Composition](/getting-started/composition/) for how blocks work.
 
 ## Props
 
-| Prop          | Type    | Default | Description                                                                             |
-| ------------- | ------- | ------- | --------------------------------------------------------------------------------------- |
-| `label`       | string? | `null`  | The tag text                                                                            |
-| `icon`        | string? | `null`  | Leading Tabler icon or UX Icons name (`tag-icon`)                                       |
-| `avatar`      | string? | `null`  | Leading avatar image URL, rendered with `Tag:Avatar`                                    |
-| `status`      | string? | `null`  | Leading status dot color, rendered with `Tag:Status`: see its values below              |
-| `checkbox`    | bool    | `false` | Leading checkbox, rendered with `Tag:Check`, labelled with `label`                      |
-| `checked`     | bool    | `false` | Initial state of that checkbox                                                          |
-| `badge`       | string? | `null`  | Counter at the end, rendered with `Tag:Badge`                                           |
-| `dismissible` | bool    | `false` | Remove button, rendered with `Tag:Close`, labelled "Remove &lt;label&gt;" (or "Remove") |
+| Prop          | Type    | Default | Description                                                                            |
+| ------------- | ------- | ------- | -------------------------------------------------------------------------------------- |
+| `label`       | string? | `null`  | The tag text                                                                           |
+| `icon`        | string? | `null`  | Leading Tabler icon or UX Icons name (`tag-icon`)                                      |
+| `avatar`      | string? | `null`  | Leading avatar image URL, rendered with `Tag:Avatar`                                   |
+| `status`      | string? | `null`  | Leading status dot color, rendered with `Tag:Status`: see its values below             |
+| `checkbox`    | bool    | `false` | Leading checkbox, rendered with `Tag:Check`, labeled with `label`                      |
+| `checked`     | bool    | `false` | Initial state of that checkbox                                                         |
+| `badge`       | string? | `null`  | Counter at the end, rendered with `Tag:Badge`                                          |
+| `dismissible` | bool    | `false` | Remove button, rendered with `Tag:Close`, labeled "Remove &lt;label&gt;" (or "Remove") |
 
 Other attributes go to the root `<span class="tag">`.
 
@@ -95,10 +95,10 @@ can still override it.
 
 ## Blocks
 
-| Block     | Default                                                                 |
-| --------- | ----------------------------------------------------------------------- |
-| `leading` | The checkbox, avatar, icon and status dot, each when its prop is set    |
-| `label`   | The `label` prop                                                        |
-| `badge`   | `Tag:Badge` with the `badge` prop, when set                             |
-| `close`   | `Tag:Close`, labelled "Remove &lt;label&gt;", when `dismissible` is set |
-| `content` | `leading`, `label`, `badge` and `close`: replace it to compose freely   |
+| Block     | Default                                                                |
+| --------- | ---------------------------------------------------------------------- |
+| `leading` | The checkbox, avatar, icon and status dot, each when its prop is set   |
+| `label`   | The `label` prop                                                       |
+| `badge`   | `Tag:Badge` with the `badge` prop, when set                            |
+| `close`   | `Tag:Close`, labeled "Remove &lt;label&gt;", when `dismissible` is set |
+| `content` | `leading`, `label`, `badge` and `close`: replace it to compose freely  |

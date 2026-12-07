@@ -3,6 +3,7 @@ title: Badge
 description: A small label for a state, a count or a tag, filled, tinted or outlined, optionally a link.
 ---
 
+import Since from '@silarhi/docs-kit/components/Since.astro'
 import Example from '../../../../components/Example.astro'
 
 A short label next to other content: a status, a counter, a tag.
@@ -11,15 +12,19 @@ A short label next to other content: a status, a counter, a tag.
 
 ## Variants
 
-`variant` takes a theme color (`primary` `secondary` `success` `danger` `warning` `info` `dark` `light`) or one of
-Tabler's colors: `blue` `azure` `indigo` `purple` `pink` `red` `orange` `yellow` `lime` `green` `teal` `cyan`, filled
-with `text-bg-{variant}`:
+`variant` takes a theme color (`primary` `secondary` `success` `danger` `warning` `info` `dark` `light`), filled with
+`text-bg-{variant}`:
 
 <Example name="badge/variants" />
+
+<Since version="0.13" /> It also takes one of Tabler's colors: `blue` `azure` `indigo` `purple` `pink` `red` `orange`
+`yellow` `lime` `green` `teal` `cyan`:
 
 <Example name="badge/colors" />
 
 ## White
+
+<Since version="0.14" />
 
 `white` is a white badge with dark text (`text-bg-white`), for a dark or colored background. It is solid only: with
 `light` the badge gets no color class, with `outline` only `badge-outline`, since a white tint or a white border is
@@ -106,20 +111,20 @@ With `href`, the badge renders as an `<a>`:
 
 ## Props
 
-| Prop           | Type    | Default     | Description                                                                                                                                                                                                    |
-| -------------- | ------- | ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `variant`      | string  | `'primary'` | `primary` `secondary` `success` `danger` `warning` `info` `dark` `light`, a Tabler color `blue` `azure` `indigo` `purple` `pink` `red` `orange` `yellow` `lime` `green` `teal` `cyan`, or `white` (solid only) |
-| `light`        | bool    | `false`     | Tinted background (`bg-{variant}-lt`) instead of `text-bg-{variant}`                                                                                                                                           |
-| `outline`      | bool    | `false`     | Transparent background and a colored border (`badge-outline text-{variant}`); takes precedence over `light`                                                                                                    |
-| `pill`         | bool    | `false`     | Fully rounded corners (`badge-pill`)                                                                                                                                                                           |
-| `size`         | string  | `'md'`      | `sm` `md` `lg`                                                                                                                                                                                                 |
-| `dot`          | bool    | `false`     | Small dot with no text (`badge-dot`)                                                                                                                                                                           |
-| `iconOnly`     | bool    | `false`     | Square badge holding only an icon (`badge-icononly`)                                                                                                                                                           |
-| `notification` | bool    | `false`     | Over the top end corner of its parent (`badge-notification`)                                                                                                                                                   |
-| `blink`        | bool    | `false`     | Pulsing animation (`badge-blink`)                                                                                                                                                                              |
-| `href`         | string? | `null`      | Renders an `<a href>` instead of a `<span>`                                                                                                                                                                    |
-| `icon`         | string? | `null`      | Leading icon name, rendered with `Icon` (`icon`)                                                                                                                                                               |
-| `tooltip`      | string? | `null`      | Tooltip text (`title`, `data-bs-toggle="tooltip"`); the `aria-label` of a `dot` or `iconOnly` badge                                                                                                            |
+| Prop           | Type    | Default     | Description                                                                                                                                                                                                                                                      |
+| -------------- | ------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `variant`      | string  | `'primary'` | `primary` `secondary` `success` `danger` `warning` `info` `dark` `light`, a Tabler color `blue` `azure` `indigo` `purple` `pink` `red` `orange` `yellow` `lime` `green` `teal` `cyan` <Since version="0.13" />, or `white` (solid only) <Since version="0.14" /> |
+| `light`        | bool    | `false`     | Tinted background (`bg-{variant}-lt`) instead of `text-bg-{variant}`                                                                                                                                                                                             |
+| `outline`      | bool    | `false`     | Transparent background and a colored border (`badge-outline text-{variant}`); takes precedence over `light`                                                                                                                                                      |
+| `pill`         | bool    | `false`     | Fully rounded corners (`badge-pill`)                                                                                                                                                                                                                             |
+| `size`         | string  | `'md'`      | `sm` `md` `lg`                                                                                                                                                                                                                                                   |
+| `dot`          | bool    | `false`     | Small dot with no text (`badge-dot`)                                                                                                                                                                                                                             |
+| `iconOnly`     | bool    | `false`     | Square badge holding only an icon (`badge-icononly`)                                                                                                                                                                                                             |
+| `notification` | bool    | `false`     | Over the top end corner of its parent (`badge-notification`)                                                                                                                                                                                                     |
+| `blink`        | bool    | `false`     | Pulsing animation (`badge-blink`)                                                                                                                                                                                                                                |
+| `href`         | string? | `null`      | Renders an `<a href>` instead of a `<span>`                                                                                                                                                                                                                      |
+| `icon`         | string? | `null`      | Leading icon name, rendered with `Icon` (`icon`)                                                                                                                                                                                                                 |
+| `tooltip`      | string? | `null`      | Tooltip text (`title`, `data-bs-toggle="tooltip"`); the `aria-label` of a `dot` or `iconOnly` badge                                                                                                                                                              |
 
 Other attributes go to the root `<span class="badge">` (or `<a>`), and win over the generated `title`,
 `data-bs-toggle` and `aria-label`. Any other `variant` value renders no color class.

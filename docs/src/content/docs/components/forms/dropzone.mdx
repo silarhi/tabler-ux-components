@@ -3,7 +3,10 @@ title: Dropzone
 description: A file field with a large area to drop files on, a list of the chosen files, and optional uploads with a progress bar.
 ---
 
+import Since from '@silarhi/docs-kit/components/Since.astro'
 import Example from '../../../../components/Example.astro'
+
+<Since version="0.15" />
 
 A file field with a large area to drop files on (`.dropzone`). `tabler.js` (`data-bs-toggle="dropzone"`) lists the
 chosen files below, each with its name, its size and a remove button, and checks their type, size and count. No
@@ -48,11 +51,14 @@ red, but it is not part of the value. Check the files on the server too.
 `url` sends each file to that address as soon as it is added, in its own request (`multipart/form-data`, field
 `paramName`, else the input `name`, else `file`), with a progress bar; the input is then kept empty, so the form does not
 send the files a second time. `autoUpload="{{ false }}"` waits for a call to `upload()`. Add a CSRF token or headers in
-the `upload.bs.dropzone` event:
+the `upload.bs.dropzone` event, here a token given to the component as
+`data-csrf-token="{{ csrf_token('attachment_upload') }}"`:
 
 ```js
-document.querySelector('.dropzone').addEventListener('upload.bs.dropzone', (event) => {
-    event.formData.append('_token', token)
+// assets/app.js
+const dropzone = document.querySelector('.dropzone')
+dropzone.addEventListener('upload.bs.dropzone', (event) => {
+    event.formData.append('_token', dropzone.dataset.csrfToken)
 })
 ```
 

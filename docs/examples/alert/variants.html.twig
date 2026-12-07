@@ -1,3 +1,4 @@
+{# templates/styleguide/index.html.twig #}
 {% for variant in ['primary', 'secondary', 'success', 'danger', 'warning', 'info'] %}
     <twig:Tabler:Alert variant="{{ variant }}" title="{{ variant|capitalize }}" description="A {{ variant }} alert." />
 {% endfor %}

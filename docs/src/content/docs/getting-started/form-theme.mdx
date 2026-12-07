@@ -5,6 +5,7 @@ sidebar:
     order: 3
 ---
 
+import Since from '@silarhi/docs-kit/components/Since.astro'
 import Example from '../../../components/Example.astro'
 
 The bundle ships two [Symfony form themes](https://symfony.com/doc/current/form/form_themes.html) built on Symfony's
@@ -36,6 +37,7 @@ Symfony's `bootstrap_5_horizontal_layout.html.twig` does. Override its `form_lab
 to change the widths. A theme can also apply to a single form:
 
 ```twig
+{# templates/invoice/new.html.twig #}
 {% form_theme form '@TablerUxComponents/form/tabler_horizontal_layout.html.twig' %}
 
 {{ form(form) }}
@@ -51,7 +53,7 @@ Tabler's red asterisk from the `required` class Symfony adds to their label.
 or a name with an icon set prefix (`lucide:search`) with [Symfony UX Icons](/components/content/icon/). `loader: true`
 shows a spinner instead, for a field that is checking its value.
 
-<Example name="form-theme/input-icon" />
+<Example name="form-theme/UserFilterType" />
 
 Any field rendered as a single input takes it: text, email, password, search, URL, a date or a time with
 `widget: 'single_text'`… Hidden fields ignore it.
@@ -62,7 +64,7 @@ Any field rendered as a single input takes it: text, email, password, search, UR
 Tabler's number input (`data-bs-toggle="number-input"`, Tabler 1.7+). `tabler.js` keeps the value within the `min` and
 `max` attributes and rounds it to `step`:
 
-<Example name="form-theme/stepper" />
+<Example name="form-theme/BookingType" />
 
 A disabled field disables its buttons too. The stepper takes the place of an `icon`.
 
@@ -80,7 +82,7 @@ radios, or its checkboxes with `multiple: true`:
 
 Without `choice_style`, or on a choice that is not expanded, the field keeps Bootstrap's checks or `<select>`.
 
-<Example name="form-theme/choice-style" />
+<Example name="form-theme/ProjectFilterType" />
 
 `choice_icon` gives each choice an icon: an array keyed like the `choices` option (as `choice_attr`), or a callable
 receiving the choice, its key and its value, like `choice_attr`'s. The labels are translated with
@@ -93,16 +95,18 @@ receiving the choice, its key and its value, like `choice_attr`'s. The labels ar
 `switch: true` on a `CheckboxType` renders it as a toggle switch (`form-check form-switch`). It adds Symfony's
 `checkbox-switch` label class, so it works with the Bootstrap 5 themes too.
 
-<Example name="form-theme/switch" />
+<Example name="form-theme/NotificationSettingsType" />
 
 ## Comboboxes
+
+<Since version="0.15" />
 
 `combobox: true` on a `ChoiceType` rendered as a `<select>` (not `expanded`), and its subtypes (`EntityType`,
 `EnumType`, `CountryType`…), lets `tabler.js` turn it into a [Combobox](/components/forms/combobox/#native-select)
 (`data-bs-toggle="combobox"`, Tabler 1.8+): a search field, and tags for a `multiple` choice. The `<select>` stays in the
 page with its value, so the form and its validation work as before.
 
-<Example name="form-theme/combobox" minHeight="16rem" />
+<Example name="form-theme/CandidateType" minHeight="16rem" />
 
 The `placeholder` option becomes the combobox placeholder; Symfony gives a `multiple` choice none, so set its
 `data-placeholder` attribute. Other `tabler.js` options go in `attr` too (`data-bs-search`, `data-bs-max-items`,
@@ -110,24 +114,28 @@ The `placeholder` option becomes the combobox placeholder; Symfony gives a `mult
 
 ## Dropzones
 
+<Since version="0.15" />
+
 `dropzone` on a `FileType` renders it in a [Dropzone](/components/forms/dropzone/) (`data-bs-toggle="dropzone"`, Tabler
 1.8+): a large area to drop files on, with the list of the chosen files. It takes `true`, or the props of the component:
 `title` and `hint` (translated with the field's `translation_domain`), `icon`, `maxSize`, `maxFiles`, `url`,
 `paramName` and `autoUpload`.
 
-<Example name="form-theme/dropzone" />
+<Example name="form-theme/ExpenseReportType" />
 
 Without `url`, `tabler.js` writes the files back to the input and they go with the form, so the field gets its
 `UploadedFile`s as usual. The field's `attr` goes on the input.
 
 ## Phone inputs
 
+<Since version="0.15" />
+
 `phone_input` on a `TelType` lets `tabler.js` put a country picker in front of the input and format the number
 ([PhoneInput](/components/forms/phone-input/), `data-bs-toggle="phone-input"`, Tabler 1.8+; load `tabler-flags.css`). It
 takes `true`, or the props of the component: `country`, `preferredCountries`, `onlyCountries`, `hiddenInput`, `format`,
 `autoDetect`, `countryLabel`, `searchPlaceholder` and `container`.
 
-<Example name="form-theme/phone-input" minHeight="20rem" />
+<Example name="form-theme/ContactType" minHeight="20rem" />
 
 The field submits the international number (`+33612345678`): `tabler.js` adds a hidden input with the field's name after
 the visible one, so its value wins, and without JavaScript the number as typed is sent. Store and validate that number;
@@ -135,18 +143,18 @@ an initial value with its dial code selects the country. `'hiddenInput' => null`
 
 ## Options
 
-| Option          | Types                       | Default | Description                                                                      |
-| --------------- | --------------------------- | ------- | -------------------------------------------------------------------------------- |
-| `icon`          | every field                 | `null`  | An icon in the field (`InputIcon`)                                               |
-| `icon_position` | every field                 | `'end'` | `start` or `end`                                                                 |
-| `loader`        | every field                 | `false` | A spinner in the field instead of the icon                                       |
-| `stepper`       | `IntegerType`, `NumberType` | `false` | Decrease and increase buttons (`NumberInput`, Tabler 1.7+)                       |
-| `choice_style`  | `ChoiceType`                | `null`  | `segmented`, `selectgroup`, `pills` or `boxes`, when `expanded`                  |
-| `choice_icon`   | `ChoiceType`                | `null`  | The icon of each choice: an array keyed like `choices`, or a callable            |
-| `switch`        | `CheckboxType`              | `false` | A toggle switch (`form-switch`)                                                  |
-| `combobox`      | `ChoiceType`                | `false` | A combobox, when not `expanded` (`data-bs-toggle="combobox"`, Tabler 1.8+)       |
-| `dropzone`      | `FileType`                  | `false` | A `Dropzone`: `true`, or its props (Tabler 1.8+)                                 |
-| `phone_input`   | `TelType`                   | `false` | A country picker and formatting: `true`, or the `PhoneInput` props (Tabler 1.8+) |
+| Option          | Types                       | Default | Description                                                                                               |
+| --------------- | --------------------------- | ------- | --------------------------------------------------------------------------------------------------------- |
+| `icon`          | every field                 | `null`  | An icon in the field (`InputIcon`)                                                                        |
+| `icon_position` | every field                 | `'end'` | `start` or `end`                                                                                          |
+| `loader`        | every field                 | `false` | A spinner in the field instead of the icon                                                                |
+| `stepper`       | `IntegerType`, `NumberType` | `false` | Decrease and increase buttons (`NumberInput`, Tabler 1.7+)                                                |
+| `choice_style`  | `ChoiceType`                | `null`  | `segmented`, `selectgroup`, `pills` or `boxes`, when `expanded`                                           |
+| `choice_icon`   | `ChoiceType`                | `null`  | The icon of each choice: an array keyed like `choices`, or a callable                                     |
+| `switch`        | `CheckboxType`              | `false` | A toggle switch (`form-switch`)                                                                           |
+| `combobox`      | `ChoiceType`                | `false` | <Since version="0.15" /> A combobox, when not `expanded` (`data-bs-toggle="combobox"`, Tabler 1.8+)       |
+| `dropzone`      | `FileType`                  | `false` | <Since version="0.15" /> A `Dropzone`: `true`, or its props (Tabler 1.8+)                                 |
+| `phone_input`   | `TelType`                   | `false` | <Since version="0.15" /> A country picker and formatting: `true`, or the `PhoneInput` props (Tabler 1.8+) |
 
 The theme blocks are in `templates/form/tabler_widgets.html.twig`, shared by both themes: override them in your own form
-theme, used after the Tabler one, to change a widget.
+theme, used after the Tabler one, to change a widget (see [Customizing components](/reference/customizing/#form-themes)).

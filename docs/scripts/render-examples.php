@@ -13,7 +13,6 @@ declare(strict_types=1);
 
 use Silarhi\TablerUxComponents\Tests\Fixtures\TestKernel;
 use Symfony\Component\Filesystem\Filesystem;
-use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormFactoryInterface;
 use Twig\Environment;
 
@@ -25,8 +24,10 @@ use Twig\Environment;
 //     php docs/scripts/render-examples.php --check    # fails when a committed render is missing or out of date (CI)
 //
 // Reads docs/examples/<component>/<example>.html.twig, writes docs/src/data/examples/<component>/<example>.html.
-// A docs/examples/<group>/<example>.php file is a form example instead: it adds fields to `$builder`, a form named
-// `form`, rendered with `form_widget()` through the Tabler form theme.
+// A docs/examples/<group>/<Type>.php file is a form example instead: the file of a form type, named after its class as
+// in an application (`// src/Form/ContactType.php`, then `namespace App\Form;` and `ContactType`), rendered as a form
+// named `form` with `form_widget()` through the Tabler form theme. Its initial data, if any, is in
+// docs/examples/<group>/preview-data.json under the example's name.
 
 require \dirname(__DIR__, 2) . '/vendor/autoload.php';
 
@@ -64,11 +65,10 @@ foreach ($files as $file) {
     }
 
     if (str_ends_with($path, '.php')) {
-        $builder = $formFactory->createNamedBuilder('form');
-        (static function (FormBuilderInterface $builder, string $path): void {
-            require $path;
-        })($builder, $path);
-        $html = $formTheme->render(['form' => $builder->getForm()->createView()]);
+        $type = formType($path);
+        require_once $path;
+        $form = $formFactory->createNamed('form', $type, previewData($path)[substr($name, 0, -\strlen('.html'))] ?? null);
+        $html = $formTheme->render(['form' => $form->createView()]);
     } else {
         $html = $twig->createTemplate((string) file_get_contents($path), $name)->render();
     }
@@ -120,3 +120,37 @@ foreach ($stale as $name) {
 }
 
 echo implode("\n", array_keys($renders)) . "\n";
+
+/**
+ * The form type of a form example: the class its file is named after, in the namespace of the file name comment the
+ * page shows above it (`// src/Form/ContactType.php`, then `namespace App\Form;`).
+ *
+ * @return class-string
+ */
+function formType(string $path): string
+{
+    $class = basename($path, '.php');
+    if (!preg_match('{^// src/((?:\w+/)*)' . $class . '\.php\n\nnamespace App\\\\(\S+);$}m', (string) file_get_contents($path), $match)
+        || str_replace('/', '\\', rtrim($match[1], '/')) !== $match[2]) {
+        throw new RuntimeException("{$path}: start with a `// src/Form/{$class}.php` comment, then `namespace App\\Form;`.");
+    }
+
+    /* @var class-string */
+    return "App\\{$match[2]}\\{$class}";
+}
+
+/**
+ * The initial data of the form examples of a group, by example name.
+ *
+ * @return array<string, array<string, mixed>>
+ */
+function previewData(string $path): array
+{
+    static $data = [];
+    $file = \dirname($path) . '/preview-data.json';
+    if (!is_file($file)) {
+        return [];
+    }
+
+    return $data[$file] ??= json_decode((string) file_get_contents($file), true, flags: \JSON_THROW_ON_ERROR);
+}

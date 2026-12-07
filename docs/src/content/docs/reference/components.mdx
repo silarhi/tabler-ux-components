@@ -1,0 +1,127 @@
+---
+title: Components
+description: Every Twig component of the bundle and its sub-components, with a link to its page.
+sidebar:
+    order: 1
+---
+
+import Since from '@silarhi/docs-kit/components/Since.astro'
+
+The bundle ships its components as anonymous
+[Twig components](https://symfony.com/bundles/ux-twig-component/current/index.html), under the `Tabler:` prefix:
+`<twig:Tabler:Alert>` renders `templates/components/Tabler/Alert.html.twig`. A sub-component lives in the directory of
+its component, and its name adds the part after a colon: `Alert:Title` is `<twig:Tabler:Alert:Title>`, from
+`templates/components/Tabler/Alert/Title.html.twig`.
+
+They are templates only, with no PHP class nor configuration of their own. See
+[Composition](/getting-started/composition/) for what they share: props, sub-components, blocks and attributes, and
+[Customizing components](/reference/customizing/) to change them for the whole application.
+
+## Feedback
+
+| Component                                                                | Sub-components                                                                                          |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
+| [`Tabler:Alert`](/components/feedback/alert/)                            | `Alert:Action` `Alert:Description` `Alert:Dismiss` `Alert:Icon` `Alert:Link` `Alert:List` `Alert:Title` |
+| [`Tabler:Banner`](/components/feedback/banner/) <Since version="0.15" /> | `Banner:Dismiss` `Banner:Link`                                                                          |
+| [`Tabler:Empty`](/components/feedback/empty/)                            | `Empty:Action` `Empty:Header` `Empty:Icon` `Empty:Img` `Empty:Subtitle` `Empty:Title`                   |
+| [`Tabler:Placeholder`](/components/feedback/placeholder/)                |                                                                                                         |
+| [`Tabler:Progress`](/components/feedback/progress/)                      | `Progress:Bar` `Progress:Segment` `Progress:Stacked`                                                    |
+| [`Tabler:ProgressSteps`](/components/feedback/progress-steps/)           | `ProgressSteps:Item`                                                                                    |
+| [`Tabler:Spinner`](/components/feedback/spinner/)                        |                                                                                                         |
+| [`Tabler:TextShimmer`](/components/feedback/text-shimmer/)               | `TextShimmer:Loader`                                                                                    |
+| [`Tabler:Toast`](/components/feedback/toast/)                            | `Toast:Body` `Toast:Close` `Toast:Container` `Toast:Header` `Toast:Time` `Toast:Title`                  |
+
+## Actions
+
+| Component                                                           | Sub-components                                                                                                                                                   |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`Tabler:Button`](/components/actions/button/)                      |                                                                                                                                                                  |
+| [`Tabler:ButtonActions`](/components/actions/button-actions/)       |                                                                                                                                                                  |
+| [`Tabler:ButtonGroup`](/components/actions/button-group/)           | `ButtonGroup:Toggle`                                                                                                                                             |
+| [`Tabler:ButtonList`](/components/actions/button-list/)             |                                                                                                                                                                  |
+| [`Tabler:ButtonToolbar`](/components/actions/button-toolbar/)       |                                                                                                                                                                  |
+| [`Tabler:Clipboard`](/components/actions/clipboard/)                | `Clipboard:Feedback` `Clipboard:Label`                                                                                                                           |
+| [`Tabler:Dropdown`](/components/actions/dropdown/)                  | `Dropdown:Column` `Dropdown:Columns` `Dropdown:Divider` `Dropdown:Header` `Dropdown:Indicator` `Dropdown:Item` `Dropdown:Menu` `Dropdown:Text` `Dropdown:Toggle` |
+| [`Tabler:SegmentedControl`](/components/actions/segmented-control/) | `SegmentedControl:Item` `SegmentedControl:Option`                                                                                                                |
+| [`Tabler:SwitchIcon`](/components/actions/switch-icon/)             | `SwitchIcon:A` `SwitchIcon:B`                                                                                                                                    |
+
+## Forms
+
+| Component                                                                      | Sub-components                                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| [`Tabler:Combobox`](/components/forms/combobox/) <Since version="0.15" />      | `Combobox:Item` `Combobox:NoResults` `Combobox:Search` `Combobox:Toggle`                          |
+| [`Tabler:Dropzone`](/components/forms/dropzone/) <Since version="0.15" />      | `Dropzone:Area` `Dropzone:Hint` `Dropzone:Input` `Dropzone:Item` `Dropzone:List` `Dropzone:Title` |
+| [`Tabler:InputIcon`](/components/forms/input-icon/)                            | `InputIcon:Addon`                                                                                 |
+| [`Tabler:NumberInput`](/components/forms/number-input/)                        | `NumberInput:Button` `NumberInput:Input`                                                          |
+| [`Tabler:PhoneInput`](/components/forms/phone-input/) <Since version="0.15" /> |                                                                                                   |
+| [`Tabler:Selectgroup`](/components/forms/selectgroup/)                         | `Selectgroup:Check` `Selectgroup:Item` `Selectgroup:Label`                                        |
+
+## Content
+
+| Component                                                                      | Sub-components                                                                                                                                                                                                          |
+| ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`Tabler:Accordion`](/components/content/accordion/)                           | `Accordion:Body` `Accordion:Button` `Accordion:Collapse` `Accordion:Header` `Accordion:Icon` `Accordion:Item` `Accordion:Toggle`                                                                                        |
+| [`Tabler:Avatar`](/components/content/avatar/)                                 | `Avatar:Brand` `Avatar:List` `Avatar:Upload`                                                                                                                                                                            |
+| [`Tabler:Badge`](/components/content/badge/)                                   | `Badge:List`                                                                                                                                                                                                            |
+| [`Tabler:Card`](/components/content/card/)                                     | `Card:Actions` `Card:Body` `Card:Btn` `Card:Code` `Card:Cover` `Card:Footer` `Card:Header` `Card:Img` `Card:ImgOverlay` `Card:Meta` `Card:Progress` `Card:Stamp` `Card:Status` `Card:Subtitle` `Card:Tabs` `Card:Title` |
+| [`Tabler:Carousel`](/components/content/carousel/)                             | `Carousel:Caption` `Carousel:Control` `Carousel:Indicator` `Carousel:Indicators` `Carousel:Item`                                                                                                                        |
+| [`Tabler:Chat`](/components/content/chat/)                                     | `Chat:Bubble` `Chat:Bubble:Author` `Chat:Bubble:Body` `Chat:Bubble:Date` `Chat:Bubble:Title` `Chat:Bubbles` `Chat:Message` `Chat:Typing`                                                                                |
+| [`Tabler:CodeBlock`](/components/content/code-block/) <Since version="0.15" /> | `CodeBlock:Code` `CodeBlock:Copy` `CodeBlock:Header` `CodeBlock:Lang` `CodeBlock:Line` `CodeBlock:Title`                                                                                                                |
+| [`Tabler:Datagrid`](/components/content/datagrid/)                             | `Datagrid:Item` `Datagrid:Item:Content` `Datagrid:Item:Title`                                                                                                                                                           |
+| [`Tabler:Divider`](/components/content/divider/)                               |                                                                                                                                                                                                                         |
+| [`Tabler:FileIcon`](/components/content/file-icon/) <Since version="0.15" />   |                                                                                                                                                                                                                         |
+| [`Tabler:Flag`](/components/content/flag/)                                     |                                                                                                                                                                                                                         |
+| [`Tabler:HoverGallery`](/components/content/hover-gallery/)                    | `HoverGallery:Item`                                                                                                                                                                                                     |
+| [`Tabler:Icon`](/components/content/icon/)                                     |                                                                                                                                                                                                                         |
+| [`Tabler:ImageLabel`](/components/content/image-label/)                        | `ImageLabel:Image` `ImageLabel:Label`                                                                                                                                                                                   |
+| [`Tabler:Kbd`](/components/content/kbd/)                                       | `Kbd:Group` `Kbd:Key`                                                                                                                                                                                                   |
+| [`Tabler:List`](/components/content/list/)                                     | `List:Item`                                                                                                                                                                                                             |
+| [`Tabler:ListGroup`](/components/content/list-group/)                          | `ListGroup:Actions` `ListGroup:Check` `ListGroup:Content` `ListGroup:Description` `ListGroup:Header` `ListGroup:Item` `ListGroup:Media` `ListGroup:Meta` `ListGroup:Nested` `ListGroup:Title`                           |
+| [`Tabler:Mention`](/components/content/mention/)                               | `Mention:App` `Mention:Avatar` `Mention:Color` `Mention:Count`                                                                                                                                                          |
+| [`Tabler:MockupBrowser`](/components/content/mockup-browser/)                  | `MockupBrowser:Body` `MockupBrowser:Controls` `MockupBrowser:Toolbar` `MockupBrowser:Url`                                                                                                                               |
+| [`Tabler:Prose`](/components/content/prose/)                                   |                                                                                                                                                                                                                         |
+| [`Tabler:Ribbon`](/components/content/ribbon/)                                 |                                                                                                                                                                                                                         |
+| [`Tabler:Status`](/components/content/status/)                                 | `Status:Dot` `Status:Indicator`                                                                                                                                                                                         |
+| [`Tabler:Table`](/components/content/table/)                                   | `Table:Cell` `Table:Check` `Table:Sort`                                                                                                                                                                                 |
+| [`Tabler:Tag`](/components/content/tag/)                                       | `Tag:Avatar` `Tag:Badge` `Tag:Check` `Tag:Close` `Tag:List` `Tag:Status`                                                                                                                                                |
+| [`Tabler:Timeline`](/components/content/timeline/)                             | `Timeline:Event` `Timeline:Event:Body` `Timeline:Event:Icon` `Timeline:Event:Time` `Timeline:Event:Title`                                                                                                               |
+
+## Overlays
+
+| Component                                             | Sub-components                                                                             |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| [`Tabler:Modal`](/components/overlays/modal/)         | `Modal:Body` `Modal:Close` `Modal:Footer` `Modal:Header` `Modal:Status` `Modal:Title`      |
+| [`Tabler:Offcanvas`](/components/overlays/offcanvas/) | `Offcanvas:Body` `Offcanvas:Close` `Offcanvas:Footer` `Offcanvas:Header` `Offcanvas:Title` |
+| [`Tabler:Popover`](/components/overlays/popover/)     |                                                                                            |
+| [`Tabler:Tooltip`](/components/overlays/tooltip/)     |                                                                                            |
+
+## Navigation
+
+| Component                                                 | Sub-components                         |
+| --------------------------------------------------------- | -------------------------------------- |
+| [`Tabler:Breadcrumb`](/components/navigation/breadcrumb/) | `Breadcrumb:Item`                      |
+| [`Tabler:Nav`](/components/navigation/nav/)               | `Nav:Item`                             |
+| [`Tabler:Pagination`](/components/navigation/pagination/) | `Pagination:Item`                      |
+| [`Tabler:Step`](/components/navigation/step/)             | `Step:Item`                            |
+| [`Tabler:Tabs`](/components/navigation/tabs/)             | `Tabs:Content` `Tabs:Item` `Tabs:Pane` |
+
+## Layout
+
+| Component                                                | Sub-components                                                                                                 |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| [`Tabler:Footer`](/components/layout/footer/)            | `Footer:Item` `Footer:Links`                                                                                   |
+| [`Tabler:Navbar`](/components/layout/navbar/)            | `Navbar:Brand` `Navbar:Footer` `Navbar:Item` `Navbar:Nav` `Navbar:SectionTitle` `Navbar:Side` `Navbar:Toggler` |
+| [`Tabler:Page`](/components/layout/page/)                | `Page:Body` `Page:Wrapper`                                                                                     |
+| [`Tabler:PageHeader`](/components/layout/page-header/)   | `PageHeader:Actions` `PageHeader:Pretitle` `PageHeader:Title`                                                  |
+| [`Tabler:PageSection`](/components/layout/page-section/) | `PageSection:Description` `PageSection:Title`                                                                  |
+
+## Data display
+
+| Component                                            | Sub-components                                          |
+| ---------------------------------------------------- | ------------------------------------------------------- |
+| [`Tabler:Legend`](/components/data/legend/)          | `Legend:Dot` `Legend:List` `Legend:Unit` `Legend:Value` |
+| [`Tabler:Signal`](/components/data/signal/)          | `Signal:Bar`                                            |
+| [`Tabler:Sparkline`](/components/data/sparkline/)    |                                                         |
+| [`Tabler:StarRating`](/components/data/star-rating/) | `StarRating:Star`                                       |
+| [`Tabler:Tracking`](/components/data/tracking/)      | `Tracking:Block`                                        |
+| [`Tabler:Trending`](/components/data/trending/)      |                                                         |

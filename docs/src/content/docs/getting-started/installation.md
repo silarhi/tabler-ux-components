@@ -15,6 +15,7 @@ sidebar:
 | Twig (`twig/twig`)                                                                            | 3.15+ / 4.x     |
 | Twig extensions (`twig/html-extra`)                                                           | 3.12+ / 4.x     |
 | [Symfony UX Icons](https://symfony.com/bundles/ux-icons/current/index.html), optional         | 2.17+ / 3.x     |
+| Symfony Form (`symfony/form`), optional, for the [form themes](/getting-started/form-theme/)  | 6.4 / 7.x / 8.x |
 
 The bundle registers `html_cva()` (`twig/html-extra`) unless `twig/extra-bundle` already does. An application without
 a Symfony kernel can render the components in a plain Twig environment from UX Twig Component 3.2 (PHP 8.4+): see
@@ -29,6 +30,7 @@ composer require silarhi/tabler-ux-components
 If your app uses Symfony Flex, the bundle is registered automatically. Otherwise add it to `config/bundles.php`:
 
 ```php
+// config/bundles.php
 return [
     // ...
     Silarhi\TablerUxComponents\TablerUxComponentsBundle::class => ['all' => true],
@@ -106,5 +108,6 @@ A name with an icon set prefix (`tabler:home`, `lucide:circle-check`) is rendere
 <twig:Tabler:Alert variant="success" title="Saved!" description="Your changes are live." />
 ```
 
-Every component is documented with a live preview, its Twig source and the HTML it renders. Read
-[Composition](/getting-started/composition/) first: all components share the same building blocks.
+Every component is documented with a live preview, its Twig source and the HTML it renders, and
+[Components](/reference/components/) lists them all. Read [Composition](/getting-started/composition/) first: all
+components share the same building blocks.
