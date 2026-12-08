@@ -42,7 +42,7 @@ AssetMapper):
 
 ## Icons from symfony/ux-icons
 
-With [Symfony UX Icons](https://symfony.com/bundles/ux-icons/current/index.html) (2.17+ / 3.x) installed, a `name` with
+With [Symfony UX Icons](https://symfony.com/bundles/ux-icons) (2.17+ / 3.x) installed, a `name` with
 an icon set prefix renders that icon as an inline `<svg>` instead of the webfont: any of the 200,000+ icons of
 [Iconify](https://icon-sets.iconify.design/) (`lucide:circle-check`, `mdi:account`, `tabler:check`…), or your own SVG
 files in `assets/icons/`. Names without a prefix keep using the webfont, so both can be mixed.
@@ -59,7 +59,7 @@ The `<svg>` gets Tabler's `icon` class, which sizes SVG icons, and the same `var
 
 UX Icons hides the icon from assistive technology (`aria-hidden="true"`) unless you give it an `aria-label` or a
 `title`. Download the icons you use with `php bin/console ux:icons:lock`, so production never calls the Iconify API:
-see the [UX Icons documentation](https://symfony.com/bundles/ux-icons/current/index.html).
+see the [UX Icons documentation](https://symfony.com/bundles/ux-icons).
 
 ## Variants
 

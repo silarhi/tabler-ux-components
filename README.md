@@ -46,7 +46,7 @@
 - **Block-mirrored props**: on composite components, each prop has a matching Twig block; override one without rewriting the rest
 - **`html_cva()` variants**: classes are declared with [`html_cva()`](https://twig.symfony.com/doc/3.x/functions/html_cva.html), Twig's take on shadcn's CVA
 - **Plain Tabler markup**: Tabler / Bootstrap 5 classes; the interactive components use the `data-bs-*` JavaScript of `tabler.js`
-- **Any icon**: [Tabler Icons](https://tabler.io/icons) from the webfont, or any icon of [Symfony UX Icons](https://symfony.com/bundles/ux-icons/current/index.html) with a prefixed name (`icon="lucide:circle-check"`)
+- **Any icon**: [Tabler Icons](https://tabler.io/icons) from the webfont, or any icon of [Symfony UX Icons](https://symfony.com/bundles/ux-icons) with a prefixed name (`icon="lucide:circle-check"`)
 - **Attribute forwarding**: extra attributes (`class`, `id`, `data-*`…) are merged onto the root element
 - **Template-only**: anonymous Twig components, no PHP classes to register or configure
 - **Symfony Form themes**: vertical and horizontal themes on top of Bootstrap 5, with `icon`, `stepper`, `choice_style` (segmented control, select group), `switch`, `combobox`, `dropzone` and `phone_input` options rendered by the same components
@@ -54,12 +54,12 @@
 ## Requirements
 
 - PHP 8.2+
-- Twig 3.15+ / 4.x, with `twig/html-extra` 3.12+ / 4.x, and [Symfony UX Twig Component](https://symfony.com/bundles/ux-twig-component/current/index.html) 2.21+ / 3.x
+- Twig 3.15+ / 4.x, with `twig/html-extra` 3.12+ / 4.x, and [Symfony UX Twig Component](https://symfony.com/bundles/ux-twig-component) 2.21+ / 3.x
 - In a Symfony 6.4, 7.x or 8.x app, FrameworkBundle and TwigBundle: the bundle registers `html_cva()` unless
   TwigExtraBundle does. Without a kernel, see [Without the bundle](#without-the-bundle) (UX Twig Component 3.2+, so PHP 8.4+)
-- [Tabler](https://tabler.io/) 1.6+ on the front-end (1.7+ or 1.8+ for the components that say so): its CSS, `tabler.js` for the interactive components, and
+- [Tabler](https://tabler.io/admin-template) 1.6+ on the front-end (1.7+ or 1.8+ for the components that say so): its CSS, `tabler.js` for the interactive components, and
   [`@tabler/icons-webfont`](https://tabler.io/icons) for the icons (3.36.1+ for the filled icons)
-- Optional: [Symfony UX Icons](https://symfony.com/bundles/ux-icons/current/index.html) 2.17+ / 3.x, for icon names with
+- Optional: [Symfony UX Icons](https://symfony.com/bundles/ux-icons) 2.17+ / 3.x, for icon names with
   an icon set prefix (`lucide:circle-check`)
 
 ## Installation
