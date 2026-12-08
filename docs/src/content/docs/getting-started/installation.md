@@ -7,15 +7,15 @@ sidebar:
 
 ## Requirements
 
-| Dependency                                                                                    | Version         |
-| --------------------------------------------------------------------------------------------- | --------------- |
-| PHP                                                                                           | 8.2+            |
-| Symfony (`framework-bundle`, `twig-bundle`), for the bundle                                   | 6.4 / 7.x / 8.x |
-| [Symfony UX Twig Component](https://symfony.com/bundles/ux-twig-component/current/index.html) | 2.21+ / 3.x     |
-| Twig (`twig/twig`)                                                                            | 3.15+ / 4.x     |
-| Twig extensions (`twig/html-extra`)                                                           | 3.12+ / 4.x     |
-| [Symfony UX Icons](https://symfony.com/bundles/ux-icons/current/index.html), optional         | 2.17+ / 3.x     |
-| Symfony Form (`symfony/form`), optional, for the [form themes](/getting-started/form-theme/)  | 6.4 / 7.x / 8.x |
+| Dependency                                                                                   | Version         |
+| -------------------------------------------------------------------------------------------- | --------------- |
+| PHP                                                                                          | 8.2+            |
+| Symfony (`framework-bundle`, `twig-bundle`), for the bundle                                  | 6.4 / 7.x / 8.x |
+| [Symfony UX Twig Component](https://symfony.com/bundles/ux-twig-component)                   | 2.21+ / 3.x     |
+| Twig (`twig/twig`)                                                                           | 3.15+ / 4.x     |
+| Twig extensions (`twig/html-extra`)                                                          | 3.12+ / 4.x     |
+| [Symfony UX Icons](https://symfony.com/bundles/ux-icons), optional                           | 2.17+ / 3.x     |
+| Symfony Form (`symfony/form`), optional, for the [form themes](/getting-started/form-theme/) | 6.4 / 7.x / 8.x |
 
 The bundle registers `html_cva()` (`twig/html-extra`) unless `twig/extra-bundle` already does. An application without
 a Symfony kernel can render the components in a plain Twig environment from UX Twig Component 3.2 (PHP 8.4+): see
@@ -72,8 +72,8 @@ bundle, not both: they provide the same components. The front-end setup below is
 
 ## Front-end
 
-Your app must load [Tabler](https://tabler.io/) **1.6+** (`@tabler/core`): its CSS, and `tabler.js` for the
-interactive components (Modal, Dropdown, Carousel, Tabs, Offcanvas, Tooltip, Popover, Clipboard, Sparkline…). The
+Your app must load [Tabler](https://tabler.io/admin-template) **1.6+** (`@tabler/core`): its CSS, and `tabler.js` for
+the interactive components (Modal, Dropdown, Carousel, Tabs, Offcanvas, Tooltip, Popover, Clipboard, Sparkline…). The
 components added for Tabler 1.7 (Kbd, NumberInput, HoverGallery, Nav `overflow`…) say "Requires Tabler 1.7+" on their
 page, and the ones added for Tabler 1.8 (Banner, CodeBlock, Combobox, Dropzone, FileIcon, PhoneInput) "Requires Tabler
 1.8+". Flag and PhoneInput also need Tabler's `tabler-flags.css`.
@@ -98,7 +98,7 @@ Since Tabler 1.5, `tabler.js` bundles Bootstrap's JavaScript: do not load `boots
 font as well (3.36.1+), compiled under its own prefix: see [Filled](/components/content/icon/#filled).
 
 A name with an icon set prefix (`tabler:home`, `lucide:circle-check`) is rendered as an inline SVG by
-[Symfony UX Icons](https://symfony.com/bundles/ux-icons/current/index.html) instead, an optional dependency:
+[Symfony UX Icons](https://symfony.com/bundles/ux-icons) instead, an optional dependency:
 `composer require symfony/ux-icons`. See
 [Icons from symfony/ux-icons](/components/content/icon/#icons-from-symfonyux-icons).
 
