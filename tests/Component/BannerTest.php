@@ -45,7 +45,7 @@ final class BannerTest extends ComponentTestCase
 
     public function testLinkDefaultsToHash(): void
     {
-        self::assertStringContainsString('<a href="#" >Upgrade</a>', $this->renderComponent('<twig:Tabler:Banner message="Trial" link="Upgrade" />'));
+        self::assertStringContainsString('<a href="#">Upgrade</a>', $this->renderComponent('<twig:Tabler:Banner message="Trial" link="Upgrade" />'));
     }
 
     #[DataProvider('provideVariants')]

@@ -25,7 +25,7 @@
     highlight = [],
 %}
 
-<pre {{ attributes }}><code>
+<pre{{ attributes }}><code>
     {%- if code is not null and lines -%}
         {%- for line in code|replace({'\r\n': '\n'})|trim('\n', 'right')|split('\n') -%}
             {#- Inline, not CodeBlock:Line: a component ends with a line break, which a <pre> would show -#}

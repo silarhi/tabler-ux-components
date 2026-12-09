@@ -80,9 +80,9 @@
     ],
 ) %}
 
-<input type="{{ type }}" class="btn-check" id="{{ id }}"{% if name is not null %} name="{{ name }}"{% endif %}{% if value is not null %} value="{{ value }}"{% endif %}{% if checked %} checked{% endif %}{% if disabled %} disabled{% endif %} {{ attributes.defaults({autocomplete: 'off'}).without('class', 'type', 'id') }}>
+<input type="{{ type }}" class="btn-check" id="{{ id }}"{% if name is not null %} name="{{ name }}"{% endif %}{% if value is not null %} value="{{ value }}"{% endif %}{% if checked %} checked{% endif %}{% if disabled %} disabled{% endif %}{{ attributes.defaults({autocomplete: 'off'}).without('class', 'type', 'id') }}>
 {% set label_attributes = attributes.nested('label') %}
-<label class="{{ button.apply({appearance: appearance, variant: variant}, attributes.render('class'), label_attributes.render('class')) }}" for="{{ id }}" {{ label_attributes.without('class', 'for') }}>{## The label text: the `label` prop. #}
+<label class="{{ button.apply({appearance: appearance, variant: variant}, attributes.render('class'), label_attributes.render('class')) }}" for="{{ id }}"{{ label_attributes.without('class', 'for') }}>{## The label text: the `label` prop. #}
     {%- block content %}{{ label }}{% endblock -%}
 </label>
 {% endapply ~%}

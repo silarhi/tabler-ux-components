@@ -103,7 +103,7 @@
     {%- if href is not null and not disabled %} href="{{ href }}"{% endif %}
     {%- if element == 'button' %} type="button"{% endif %} class="{{ classes }}"
     {%- if active %} aria-current="true"{% endif %}
-    {%- if disabled %}{% if element == 'button' %} disabled{% else %} aria-disabled="true"{% if href is not null %} tabindex="-1"{% endif %}{% endif %}{% endif %} {{ attributes.without('class', 'href', 'type') }}>{## The item content: the slots when `title`, `description`, `icon` or `meta` is set, else the `label` prop. #}
+    {%- if disabled %}{% if element == 'button' %} disabled{% else %} aria-disabled="true"{% if href is not null %} tabindex="-1"{% endif %}{% endif %}{% endif %}{{ attributes.without('class', 'href', 'type') }}>{## The item content: the slots when `title`, `description`, `icon` or `meta` is set, else the `label` prop. #}
     {%- block content -%}
         {%- if title is not null or description is not null or icon is not null or meta is not null -%}
             {## The media slot: `ListGroup:Media` with an `Icon` of the `icon` prop, when set. #}

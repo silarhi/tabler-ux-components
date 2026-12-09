@@ -38,7 +38,7 @@
     {%- if avatar is not null -%}<span class="avatar" style="background-image: url({{ avatar }})"></span>{%- endif -%}
 {% endblock %}{% endset %}
 
-<div {{ attributes }}>
+<div{{ attributes }}>
     <div class="row align-items-end{{ me ? ' justify-content-end' : '' }}">
         {%- if not me and avatar_html|trim is not empty -%}<div class="col-auto">{{ avatar_html }}</div>{%- endif -%}
         <div class="col col-lg-6">{## The bubble column: `Chat:Bubble` with `author`, `date`, `text` and `me`. -#}

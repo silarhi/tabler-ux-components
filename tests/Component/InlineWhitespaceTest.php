@@ -29,10 +29,10 @@ final class InlineWhitespaceTest extends ComponentTestCase
      */
     public static function inlineProvider(): iterable
     {
-        yield 'Badge' => ['<twig:Tabler:Badge variant="success">New</twig:Tabler:Badge>', '<span class="badge text-bg-success" >New</span>'];
-        yield 'Icon' => ['<twig:Tabler:Icon name="star" />', '<i class="ti ti-star" ></i>'];
-        yield 'Mention' => ['<twig:Tabler:Mention>Jane</twig:Tabler:Mention>', '<span  class="mention">Jane</span>'];
-        yield 'Status' => ['<twig:Tabler:Status label="Online" />', '<span class="status status-primary" >Online</span>'];
+        yield 'Badge' => ['<twig:Tabler:Badge variant="success">New</twig:Tabler:Badge>', '<span class="badge text-bg-success">New</span>'];
+        yield 'Icon' => ['<twig:Tabler:Icon name="star" />', '<i class="ti ti-star"></i>'];
+        yield 'Mention' => ['<twig:Tabler:Mention>Jane</twig:Tabler:Mention>', '<span class="mention">Jane</span>'];
+        yield 'Status' => ['<twig:Tabler:Status label="Online" />', '<span class="status status-primary">Online</span>'];
     }
 
     #[DataProvider('inlineProvider')]

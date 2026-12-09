@@ -52,17 +52,17 @@ template, and ux-twig-component trims the spaces at the start of a tag's content
 
 ## Props
 
-| Prop        | Type    | Default       | Description                                                                  |
-| ----------- | ------- | ------------- | ---------------------------------------------------------------------------- |
-| `code`      | string? | `null`        | The code, escaped                                                            |
-| `title`     | string? | `null`        | Title or file name in the header, rendered with `CodeBlock:Title`            |
-| `language`  | string? | `null`        | Language label in the header, rendered with `CodeBlock:Lang`                 |
-| `copy`      | bool    | `true`        | Adds the copy button (`CodeBlock:Copy`)                                      |
-| `copyLabel` | string  | `'Copy code'` | The accessible name of the copy button                                       |
-| `numbered`  | bool    | `false`       | Shows a number before every line (`code-block-numbered`)                     |
-| `highlight` | int[]   | `[]`          | Numbers of the lines to highlight, from 1 (`code-line-highlight`)            |
-| `scroll`    | bool    | `false`       | Limits the height and scrolls vertically (`code-block-scroll`)               |
-| `id`        | string? | `null`        | The `id` of the `<pre>`, the target of the copy button; generated when unset |
+| Prop        | Type    | Default | Description                                                                                                      |
+| ----------- | ------- | ------- | ---------------------------------------------------------------------------------------------------------------- |
+| `code`      | string? | `null`  | The code, escaped                                                                                                |
+| `title`     | string? | `null`  | Title or file name in the header, rendered with `CodeBlock:Title`                                                |
+| `language`  | string? | `null`  | Language label in the header, rendered with `CodeBlock:Lang`                                                     |
+| `copy`      | bool    | `true`  | Adds the copy button (`CodeBlock:Copy`)                                                                          |
+| `copyLabel` | string? | `null`  | The accessible name of the copy button; the [translated](/getting-started/translation/) "Copy code" when not set |
+| `numbered`  | bool    | `false` | Shows a number before every line (`code-block-numbered`)                                                         |
+| `highlight` | int[]   | `[]`    | Numbers of the lines to highlight, from 1 (`code-line-highlight`)                                                |
+| `scroll`    | bool    | `false` | Limits the height and scrolls vertically (`code-block-scroll`)                                                   |
+| `id`        | string? | `null`  | The `id` of the `<pre>`, the target of the copy button; generated when unset                                     |
 
 Other attributes go to the root `<div class="code-block">`.
 
@@ -76,11 +76,11 @@ Other attributes go to the root `<div class="code-block">`.
 
 ### CodeBlock:Copy
 
-| Prop     | Type    | Default       | Description                                                |
-| -------- | ------- | ------------- | ---------------------------------------------------------- |
-| `target` | string? | `null`        | Selector of the element to copy, e.g. `#id` of the `<pre>` |
-| `text`   | string? | `null`        | A literal string to copy, which wins over `target`         |
-| `label`  | string  | `'Copy code'` | The accessible name (`aria-label`)                         |
+| Prop     | Type    | Default | Description                                                                                                  |
+| -------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------ |
+| `target` | string? | `null`  | Selector of the element to copy, e.g. `#id` of the `<pre>`                                                   |
+| `text`   | string? | `null`  | A literal string to copy, which wins over `target`                                                           |
+| `label`  | string? | `null`  | The accessible name (`aria-label`); the [translated](/getting-started/translation/) "Copy code" when not set |
 
 ## Sub-components
 

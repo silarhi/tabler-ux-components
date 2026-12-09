@@ -41,7 +41,7 @@
 ) %}
 
 <{{ tag }}{% if tag == 'a' %} href="{{ href ?? '#' }}"{% elseif tag == 'button' %} type="{{ attributes.render('type') ?? 'button' }}"{% endif %} class="{{ item.apply({active: active, disabled: disabled}, attributes.render('class')) }}"
-    {%- if disabled %}{% if tag == 'button' %} disabled{% else %} aria-disabled="true"{% endif %}{% endif %} {{ attributes.without('class', 'href', 'type') }}>
+    {%- if disabled %}{% if tag == 'button' %} disabled{% else %} aria-disabled="true"{% endif %}{% endif %}{{ attributes.without('class', 'href', 'type') }}>
     {%- if icon is not null -%}<twig:Tabler:Icon name="{{ icon }}" class="dropdown-item-icon" />{%- endif -%}
     {## The item label, after the `icon`. -#}
     {%- block content %}{% endblock -%}

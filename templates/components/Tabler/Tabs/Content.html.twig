@@ -7,7 +7,7 @@
         </twig:Tabler:Tabs:Content>
 #}
 {% apply trim %}
-<div {{ attributes.defaults({class: 'tab-content'}) }}>
+<div{{ attributes.defaults({class: 'tab-content'}) }}>
     {## The panes: `Tabs:Pane` children. -#}
     {% block content %}{% endblock %}
 </div>

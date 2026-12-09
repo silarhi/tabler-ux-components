@@ -30,7 +30,7 @@
     text = null,
 %}
 
-<li {{ attributes.defaults({class: 'timeline-event'}) }}>
+<li{{ attributes.defaults({class: 'timeline-event'}) }}>
     {## The whole event: `icon` and the card holding `time`, `title` and `body`; replace it to compose freely. -#}
     {% block content %}
         {## The icon: an empty `Timeline:Event:Icon` by default. -#}

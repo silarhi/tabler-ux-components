@@ -66,7 +66,7 @@
     },
 ) %}
 
-<div class="{{ accordion.apply({flush: flush, inverted: inverted, tabs: tabs}, attributes.render('class')) }}" id="{{ id }}" {{ attributes.without('class', 'id') }}>{## The items: an `Accordion:Item` for each entry of `items`. #}
+<div class="{{ accordion.apply({flush: flush, inverted: inverted, tabs: tabs}, attributes.render('class')) }}" id="{{ id }}"{{ attributes.without('class', 'id') }}>{## The items: an `Accordion:Item` for each entry of `items`. #}
     {%- block content -%}
         {%- for item in items ?? [] -%}
             <twig:Tabler:Accordion:Item

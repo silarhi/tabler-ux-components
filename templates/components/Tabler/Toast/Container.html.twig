@@ -33,7 +33,7 @@
     },
 ) %}
 
-<div class="{{ container.apply({placement: placement ?? ''}, attributes.render('class')) }}" {{ attributes.without('class') }}>{## The toasts: `Toast` components. -#}
+<div class="{{ container.apply({placement: placement ?? ''}, attributes.render('class')) }}"{{ attributes.without('class') }}>{## The toasts: `Toast` components. -#}
     {%- block content %}{% endblock -%}
 </div>
 {% endapply ~%}

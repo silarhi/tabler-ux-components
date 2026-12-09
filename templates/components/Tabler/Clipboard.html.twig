@@ -16,8 +16,8 @@
       target    — selector of the element to copy: a field gives its value, anything else its text
       text      — a literal string to copy (wins over `target`)
       delay     — how long the copied state lasts, in ms (Tabler default 2000; 0 keeps it)
-      label     — resting text (default "Copy"); mirrored by the `label` block
-      feedback  — text shown after a copy (default "Copied"); mirrored by the `feedback` block
+      label     — resting text (default "Copy", translated); mirrored by the `label` block
+      feedback  — text shown after a copy (default "Copied", translated); mirrored by the `feedback` block
 #}
 {% apply trim %}
 {% props
@@ -27,21 +27,29 @@
     text = null,
     ## int|null How long the copied state lasts, in ms (`data-bs-delay`); Tabler defaults to 2000, `0` keeps it.
     delay = null,
-    ## string The resting text, rendered with `Clipboard:Label`.
-    label = 'Copy',
-    ## string The text shown after a copy, rendered with `Clipboard:Feedback`.
-    feedback = 'Copied',
+    ## string|null The resting text, rendered with `Clipboard:Label`; defaults to the translated `Copy`.
+    label = null,
+    ## string|null The text shown after a copy, rendered with `Clipboard:Feedback`; defaults to the translated `Copied`.
+    feedback = null,
 %}
 
-<button type="button" {{ attributes.defaults({class: 'btn'}).without('type') }} data-bs-toggle="clipboard"
+{% guard filter trans %}
+    {% set default_label = 'clipboard.copy'|trans({}, 'TablerUxComponents') %}
+    {% set default_feedback = 'clipboard.copied'|trans({}, 'TablerUxComponents') %}
+{% else %}
+    {% set default_label = 'Copy' %}
+    {% set default_feedback = 'Copied' %}
+{% endguard %}
+
+<button type="button"{{ attributes.defaults({class: 'btn'}).without('type') }} data-bs-toggle="clipboard"
     {%- if target is not null %} data-bs-target="{{ target }}"{% endif %}
     {%- if text is not null %} data-bs-text="{{ text }}"{% endif %}
     {%- if delay is not null %} data-bs-delay="{{ delay }}"{% endif %}>{## The button content: `label` and `feedback`; replace it to compose freely. -#}
     {%- block content -%}
         {## The resting state: `Clipboard:Label` with the `label` prop. -#}
-        {%- block label -%}<twig:Tabler:Clipboard:Label>{{ label }}</twig:Tabler:Clipboard:Label>{%- endblock -%}
+        {%- block label -%}<twig:Tabler:Clipboard:Label>{{ label ?? default_label }}</twig:Tabler:Clipboard:Label>{%- endblock -%}
         {## The copied state: `Clipboard:Feedback` with the `feedback` prop. -#}
-        {%- block feedback -%}<twig:Tabler:Clipboard:Feedback>{{ feedback }}</twig:Tabler:Clipboard:Feedback>{%- endblock -%}
+        {%- block feedback -%}<twig:Tabler:Clipboard:Feedback>{{ feedback ?? default_feedback }}</twig:Tabler:Clipboard:Feedback>{%- endblock -%}
     {%- endblock -%}
 </button>
 {% endapply ~%}

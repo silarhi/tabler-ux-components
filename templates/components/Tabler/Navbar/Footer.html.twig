@@ -8,7 +8,7 @@
         </twig:Tabler:Navbar:Footer>
 #}
 {% apply trim %}
-<div {{ attributes.defaults({class: 'navbar-footer'}) }}>
+<div{{ attributes.defaults({class: 'navbar-footer'}) }}>
     <ul class="navbar-nav">{## The footer entries, usually `Navbar:Item`s. #}{%- block content %}{% endblock -%}</ul>
 </div>
 {% endapply ~%}

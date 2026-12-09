@@ -79,7 +79,7 @@
     },
 ) %}
 
-<div {{ attributes.defaults({class: blur ? 'modal modal-blur' : 'modal', tabindex: '-1'}).without('id') }}{% if id is not null %} id="{{ id }}"{% endif %}{% if staticBackdrop %} data-bs-backdrop="static" data-bs-keyboard="false"{% endif %}>
+<div{{ attributes.defaults({class: blur ? 'modal modal-blur' : 'modal', tabindex: '-1'}).without('id') }}{% if id is not null %} id="{{ id }}"{% endif %}{% if staticBackdrop %} data-bs-backdrop="static" data-bs-keyboard="false"{% endif %}>
     <div class="{{ dialog.apply({size: size, centered: centered, scrollable: scrollable}) }}" role="document">
         <div class="modal-content">
             {%- if status is not null -%}<twig:Tabler:Modal:Status variant="{{ status }}" />{%- endif -%}

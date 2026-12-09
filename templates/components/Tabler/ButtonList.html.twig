@@ -31,7 +31,7 @@
     },
 ) %}
 
-<div class="{{ list.apply({center: center}, attributes.render('class')) }}" {{ attributes.without('class') }}>{## The buttons. #}
+<div class="{{ list.apply({center: center}, attributes.render('class')) }}"{{ attributes.without('class') }}>{## The buttons. #}
     {%- block content %}{% endblock -%}
 </div>
 {% endapply ~%}

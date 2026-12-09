@@ -14,7 +14,7 @@
     href = null,
 %}
 
-<li {{ attributes.defaults({class: 'list-inline-item'}) }}>
+<li{{ attributes.defaults({class: 'list-inline-item'}) }}>
     {%- if href is not null %}<a href="{{ href }}" class="link-secondary">{% endif -%}
     {## The item label, inside the link when there is one. -#}
     {%- block content %}{% endblock -%}

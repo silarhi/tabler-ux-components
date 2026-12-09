@@ -50,7 +50,7 @@
     },
 ) %}
 
-<span class="{{ indicator.apply({variant: variant ?? '', animated: animated}, attributes.render('class')) }}"{% if 'aria-label' in attributes.all|keys %} role="img"{% else %} aria-hidden="true"{% endif %} {{ attributes.without('class') }}>
+<span class="{{ indicator.apply({variant: variant ?? '', animated: animated}, attributes.render('class')) }}"{% if 'aria-label' in attributes.all|keys %} role="img"{% else %} aria-hidden="true"{% endif %}{{ attributes.without('class') }}>
     <span class="status-indicator-circle"></span>
     <span class="status-indicator-circle"></span>
     <span class="status-indicator-circle"></span>

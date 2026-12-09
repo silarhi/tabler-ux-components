@@ -27,5 +27,5 @@
 {% set inline = inline ?? _tabler_list_inline ?? false %}
 {% set classes = ((inline ? 'list-inline-item ' : '') ~ attributes.render('class'))|trim %}
 {# the icon goes first: an icon list takes the first icon of an item as its marker #}
-<li{% if classes %} class="{{ classes }}"{% endif %} {{ attributes.without('class') }}>{## The marker: an `Icon` with the `icon` and `variant` props, when `icon` is set. #}{%- block icon %}{% if icon is not null %}<twig:Tabler:Icon name="{{ icon }}" variant="{{ variant }}" />{% endif %}{% endblock -%}{## The item content. #}{%- block content %}{% endblock -%}</li>
+<li{% if classes %} class="{{ classes }}"{% endif %}{{ attributes.without('class') }}>{## The marker: an `Icon` with the `icon` and `variant` props, when `icon` is set. #}{%- block icon %}{% if icon is not null %}<twig:Tabler:Icon name="{{ icon }}" variant="{{ variant }}" />{% endif %}{% endblock -%}{## The item content. #}{%- block content %}{% endblock -%}</li>
 {% endapply ~%}

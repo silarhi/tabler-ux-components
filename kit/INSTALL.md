@@ -39,3 +39,11 @@ The components are installed under `templates/components/Tabler/` (the `ux_toolk
 move them) and used with the `Tabler:` prefix, as
 `<twig:Tabler:Alert>`. Install either this kit or the `silarhi/tabler-ux-components` bundle, not both: they provide
 the same components.
+
+## Translation
+
+A few components write a text of their own (the `aria-label` of the close buttons, the placeholder of the combobox
+search…): they translate it with the `trans` filter of the application, in the `TablerUxComponents` domain, and write
+it in English without one. The catalogues are not part of the kit: copy the files of
+[the bundle's `translations/` directory](https://github.com/silarhi/tabler-ux-components/tree/main/translations) you
+need, the English one at least (with a `trans` filter, a key without translation is printed as is), or see [Translation](https://tabler-ux-components.silarhi.dev/getting-started/translation/).

@@ -19,7 +19,7 @@
 %}
 
 {% set classes = ((truncate ? 'td-truncate ' : '') ~ attributes.render('class'))|trim %}
-<td{% if label is not null %} data-label="{{ label }}"{% endif %}{% if classes %} class="{{ classes }}"{% endif %} {{ attributes.without('class') }}>
+<td{% if label is not null %} data-label="{{ label }}"{% endif %}{% if classes %} class="{{ classes }}"{% endif %}{{ attributes.without('class') }}>
     {%- if truncate -%}<div class="text-truncate">{%- endif -%}
     {## The cell content. -#}
     {%- block content %}{% endblock -%}

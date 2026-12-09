@@ -23,7 +23,7 @@
       title      — title or file name in the header (CodeBlock:Title); mirrored by the `title` block
       language   — language label in the header (CodeBlock:Lang); mirrored by the `language` block
       copy       — show the copy button (CodeBlock:Copy, default true); mirrored by the `copy` block
-      copyLabel  — accessible name of the copy button (default "Copy code")
+      copyLabel  — accessible name of the copy button (default "Copy code", translated)
       numbered   — show a number before every line (code-block-numbered)
       highlight  — numbers of the lines to highlight, from 1 (code-line-highlight)
       scroll     — limit the height and scroll vertically (code-block-scroll); change the height with
@@ -41,7 +41,7 @@
     ## bool Whether to add a copy button (`CodeBlock:Copy`).
     copy = true,
     ## string The accessible name of the copy button.
-    copyLabel = 'Copy code',
+    copyLabel = null,
     ## bool Whether to show a number before every line (`code-block-numbered`).
     numbered = false,
     ## list<int> The numbers of the lines to highlight, from 1 (`code-line-highlight`).
@@ -75,7 +75,7 @@
     {%- if copy -%}<twig:Tabler:CodeBlock:Copy target="#{{ id }}" label="{{ copyLabel }}" />{%- endif -%}
 {% endblock %}{% endset %}
 
-<div class="{{ code_block.apply({numbered: numbered, scroll: scroll}, attributes.render('class')) }}" {{ attributes.without('class') }}>
+<div class="{{ code_block.apply({numbered: numbered, scroll: scroll}, attributes.render('class')) }}"{{ attributes.without('class') }}>
     {## The whole block content: `header`, the copy button and `code`; replace it to compose freely. -#}
     {% block content %}
         {% set header_html %}

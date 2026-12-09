@@ -9,5 +9,5 @@
         </twig:Tabler:Dropzone:List>
 #}
 {% apply trim %}
-<div {{ attributes.defaults({class: 'dropzone-list', 'aria-live': 'polite'}) }}>{## The `Dropzone:Item` rows. #}{%- block content %}{% endblock -%}</div>
+<div{{ attributes.defaults({class: 'dropzone-list', 'aria-live': 'polite'}) }}>{## The `Dropzone:Item` rows. #}{%- block content %}{% endblock -%}</div>
 {% endapply ~%}

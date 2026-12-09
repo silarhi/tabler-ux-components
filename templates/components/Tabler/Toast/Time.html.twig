@@ -5,5 +5,5 @@
         <twig:Tabler:Toast:Time>2 min ago</twig:Tabler:Toast:Time>
 #}
 {% apply trim %}
-<small {{ attributes.defaults({class: 'text-secondary'}) }}>{## The timestamp. #}{%- block content %}{% endblock -%}</small>
+<small{{ attributes.defaults({class: 'text-secondary'}) }}>{## The timestamp. #}{%- block content %}{% endblock -%}</small>
 {% endapply ~%}

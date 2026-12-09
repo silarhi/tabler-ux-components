@@ -54,12 +54,12 @@ a replacement icon. Overriding `content` replaces all three blocks, the visually
 
 ## Props
 
-| Prop        | Type          | Default | Description                                                                         |
-| ----------- | ------------- | ------- | ----------------------------------------------------------------------------------- |
-| `value`     | number/string | `0`     | The change, rendered as written, trimmed. Its sign sets the direction               |
-| `unit`      | string        | `'%'`   | Text after the value, `''` for none                                                 |
-| `direction` | string?       | `null`  | `up`, `down` or `neutral`, to override the direction read from `value`              |
-| `label`     | string?       | `null`  | Visually-hidden prefix, `Increased by`, `Decreased by` or `No change,` when not set |
+| Prop        | Type          | Default | Description                                                                                                                         |
+| ----------- | ------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `value`     | number/string | `0`     | The change, rendered as written, trimmed. Its sign sets the direction                                                               |
+| `unit`      | string        | `'%'`   | Text after the value, `''` for none                                                                                                 |
+| `direction` | string?       | `null`  | `up`, `down` or `neutral`, to override the direction read from `value`                                                              |
+| `label`     | string?       | `null`  | Visually-hidden prefix, the [translated](/getting-started/translation/) "Increased by", "Decreased by" or "No change," when not set |
 
 Other attributes go to the root `<span>`, for example `class="h2 m-0"` for a bigger trend.
 

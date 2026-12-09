@@ -44,7 +44,7 @@
 {% set title_html %}{## The title: `Card:Title` with the `title` prop, when set. #}{% block title %}{%- if title is not null -%}<twig:Tabler:Card:Title>{{ title }}</twig:Tabler:Card:Title>{%- endif -%}{% endblock %}{% endset %}
 {% set subtitle_html %}{## The subtitle: `Card:Subtitle` with the `subtitle` prop, when set; the title and the subtitle are then wrapped in a `<div>`. #}{% block subtitle %}{%- if subtitle is not null -%}<twig:Tabler:Card:Subtitle>{{ subtitle }}</twig:Tabler:Card:Subtitle>{%- endif -%}{% endblock %}{% endset %}
 
-<{{ tag }} {{ attributes.defaults({class: 'card-header'}) }}>{## The header content: `title` and `subtitle`, then `actions`; replace it to compose freely. #}
+<{{ tag }}{{ attributes.defaults({class: 'card-header'}) }}>{## The header content: `title` and `subtitle`, then `actions`; replace it to compose freely. #}
     {%- block content -%}
         {%- if subtitle_html is not empty -%}
             <div>{{ title_html }}{{ subtitle_html }}</div>

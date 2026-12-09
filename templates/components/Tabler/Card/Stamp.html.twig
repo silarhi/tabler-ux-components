@@ -56,7 +56,7 @@
     },
 ) %}
 
-<div class="{{ stamp.apply({size: size}, attributes.render('class')) }}" aria-hidden="true" {{ attributes.without('class') }}>
+<div class="{{ stamp.apply({size: size}, attributes.render('class')) }}" aria-hidden="true"{{ attributes.without('class') }}>
     <div class="{{ circle.apply({variant: variant ?? ''}) }}">{## The stamp content: a `Tabler:Icon` named `icon`, when set. #}
         {%- block content -%}
             {%- if icon is not null -%}<twig:Tabler:Icon name="{{ icon }}" />{%- endif -%}

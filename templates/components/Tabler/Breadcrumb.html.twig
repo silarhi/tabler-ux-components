@@ -1,5 +1,5 @@
 {#
-    Tabler Breadcrumb — a navigation trail.
+    Tabler Breadcrumb — a navigation trail, in a <nav> labeled "breadcrumbs" (translated).
 
     All-in-one (`items` is an array of {label, href?, active?, icon?}; the last item is the current
     page, unless an entry sets `active`):
@@ -33,6 +33,12 @@
     muted = false,
 %}
 
+{% guard filter trans %}
+    {% set nav_label = 'breadcrumb.label'|trans({}, 'TablerUxComponents') %}
+{% else %}
+    {% set nav_label = 'breadcrumbs' %}
+{% endguard %}
+
 {% set breadcrumb = html_cva(
     base: 'breadcrumb',
     variants: {
@@ -43,8 +49,8 @@
 
 {# Until an entry sets `active`, the last crumb is the current page #}
 {% set explicit_active = (items ?? [])|filter(crumb => crumb.active is defined)|length > 0 %}
-<nav aria-label="breadcrumbs">
-    <ol class="{{ breadcrumb.apply({separator: separator, muted: muted}, attributes.render('class')) }}" {{ attributes.without('class') }}>
+<nav aria-label="{{ nav_label }}">
+    <ol class="{{ breadcrumb.apply({separator: separator, muted: muted}, attributes.render('class')) }}"{{ attributes.without('class') }}>
         {## The crumbs: a `Breadcrumb:Item` for each entry of `items`. -#}
         {% block content %}
             {%- for crumb in items ?? [] -%}

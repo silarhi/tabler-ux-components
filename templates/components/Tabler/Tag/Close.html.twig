@@ -1,10 +1,16 @@
 {#
     Tag close — the remove button at the end of a tag (`.btn-close`).
-    Name what it removes in its `aria-label` (defaults to "Remove").
+    Name what it removes in its `aria-label` (defaults to the translated "Remove").
 
     Usage:
         <twig:Tabler:Tag:Close aria-label="Remove Alpha" data-action="tags#remove" />
 #}
 {% apply trim %}
-<button type="button" {{ attributes.defaults({class: 'btn-close', 'aria-label': 'Remove'}) }}></button>
+{% guard filter trans %}
+    {% set default_label = 'tag.remove'|trans({}, 'TablerUxComponents') %}
+{% else %}
+    {% set default_label = 'Remove' %}
+{% endguard %}
+
+<button type="button"{{ attributes.defaults({class: 'btn-close', 'aria-label': default_label}) }}></button>
 {% endapply ~%}

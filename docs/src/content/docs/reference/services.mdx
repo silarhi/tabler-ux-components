@@ -9,7 +9,7 @@ import Since from '@silarhi/docs-kit/components/Since.astro'
 
 `Silarhi\TablerUxComponents\TablerUxComponentsBundle` has no configuration options, no console command, and
 dispatches no event. It registers Twig paths, one Twig extension and, with `symfony/form`, the form type extensions
-behind the [form themes](/getting-started/form-theme/).
+behind the [form themes](/getting-started/form-theme/). Symfony's translator loads its catalogues.
 
 An application without a Symfony kernel uses none of them: it wires UX Twig Component's runtime by hand, as
 [Without the bundle](https://github.com/silarhi/tabler-ux-components#without-the-bundle) in the README shows.
@@ -25,6 +25,14 @@ The bundle adds its `templates/` directory to TwigBundle's `paths`, so it is rea
 
 Twig searches the bundle's directory before the application's `templates/`: a file of yours at the path of a
 component does not replace it. See [Customizing components](/reference/customizing/) for what to do instead.
+
+## Translations
+
+<Since version="0.17" />
+
+The bundle's `translations/` directory holds the catalogues of the `TablerUxComponents` domain, in English and French
+(PHP arrays). With `symfony/translation`, Symfony loads it like the `translations/` directory of any bundle, and the
+application's own `translations/` wins over it. See [Translation](/getting-started/translation/).
 
 ## Services
 

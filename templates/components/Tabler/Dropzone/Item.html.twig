@@ -14,7 +14,7 @@
       state        — uploading | success | error (dropzone-item-{state}); an error shows `meta` in red
       progress     — upload percentage, from 0 to 100: a progress bar, hidden once `success` or `error`
       removable    — add a remove button (dropzone-item-remove)
-      removeLabel  — accessible name of the remove button (default "Remove file")
+      removeLabel  — accessible name of the remove button (default "Remove file", translated)
 #}
 {% apply trim %}
 {% props
@@ -30,9 +30,15 @@
     progress = null,
     ## bool Whether to add a remove button (`dropzone-item-remove`).
     removable = false,
-    ## string The accessible name of the remove button.
-    removeLabel = 'Remove file',
+    ## string|null The accessible name of the remove button; defaults to the translated `Remove file`.
+    removeLabel = null,
 %}
+
+{% guard filter trans %}
+    {% set default_remove_label = 'dropzone.remove_file'|trans({}, 'TablerUxComponents') %}
+{% else %}
+    {% set default_remove_label = 'Remove file' %}
+{% endguard %}
 
 {% set item = html_cva(
     base: 'dropzone-item',
@@ -47,7 +53,7 @@
 
 {% set type = type ?? ('.' in name ? name|split('.')|last|lower : null) %}
 
-<div class="{{ item.apply({state: state ?? ''}, attributes.render('class')) }}" {{ attributes.without('class') }}>
+<div class="{{ item.apply({state: state ?? ''}, attributes.render('class')) }}"{{ attributes.without('class') }}>
     {## The row content: the file icon, the name, `meta`, the progress bar and the remove button; replace it to compose freely. -#}
     {% block content %}
         <twig:Tabler:FileIcon type="{{ type }}" size="sm" />
@@ -56,7 +62,7 @@
             {%- if meta is not null -%}<div class="dropzone-item-meta">{{ meta }}</div>{%- endif -%}
             {%- if progress is not null -%}<twig:Tabler:Progress value="{{ progress }}" size="sm" label="{{ name }}" />{%- endif -%}
         </div>
-        {%- if removable -%}<button type="button" class="btn-close dropzone-item-remove" aria-label="{{ removeLabel }}"></button>{%- endif -%}
+        {%- if removable -%}<button type="button" class="btn-close dropzone-item-remove" aria-label="{{ removeLabel ?? default_remove_label }}"></button>{%- endif -%}
     {% endblock %}
 </div>
 {% endapply ~%}

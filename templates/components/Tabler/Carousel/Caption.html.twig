@@ -20,5 +20,5 @@
 %}
 
 {%- if background -%}<div class="carousel-caption-background"></div>{%- endif -%}
-<div class="{{ ('carousel-caption ' ~ attributes.render('class'))|trim }}" {{ attributes.without('class') }}>{## The caption content. #}{%- block content %}{% endblock -%}</div>
+<div class="{{ ('carousel-caption ' ~ attributes.render('class'))|trim }}"{{ attributes.without('class') }}>{## The caption content. #}{%- block content %}{% endblock -%}</div>
 {% endapply ~%}

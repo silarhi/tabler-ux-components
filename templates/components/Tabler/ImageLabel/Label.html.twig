@@ -54,7 +54,7 @@
     },
 ) %}
 
-<span class="{{ imgLabel.apply({iconOnly: iconOnly, position: position ?? '', variant: variant ?? ''}, attributes.render('class')) }}" {{ attributes.without('class') }}>
+<span class="{{ imgLabel.apply({iconOnly: iconOnly, position: position ?? '', variant: variant ?? ''}, attributes.render('class')) }}"{{ attributes.without('class') }}>
     {## The icon: an `Icon` with the `icon` prop, when set. -#}
     {% block icon %}{% if icon is not null %}<twig:Tabler:Icon name="{{ icon }}" />{% endif %}{% endblock %}
     {## The text: the `label` prop, hidden but for assistive technology with `iconOnly`. -#}

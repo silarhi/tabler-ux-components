@@ -42,7 +42,7 @@
 
 <button type="button" class="{{ html_cva(base: 'dropdown-item', variants: {selected: {true: 'selected', false: ''}}).apply({selected: selected}, attributes.render('class')) }}" data-bs-value="{{ value }}"
     {%- if selected %} aria-selected="true"{% endif %}
-    {%- if disabled %} disabled{% endif %} {{ attributes.without('class', 'type') }}>
+    {%- if disabled %} disabled{% endif %}{{ attributes.without('class', 'type') }}>
     {## The item content: the `icon` indicator, the label or the label and the `description`, and the check mark. -#}
     {%- block content -%}
         {%- if icon is not null -%}

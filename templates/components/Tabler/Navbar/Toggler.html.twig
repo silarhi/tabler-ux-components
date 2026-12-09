@@ -1,5 +1,6 @@
 {#
-    Navbar toggler — the responsive collapse button.
+    Navbar toggler — the responsive collapse button. Its `aria-label` defaults to the
+    translated "Toggle navigation"; an explicit one wins.
 
     Usage:
         <twig:Tabler:Navbar:Toggler target="navbar-menu" />
@@ -13,7 +14,13 @@
     target,
 %}
 
-<button {{ attributes.defaults({class: 'navbar-toggler'}) }} type="button" data-bs-toggle="collapse" data-bs-target="#{{ target }}" aria-controls="{{ target }}" aria-expanded="false" aria-label="Toggle navigation">
+{% guard filter trans %}
+    {% set default_label = 'navbar.toggle'|trans({}, 'TablerUxComponents') %}
+{% else %}
+    {% set default_label = 'Toggle navigation' %}
+{% endguard %}
+
+<button{{ attributes.defaults({class: 'navbar-toggler'}).without('aria-label') }} type="button" data-bs-toggle="collapse" data-bs-target="#{{ target }}" aria-controls="{{ target }}" aria-expanded="false" aria-label="{{ attributes.render('aria-label') ?? default_label }}">
     <span class="navbar-toggler-icon"></span>
 </button>
 {% endapply ~%}

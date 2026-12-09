@@ -49,6 +49,7 @@
 - **Any icon**: [Tabler Icons](https://tabler.io/icons) from the webfont, or any icon of [Symfony UX Icons](https://symfony.com/bundles/ux-icons) with a prefixed name (`icon="lucide:circle-check"`)
 - **Attribute forwarding**: extra attributes (`class`, `id`, `data-*`…) are merged onto the root element
 - **Template-only**: anonymous Twig components, no PHP classes to register or configure
+- **Translated texts**: the few texts the components write themselves (close buttons, copy buttons, search fields…) go through the `trans` filter when the app has one, with English and French catalogues; see [Translation](https://tabler-ux-components.silarhi.dev/getting-started/translation/)
 - **Symfony Form themes**: vertical and horizontal themes on top of Bootstrap 5, with `icon`, `stepper`, `choice_style` (segmented control, select group), `switch`, `combobox`, `dropzone` and `phone_input` options rendered by the same components
 
 ## Requirements
@@ -61,6 +62,8 @@
   [`@tabler/icons-webfont`](https://tabler.io/icons) for the icons (3.36.1+ for the filled icons)
 - Optional: [Symfony UX Icons](https://symfony.com/bundles/ux-icons) 2.17+ / 3.x, for icon names with
   an icon set prefix (`lucide:circle-check`)
+- Optional: [Symfony Translation](https://symfony.com/doc/current/translation.html) 6.4 / 7.x / 8.x, for the built-in
+  texts in the language of the app (English without it)
 
 ## Installation
 
@@ -125,7 +128,9 @@ $twig->addRuntimeLoader(new FactoryRuntimeLoader([
 
 The anonymous component directory is `components`, the one the bundle's templates use: your own anonymous components go
 in `templates/components/`. Without the bundle, the form themes and their options (`symfony/form`) and the icon names
-with a set prefix (`lucide:check`, which need UX Icons' bundle) are not available. UX Twig Component marks these
+with a set prefix (`lucide:check`, which need UX Icons' bundle) are not available. Without a `trans` filter, the
+components write their built-in texts in English: [Translation](https://tabler-ux-components.silarhi.dev/getting-started/translation/#without-the-bundle)
+shows how to load the bundle's catalogues. UX Twig Component marks these
 classes `@internal`: this is the wiring of its standalone usage (symfony/ux#3602), which `tests/Standalone/` checks.
 
 ## Quick start
@@ -149,7 +154,8 @@ classes `@internal`: this is the wiring of its standalone usage (symfony/ux#3602
 ## Documentation
 
 Every component has a live preview, its Twig source, the HTML it renders, and the reference of its props, sub-components
-and blocks on **[tabler-ux-components.silarhi.dev](https://tabler-ux-components.silarhi.dev)**. Start with [Composition](https://tabler-ux-components.silarhi.dev/getting-started/composition/).
+and blocks on **[tabler-ux-components.silarhi.dev](https://tabler-ux-components.silarhi.dev)**. Start with [Composition](https://tabler-ux-components.silarhi.dev/getting-started/composition/), and see
+[Translation](https://tabler-ux-components.silarhi.dev/getting-started/translation/) for an app in another language than English.
 
 - **Feedback**: [Alert](https://tabler-ux-components.silarhi.dev/components/feedback/alert/), [Banner](https://tabler-ux-components.silarhi.dev/components/feedback/banner/), [Empty](https://tabler-ux-components.silarhi.dev/components/feedback/empty/), [Placeholder](https://tabler-ux-components.silarhi.dev/components/feedback/placeholder/), [Progress](https://tabler-ux-components.silarhi.dev/components/feedback/progress/), [ProgressSteps](https://tabler-ux-components.silarhi.dev/components/feedback/progress-steps/), [Spinner](https://tabler-ux-components.silarhi.dev/components/feedback/spinner/), [TextShimmer](https://tabler-ux-components.silarhi.dev/components/feedback/text-shimmer/), [Toast](https://tabler-ux-components.silarhi.dev/components/feedback/toast/)
 - **Actions**: [Button](https://tabler-ux-components.silarhi.dev/components/actions/button/), [ButtonActions](https://tabler-ux-components.silarhi.dev/components/actions/button-actions/), [ButtonGroup](https://tabler-ux-components.silarhi.dev/components/actions/button-group/), [ButtonList](https://tabler-ux-components.silarhi.dev/components/actions/button-list/), [ButtonToolbar](https://tabler-ux-components.silarhi.dev/components/actions/button-toolbar/), [Clipboard](https://tabler-ux-components.silarhi.dev/components/actions/clipboard/), [Dropdown](https://tabler-ux-components.silarhi.dev/components/actions/dropdown/), [SegmentedControl](https://tabler-ux-components.silarhi.dev/components/actions/segmented-control/), [SwitchIcon](https://tabler-ux-components.silarhi.dev/components/actions/switch-icon/)

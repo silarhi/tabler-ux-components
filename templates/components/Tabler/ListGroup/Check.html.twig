@@ -27,5 +27,5 @@
     checked = false,
 %}
 
-<input type="{{ type }}" {{ attributes.without('type').defaults({class: 'form-check-input list-group-selectable-check m-0'}) }}{% if checked %} checked{% endif %}>
+<input type="{{ type }}"{{ attributes.without('type').defaults({class: 'form-check-input list-group-selectable-check m-0'}) }}{% if checked %} checked{% endif %}>
 {% endapply ~%}

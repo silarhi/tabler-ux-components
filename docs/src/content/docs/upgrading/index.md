@@ -20,6 +20,19 @@ breaking change with **BC break:** and says what to change. Then check:
 - the Tabler version on the front-end: a component added for a newer Tabler release says "Requires Tabler 1.7+" or
   "Requires Tabler 1.8+" on its page, and the others keep working with Tabler 1.6+.
 
+## From 0.16 to 0.17
+
+0.17 changes the HTML the components render in two ways, which only tests comparing it may notice:
+
+- the attributes have single spaces and none before `>`: `<div class="card">` instead of `<div  class="card">`, and
+  `<span class="badge" >` became `<span class="badge">`;
+- the texts the components write themselves follow the language of the application when it has a translator: a
+  French app renders `aria-label="Fermer"` instead of `aria-label="Close"` on the close buttons. See
+  [Translation](/getting-started/translation/) for the list, and pass the prop or the attribute to keep a text.
+
+The overrides that only translated a close button (`Alert:Dismiss`, `Modal:Close`…) are no longer needed: remove them,
+or translate the `TablerUxComponents` domain of your application.
+
 ## From 0.12 to 0.15
 
 No release from 0.13 to 0.15 breaks compatibility: they add components, props and form options. One case needs a

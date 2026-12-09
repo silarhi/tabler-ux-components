@@ -7,17 +7,23 @@
         <twig:Tabler:Chat:Typing label="Someone is typing" />
 
     Props:
-      label  — the text before the dots (default "Typing"); mirrored by the `content` block
+      label  — the text before the dots (default "Typing", translated); mirrored by the `content` block
 #}
 {% apply trim %}
 {% props
-    ## string The text before the dots.
-    label = 'Typing',
+    ## string|null The text before the dots; defaults to the translated `Typing`.
+    label = null,
 %}
 
-<div {{ attributes.defaults({class: 'chat-bubble align-self-start'}) }}>
+{% guard filter trans %}
+    {% set default_label = 'chat.typing'|trans({}, 'TablerUxComponents') %}
+{% else %}
+    {% set default_label = 'Typing' %}
+{% endguard %}
+
+<div{{ attributes.defaults({class: 'chat-bubble align-self-start'}) }}>
     <div class="chat-bubble-body">
-        <p class="text-secondary fst-italic mb-0">{## The text before the dots: the `label` prop. #}{%- block content %}{{ label }}{% endblock %} <span class="animated-dots"></span></p>
+        <p class="text-secondary fst-italic mb-0">{## The text before the dots: the `label` prop. #}{%- block content %}{{ label ?? default_label }}{% endblock %} <span class="animated-dots"></span></p>
     </div>
 </div>
 {% endapply ~%}

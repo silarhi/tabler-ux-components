@@ -54,7 +54,7 @@
     {%- if multiple %} data-bs-multiple="true"{% endif %}
     {%- if searchNormalize %} data-bs-search-normalize="true"{% endif %}
     {%- if container is not null %} data-bs-container="{{ container }}"{% endif %}
-    {%- if disabled %} disabled{% endif %} {{ attributes.without('class', 'type') }}>
+    {%- if disabled %} disabled{% endif %}{{ attributes.without('class', 'type') }}>
     {## The value tabler.js fills with the selected label or the placeholder. -#}
     {%- block content %}<span class="combobox-value"></span>{% endblock -%}
 </button>

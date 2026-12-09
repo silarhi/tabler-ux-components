@@ -23,7 +23,7 @@
     },
 ) %}
 
-<span class="{{ label.apply({check: check}, attributes.render('class')) }}" {{ attributes.without('class') }}>
+<span class="{{ label.apply({check: check}, attributes.render('class')) }}"{{ attributes.without('class') }}>
     {%- if check -%}
         <span class="me-3"><twig:Tabler:Selectgroup:Check /></span>
         <span>{## The option content. #}{%- block content %}{% endblock -%}</span>

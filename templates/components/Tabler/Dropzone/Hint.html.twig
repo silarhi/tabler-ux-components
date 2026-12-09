@@ -6,5 +6,5 @@
         <twig:Tabler:Dropzone:Hint>PNG, JPG or PDF, up to 5 MB</twig:Tabler:Dropzone:Hint>
 #}
 {% apply trim %}
-<span {{ attributes.defaults({class: 'dropzone-hint'}) }}>{## The hint. #}{%- block content %}{% endblock -%}</span>
+<span{{ attributes.defaults({class: 'dropzone-hint'}) }}>{## The hint. #}{%- block content %}{% endblock -%}</span>
 {% endapply ~%}

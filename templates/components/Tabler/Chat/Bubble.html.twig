@@ -40,7 +40,7 @@
     },
 ) %}
 
-<div class="{{ bubble.apply({me: me}, attributes.render('class')) }}" {{ attributes.without('class') }}>{## The bubble content: `title` and `body`; replace it to compose freely. -#}
+<div class="{{ bubble.apply({me: me}, attributes.render('class')) }}"{{ attributes.without('class') }}>{## The bubble content: `title` and `body`; replace it to compose freely. -#}
     {%- block content -%}
         {## The title line: `Chat:Bubble:Title` with `author` and `date`, when one of them is set. -#}
         {%- block title -%}

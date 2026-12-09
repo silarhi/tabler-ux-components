@@ -100,7 +100,7 @@
     selectable: selectable,
 }, attributes.render('class')) %}
 
-<{{ tag }} class="{{ classes }}" {{ attributes.without('class') }}>{## A `ListGroup:Item` for each entry of `items`; replace it to compose freely. #}
+<{{ tag }} class="{{ classes }}"{{ attributes.without('class') }}>{## A `ListGroup:Item` for each entry of `items`; replace it to compose freely. #}
     {%- block content -%}
         {%- for item in items ?? [] -%}
             <twig:Tabler:ListGroup:Item
