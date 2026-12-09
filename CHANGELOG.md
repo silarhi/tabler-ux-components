@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   plain Twig environment). The bundle ships English and French catalogues (`translations/TablerUxComponents.{en,fr}.php`), which Symfony loads with
   `symfony/translation`. A prop or an attribute you pass wins and is not translated. See
   [Translation](https://tabler-ux-components.silarhi.dev/getting-started/translation/).
+- `PageHeader:Title` and `PageSection:Title` take a `tag` prop, `h1` to `h6` (`h2` by default), and `PageHeader`,
+  `Page` and `PageSection` forward it as `titleTag`: `<twig:Tabler:Page title="Dashboard" titleTag="h1">` makes the
+  page title the `<h1>` of the page.
 
 ### Changed
 

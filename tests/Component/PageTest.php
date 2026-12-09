@@ -49,6 +49,37 @@ final class PageTest extends ComponentTestCase
         );
     }
 
+    public function testTitleTagIsForwardedToThePageHeader(): void
+    {
+        $html = $this->renderComponent('<twig:Tabler:Page pretitle="Overview" title="Dashboard" titleTag="h1">Content</twig:Tabler:Page>');
+
+        self::assertHtmlSame(
+            '<div class="page">'
+            . '<div class="page-wrapper">'
+            . '<div class="container-xl">'
+            . '<div class="page-header d-print-none">'
+            . '<div class="row align-items-center">'
+            . '<div class="col">'
+            . '<div class="page-pretitle">Overview</div>'
+            . '<h1 class="page-title">Dashboard</h1>'
+            . '</div>'
+            . '</div>'
+            . '</div>'
+            . '</div>'
+            . '<main class="page-body"><div class="container-xl">Content</div></main>'
+            . '</div>'
+            . '</div>',
+            $html,
+        );
+    }
+
+    public function testTitleTagAloneRendersNoHeader(): void
+    {
+        $html = $this->renderComponent('<twig:Tabler:Page titleTag="h1">Content</twig:Tabler:Page>');
+
+        self::assertStringNotContainsString('page-header', $html);
+    }
+
     public function testWithoutTitleHasNoHeader(): void
     {
         $html = $this->renderComponent('<twig:Tabler:Page>Content</twig:Tabler:Page>');

@@ -4,6 +4,7 @@ description: A heading that splits a long page body into sections, for instance 
 ---
 
 import Example from '../../../../components/Example.astro'
+import Since from '@silarhi/docs-kit/components/Since.astro'
 
 A heading inside the page body, with an optional description, to split a long page into sections.
 
@@ -15,21 +16,42 @@ The root `<div>` has no class of its own: give it the column class it needs in t
 
 <Example name="page-section/composed" background="body" />
 
+## Heading level
+
+<Since version="0.17" />
+
+The title is an `<h2>` by default: a section of a page whose title is the `<h1>`. Under an `<h2>` page title, or
+inside another section, step one level down with `titleTag` (`h1` to `h6`), or with `tag` on `PageSection:Title`:
+
+```twig
+{# templates/deployment/index.html.twig #}
+<twig:Tabler:PageSection title="Deployments" titleTag="h3" class="col-12" />
+
+<twig:Tabler:PageSection:Title tag="h3">Deployments</twig:Tabler:PageSection:Title>
+```
+
 ## Props
 
-| Prop          | Type    | Default | Description                             |
-| ------------- | ------- | ------- | --------------------------------------- |
-| `title`       | string? | `null`  | Rendered with `PageSection:Title`       |
-| `description` | string? | `null`  | Rendered with `PageSection:Description` |
+| Prop          | Type    | Default | Description                                                                                               |
+| ------------- | ------- | ------- | --------------------------------------------------------------------------------------------------------- |
+| `title`       | string? | `null`  | Rendered with `PageSection:Title`                                                                         |
+| `titleTag`    | string  | `'h2'`  | <Since version="0.17" /> `h1` to `h6`: the heading element of the title, the `tag` of `PageSection:Title` |
+| `description` | string? | `null`  | Rendered with `PageSection:Description`                                                                   |
 
 Other attributes go to the root `<div>`.
 
 ## Sub-components
 
-| Component                 | Renders                                |
-| ------------------------- | -------------------------------------- |
-| `PageSection:Title`       | `<h2 class="page-section-title">`      |
-| `PageSection:Description` | `<p class="page-section-description">` |
+| Component                 | Renders                                                        |
+| ------------------------- | -------------------------------------------------------------- |
+| `PageSection:Title`       | `<h2 class="page-section-title">`, or the heading of its `tag` |
+| `PageSection:Description` | `<p class="page-section-description">`                         |
+
+`PageSection:Title`:
+
+| Prop  | Type   | Default | Description                                                |
+| ----- | ------ | ------- | ---------------------------------------------------------- |
+| `tag` | string | `'h2'`  | <Since version="0.17" /> `h1` to `h6`: the heading element |
 
 ## Blocks
 

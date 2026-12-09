@@ -3,6 +3,7 @@
 
     All-in-one:
         <twig:Tabler:PageHeader pretitle="Overview" title="Dashboard" />
+        <twig:Tabler:PageHeader title="Dashboard" titleTag="h1" />
 
     With actions (fill the `actions` block, so the title props are kept):
         <twig:Tabler:PageHeader pretitle="Overview" title="Dashboard">
@@ -19,6 +20,7 @@
     Props:
       pretitle  — small overline above the title; mirrored by the `pretitle` block
       title     — page title; mirrored by the `title` block
+      titleTag  — heading element of the title: h2 (default) | h1 | h3 | h4 | h5 | h6
 #}
 {% apply trim %}
 {% props
@@ -26,6 +28,8 @@
     pretitle = null,
     ## string|null The page title, rendered with `PageHeader:Title`.
     title = null,
+    ## 'h1'|'h2'|'h3'|'h4'|'h5'|'h6' The heading element of the title, e.g. `h1` when it is the top-level heading of the page.
+    titleTag = 'h2',
 %}
 
 <div{{ attributes.defaults({class: 'page-header d-print-none'}) }}>
@@ -39,7 +43,7 @@
                 {% endblock %}
                 {## The title: `PageHeader:Title` with the `title` prop, when set. -#}
                 {% block title %}
-                    {%- if title is not null -%}<twig:Tabler:PageHeader:Title>{{ title }}</twig:Tabler:PageHeader:Title>{%- endif -%}
+                    {%- if title is not null -%}<twig:Tabler:PageHeader:Title tag="{{ titleTag }}">{{ title }}</twig:Tabler:PageHeader:Title>{%- endif -%}
                 {% endblock %}
             </div>
             {## The right-aligned actions, e.g. a `PageHeader:Actions`; empty by default. -#}

@@ -3,7 +3,17 @@
 
     Usage:
         <twig:Tabler:PageSection:Title>Line charts</twig:Tabler:PageSection:Title>
+        <twig:Tabler:PageSection:Title tag="h3">Line charts</twig:Tabler:PageSection:Title>
+
+    Props:
+      tag  — heading element: h2 (default) | h1 | h3 | h4 | h5 | h6, e.g. h3 when the page header
+             title is an h2
 #}
 {% apply trim %}
-<h2{{ attributes.defaults({class: 'page-section-title'}) }}>{## The section title. #}{%- block content %}{% endblock -%}</h2>
+{% props
+    ## 'h1'|'h2'|'h3'|'h4'|'h5'|'h6' The heading element, one level below the heading the section belongs to.
+    tag = 'h2',
+%}
+
+<{{ tag }}{{ attributes.defaults({class: 'page-section-title'}) }}>{## The section title. #}{%- block content %}{% endblock -%}</{{ tag }}>
 {% endapply ~%}
