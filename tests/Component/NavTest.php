@@ -88,6 +88,37 @@ final class NavTest extends ComponentTestCase
         );
     }
 
+    public function testNavOfPlainLinks(): void
+    {
+        $html = $this->renderComponent(
+            '<twig:Tabler:Nav tag="nav" variant="pills" aria-label="Settings" items="{{ items }}" />',
+            ['items' => [
+                ['label' => 'Profile', 'href' => '/settings', 'active' => true],
+                ['label' => 'Billing', 'href' => '/settings/billing'],
+            ]],
+        );
+
+        self::assertHtmlSame(
+            '<nav class="nav nav-pills" aria-label="Settings">'
+            . '<a class="nav-link active" href="/settings" aria-current="page">Profile</a>'
+            . '<a class="nav-link" href="/settings/billing">Billing</a>'
+            . '</nav>',
+            $html,
+        );
+    }
+
+    public function testComposedNavOfPlainLinksAndOrderedList(): void
+    {
+        self::assertHtmlSame(
+            '<div class="nav"><a class="nav-link" href="/">One</a></div>',
+            $this->renderComponent('<twig:Tabler:Nav tag="div"><twig:Tabler:Nav:Item href="/" listItem="{{ false }}">One</twig:Tabler:Nav:Item></twig:Tabler:Nav>'),
+        );
+        self::assertHtmlSame(
+            '<ol class="nav"><li class="nav-item"><a class="nav-link" href="/">One</a></li></ol>',
+            $this->renderComponent('<twig:Tabler:Nav tag="ol" items="{{ [{label: \'One\', href: \'/\'}] }}" />'),
+        );
+    }
+
     public function testOverflowWrapsTheNavAndKeepsItems(): void
     {
         $html = $this->renderComponent('<twig:Tabler:Nav variant="tabs" overflow id="sections" items="{{ [{label: \'Overview\', href: \'/\', keep: true}, {label: \'Logs\', href: \'/logs\'}] }}" />');

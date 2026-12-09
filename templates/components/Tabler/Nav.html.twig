@@ -32,7 +32,13 @@
       fill       — items share the width proportionally (nav-fill)
       justified  — items share the width equally (nav-justified)
       overflow   — wrap the nav in a `.nav-overflow` (data-bs-toggle="nav-overflow", tabler.js 1.7+), which
-                   moves the items that do not fit into a More dropdown; ignored by a vertical nav
+                   moves the items that do not fit into a More dropdown; ignored by a vertical nav, and needs
+                   the list markup (`ul`)
+      tag        — ul (default) | ol | nav | div: the root element; a `nav` or a `div` holds plain links,
+                   so the `items` render without their `<li>` (composed: give each Nav:Item `listItem="{{ false }}"`)
+
+    A <nav> of plain links instead of a list:
+        <twig:Tabler:Nav tag="nav" aria-label="Settings" items="{{ […] }}" />
 #}
 {% apply trim %}
 {% props
@@ -48,7 +54,11 @@
     justified = false,
     ## bool Whether to move the items that do not fit into a More dropdown (`nav-overflow` wrapper, Tabler 1.7+).
     overflow = false,
+    ## 'ul'|'ol'|'nav'|'div' The root element; a `nav` or a `div` holds the links without their `<li>`.
+    tag = 'ul',
 %}
+
+{% set list = tag in ['ul', 'ol'] %}
 
 {% set nav = html_cva(
     base: 'nav',
@@ -66,7 +76,7 @@
 ) %}
 
 {% if overflow %}<div class="nav-overflow" data-bs-toggle="nav-overflow">{% endif %}
-<ul class="{{ nav.apply({variant: variant, vertical: vertical, fill: fill, justified: justified}, attributes.render('class')) }}"{{ attributes.without('class') }}>
+<{{ tag }} class="{{ nav.apply({variant: variant, vertical: vertical, fill: fill, justified: justified}, attributes.render('class')) }}"{{ attributes.without('class') }}>
     {## The nav items: a `Nav:Item` for each entry of `items`. -#}
     {% block content %}
         {%- for entry in items ?? [] -%}
@@ -76,12 +86,13 @@
                 active="{{ entry.active ?? false }}"
                 disabled="{{ entry.disabled ?? false }}"
                 keep="{{ entry.keep ?? false }}"
+                listItem="{{ list }}"
             >
                 {{- entry.label ?? '' -}}
                 {%- if (entry.badge ?? null) is not null %} <twig:Tabler:Badge class="ms-2">{{ entry.badge }}</twig:Tabler:Badge>{% endif -%}
             </twig:Tabler:Nav:Item>
         {%- endfor -%}
     {% endblock %}
-</ul>
+</{{ tag }}>
 {% if overflow %}</div>{% endif %}
 {% endapply ~%}

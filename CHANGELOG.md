@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Tooltip` takes a `tag` prop, the element carrying the tooltip (`span` by default): name the target's own element
   (`tag="a" href="…"`) to put the tooltip on the target itself, with no wrapper. An attribute you pass now replaces
   the `data-bs-*` one the tooltip sets instead of rendering twice.
+- `Nav` takes a `tag` prop, `ul` by default: `tag="nav"` renders a `<nav>` of plain links, its `items` without their
+  `<li>`, and `tag="ol"` an ordered list. Composed, `Nav:Item` leaves its `<li>` out with `listItem="{{ false }}"`.
 
 ### Changed
 
