@@ -5,7 +5,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.17.0] - Unreleased
+## [0.17.0] - 2026-12-09
 
 ### Added
 
@@ -15,8 +15,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   of `Clipboard`, `Chat:Typing`, `Carousel:Control`, `Trending` and `ProgressSteps`, the search field and the empty
   message of `Combobox` and the title of `Dropzone`. Each one is a key of the `TablerUxComponents` domain
   (`modal.close`), translated with the `trans` filter when the application has one, and the English text otherwise (a
-  plain Twig environment). The bundle ships English and French catalogues (`translations/TablerUxComponents.{en,fr}.php`), which Symfony loads with
-  `symfony/translation`. A prop or an attribute you pass wins and is not translated. See
+  plain Twig environment). The bundle ships English and French catalogues
+  (`translations/TablerUxComponents.{en,fr}.php`), which Symfony loads with `symfony/translation`. A prop or an attribute you pass wins and is not translated. See
   [Translation](https://tabler-ux-components.silarhi.dev/getting-started/translation/).
 - `PageHeader:Title` and `PageSection:Title` take a `tag` prop, `h1` to `h6` (`h2` by default), and `PageHeader`,
   `Page` and `PageSection` forward it as `titleTag`: `<twig:Tabler:Page title="Dashboard" titleTag="h1">` makes the
@@ -39,7 +39,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - An `aria-label` passed to `Navbar:Toggler` or `Carousel:Indicator` replaces the default one instead of rendering a
   second `aria-label` attribute.
-
 - **BC break:** the components print their attributes with single spaces and no space before `>`: `<div class="…">`
   instead of `<div  class="…">`, and `<span class="…">` instead of `<span class="…" >`. Browsers never saw the
   difference; update the tests that compare the exact HTML of a component.
@@ -325,7 +324,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 First release: Tabler components as anonymous Symfony UX Twig Components (`<twig:Tabler:…>`), each with an all-in-one form driven by props and sub-components for fine-grained composition. Alert, Avatar, Badge, Breadcrumb, Button, Card, Carousel, Datagrid, Divider, Dropdown, Empty, Icon, Modal, Nav, Navbar, Offcanvas, PageHeader, Pagination, Placeholder, Popover, Progress, Prose, Ribbon, SegmentedControl, Spinner, Status, Step, SwitchIcon, Table, Tabs, Timeline, Toast, Tooltip and Tracking. Requires PHP 8.2+, Symfony 6.4 / 7.x / 8.x, Symfony UX Twig Component 2.21+ / 3.x and Twig 3.12+.
 
-[0.17.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.16.0...HEAD
+[0.17.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.16.0...v0.17.0
 [0.16.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.13.0...v0.14.0
