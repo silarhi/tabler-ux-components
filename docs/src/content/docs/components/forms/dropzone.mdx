@@ -71,38 +71,38 @@ The tag content replaces the area and the list. `Dropzone:Item` rows rendered by
 
 ## Props
 
-| Prop         | Type    | Default                                | Description                                                                 |
-| ------------ | ------- | -------------------------------------- | --------------------------------------------------------------------------- |
-| `name`       | string? | `null`                                 | The `name` of the file input; with `multiple`, end it with `[]` for PHP     |
-| `id`         | string? | `null`                                 | The `id` of the file input                                                  |
-| `multiple`   | bool    | `false`                                | Accepts several files                                                       |
-| `accept`     | string? | `null`                                 | The allowed types: `.pdf`, `image/png`, `image/*`                           |
-| `required`   | bool    | `false`                                | The field is required                                                       |
-| `disabled`   | bool    | `false`                                | Dims the area, which takes no clicks or drops                               |
-| `maxSize`    | int?    | `null`                                 | The largest file size, in bytes (`data-bs-max-size`)                        |
-| `maxFiles`   | int?    | `null`                                 | How many files it takes (`data-bs-max-files`)                               |
-| `url`        | string? | `null`                                 | Uploads each file there as soon as it is added (`data-bs-url`)              |
-| `paramName`  | string? | `null`                                 | Field name of the file in the upload request (`data-bs-param-name`)         |
-| `autoUpload` | bool    | `true`                                 | Uploads as soon as a file is added; `false` waits for `upload()`            |
-| `icon`       | string? | `null`                                 | Tabler icon above the title                                                 |
-| `title`      | string  | `'Drop files here or click to upload'` | Main line of the area, rendered with `Dropzone:Title`                       |
-| `hint`       | string? | `null`                                 | Second line, for the accepted types and size, rendered with `Dropzone:Hint` |
-| `files`      | array   | `[]`                                   | `{name, meta?, type?, state?, progress?}`, each a `Dropzone:Item`           |
+| Prop         | Type    | Default | Description                                                                                                                                              |
+| ------------ | ------- | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`       | string? | `null`  | The `name` of the file input; with `multiple`, end it with `[]` for PHP                                                                                  |
+| `id`         | string? | `null`  | The `id` of the file input                                                                                                                               |
+| `multiple`   | bool    | `false` | Accepts several files                                                                                                                                    |
+| `accept`     | string? | `null`  | The allowed types: `.pdf`, `image/png`, `image/*`                                                                                                        |
+| `required`   | bool    | `false` | The field is required                                                                                                                                    |
+| `disabled`   | bool    | `false` | Dims the area, which takes no clicks or drops                                                                                                            |
+| `maxSize`    | int?    | `null`  | The largest file size, in bytes (`data-bs-max-size`)                                                                                                     |
+| `maxFiles`   | int?    | `null`  | How many files it takes (`data-bs-max-files`)                                                                                                            |
+| `url`        | string? | `null`  | Uploads each file there as soon as it is added (`data-bs-url`)                                                                                           |
+| `paramName`  | string? | `null`  | Field name of the file in the upload request (`data-bs-param-name`)                                                                                      |
+| `autoUpload` | bool    | `true`  | Uploads as soon as a file is added; `false` waits for `upload()`                                                                                         |
+| `icon`       | string? | `null`  | Tabler icon above the title                                                                                                                              |
+| `title`      | string? | `null`  | Main line of the area, rendered with `Dropzone:Title`; the [translated](/getting-started/translation/) "Drop files here or click to upload" when not set |
+| `hint`       | string? | `null`  | Second line, for the accepted types and size, rendered with `Dropzone:Hint`                                                                              |
+| `files`      | array   | `[]`    | `{name, meta?, type?, state?, progress?}`, each a `Dropzone:Item`                                                                                        |
 
 Other attributes go to the root `<div class="dropzone">`, such as the `tabler.js` options without a prop:
 `data-bs-headers`, `data-bs-text-remove`, `data-bs-text-too-large`…
 
 ### Dropzone:Item
 
-| Prop          | Type    | Default         | Description                                                      |
-| ------------- | ------- | --------------- | ---------------------------------------------------------------- |
-| `name`        | string  |                 | The file name; its extension is the format of the file icon      |
-| `meta`        | string? | `null`          | Small muted line: the size, or a message                         |
-| `type`        | string? | `null`          | The format on the file icon; defaults to the extension of `name` |
-| `state`       | string? | `null`          | `uploading` `success` `error` (`dropzone-item-{state}`)          |
-| `progress`    | int?    | `null`          | Upload percentage, shown as a progress bar                       |
-| `removable`   | bool    | `false`         | Adds a remove button (`dropzone-item-remove`)                    |
-| `removeLabel` | string  | `'Remove file'` | The accessible name of the remove button                         |
+| Prop          | Type    | Default | Description                                                                                                          |
+| ------------- | ------- | ------- | -------------------------------------------------------------------------------------------------------------------- |
+| `name`        | string  |         | The file name; its extension is the format of the file icon                                                          |
+| `meta`        | string? | `null`  | Small muted line: the size, or a message                                                                             |
+| `type`        | string? | `null`  | The format on the file icon; defaults to the extension of `name`                                                     |
+| `state`       | string? | `null`  | `uploading` `success` `error` (`dropzone-item-{state}`)                                                              |
+| `progress`    | int?    | `null`  | Upload percentage, shown as a progress bar                                                                           |
+| `removable`   | bool    | `false` | Adds a remove button (`dropzone-item-remove`)                                                                        |
+| `removeLabel` | string? | `null`  | The accessible name of the remove button; the [translated](/getting-started/translation/) "Remove file" when not set |
 
 ### Dropzone:Input
 

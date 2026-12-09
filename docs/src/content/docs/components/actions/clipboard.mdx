@@ -39,13 +39,13 @@ placed directly in the button, and the label and feedback wrappers push it off c
 
 ## Props
 
-| Prop       | Type    | Default    | Description                                                                                 |
-| ---------- | ------- | ---------- | ------------------------------------------------------------------------------------------- |
-| `target`   | string? | `null`     | Selector of the element to copy (`data-bs-target`)                                          |
-| `text`     | string? | `null`     | Literal string to copy, wins over `target` (`data-bs-text`)                                 |
-| `delay`    | int?    | `null`     | Duration of the copied state in ms (`data-bs-delay`); Tabler defaults to 2000, `0` keeps it |
-| `label`    | string  | `'Copy'`   | Resting text, rendered with `Clipboard:Label`                                               |
-| `feedback` | string  | `'Copied'` | Text shown after a copy, rendered with `Clipboard:Feedback`                                 |
+| Prop       | Type    | Default | Description                                                                                                                        |
+| ---------- | ------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `target`   | string? | `null`  | Selector of the element to copy (`data-bs-target`)                                                                                 |
+| `text`     | string? | `null`  | Literal string to copy, wins over `target` (`data-bs-text`)                                                                        |
+| `delay`    | int?    | `null`  | Duration of the copied state in ms (`data-bs-delay`); Tabler defaults to 2000, `0` keeps it                                        |
+| `label`    | string? | `null`  | Resting text, rendered with `Clipboard:Label`; the [translated](/getting-started/translation/) "Copy" when not set                 |
+| `feedback` | string? | `null`  | Text shown after a copy, rendered with `Clipboard:Feedback`; the [translated](/getting-started/translation/) "Copied" when not set |
 
 Other attributes go to the `<button class="btn">`.
 

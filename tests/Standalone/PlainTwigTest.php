@@ -22,7 +22,10 @@ use ReflectionParameter;
 use Silarhi\TablerUxComponents\Tests\AssertsHtmlTrait;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Component\PropertyAccess\PropertyAccess;
+use Symfony\Component\Translation\Loader\ArrayLoader;
+use Symfony\Component\Translation\Translator;
 use Symfony\Contracts\Service\ServiceLocatorTrait;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\TwigComponent\ComponentAttributes;
 use Symfony\UX\TwigComponent\ComponentFactory;
 use Symfony\UX\TwigComponent\ComponentProperties;
@@ -33,10 +36,12 @@ use Symfony\UX\TwigComponent\Twig\ComponentExtension;
 use Symfony\UX\TwigComponent\Twig\ComponentLexer;
 use Symfony\UX\TwigComponent\Twig\ComponentRuntime;
 use Twig\Environment;
+use Twig\Extension\AbstractExtension;
 use Twig\Extra\Html\HtmlExtension;
 use Twig\Loader\FilesystemLoader;
 use Twig\Runtime\EscaperRuntime;
 use Twig\RuntimeLoader\FactoryRuntimeLoader;
+use Twig\TwigFilter;
 
 /**
  * Renders the components in a plain Twig environment, wired as the README's "Without the bundle" section says: no
@@ -56,27 +61,7 @@ final class PlainTwigTest extends TestCase
             self::markTestSkipped('symfony/ux-twig-component 3.2+ runs with any PSR-11 container.');
         }
 
-        $loader = new FilesystemLoader();
-        $loader->addPath(dirname(__DIR__, 2) . '/templates');
-
-        $this->twig = new Environment($loader, ['strict_variables' => true]);
-        $this->twig->setLexer(new ComponentLexer($this->twig));
-        $this->twig->addExtension(new ComponentExtension());
-        $this->twig->addExtension(new HtmlExtension());
-        $this->twig->getRuntime(EscaperRuntime::class)->addSafeClass(ComponentAttributes::class, ['html']);
-
-        $services = new class([]) implements ContainerInterface {
-            use ServiceLocatorTrait;
-        };
-        $propertyAccessor = PropertyAccess::createPropertyAccessor();
-        $dispatcher = new EventDispatcher();
-        $stack = new ComponentStack();
-        $factory = new ComponentFactory(new ComponentTemplateFinder($loader, 'components'), $services, $propertyAccessor, $dispatcher, [], [], $this->twig);
-        $renderer = new ComponentRenderer($this->twig, $dispatcher, $factory, new ComponentProperties($propertyAccessor), $stack);
-
-        $this->twig->addRuntimeLoader(new FactoryRuntimeLoader([
-            ComponentRuntime::class => static fn (): ComponentRuntime => new ComponentRuntime($renderer, $services, $stack),
-        ]));
+        $this->twig = $this->createTwig();
     }
 
     public function testRendersTheVariantsOfAComponent(): void
@@ -124,9 +109,76 @@ final class PlainTwigTest extends TestCase
         );
     }
 
+    public function testRendersTheBuiltInTextsInEnglishWithoutTranslator(): void
+    {
+        self::assertSame(
+            '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>' . "\n",
+            $this->render('<twig:Tabler:Modal:Close />'),
+        );
+        self::assertStringContainsString('aria-label="Remove Alpha"', $this->render('<twig:Tabler:Tag label="Alpha" dismissible />'));
+    }
+
+    public function testTranslatesTheBuiltInTextsWithTheShippedCatalogue(): void
+    {
+        $translator = new Translator('fr');
+        $translator->addLoader('array', new ArrayLoader());
+        $translator->addResource('array', require dirname(__DIR__, 2) . '/translations/TablerUxComponents.fr.php', 'fr', 'TablerUxComponents');
+        $twig = $this->createTwig($translator);
+
+        self::assertSame(
+            '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>' . "\n",
+            $twig->createTemplate('<twig:Tabler:Modal:Close />')->render(),
+        );
+        self::assertStringContainsString('aria-label="Retirer Alpha"', $twig->createTemplate('<twig:Tabler:Tag label="Alpha" dismissible />')->render());
+    }
+
     public function testEscapesProps(): void
     {
         self::assertStringNotContainsString('<script>', $this->render("{% component 'Tabler:Alert' with {title: title} %}{% endcomponent %}", ['title' => '<script>alert(1)</script>']));
+    }
+
+    /**
+     * The wiring of the README, plus a `trans` filter when a translator is given.
+     */
+    private function createTwig(?TranslatorInterface $translator = null): Environment
+    {
+        $loader = new FilesystemLoader();
+        $loader->addPath(dirname(__DIR__, 2) . '/templates');
+
+        $twig = new Environment($loader, ['strict_variables' => true]);
+        $twig->setLexer(new ComponentLexer($twig));
+        $twig->addExtension(new ComponentExtension());
+        $twig->addExtension(new HtmlExtension());
+        $twig->getRuntime(EscaperRuntime::class)->addSafeClass(ComponentAttributes::class, ['html']);
+
+        $services = new class([]) implements ContainerInterface {
+            use ServiceLocatorTrait;
+        };
+        $propertyAccessor = PropertyAccess::createPropertyAccessor();
+        $dispatcher = new EventDispatcher();
+        $stack = new ComponentStack();
+        $factory = new ComponentFactory(new ComponentTemplateFinder($loader, 'components'), $services, $propertyAccessor, $dispatcher, [], [], $twig);
+        $renderer = new ComponentRenderer($twig, $dispatcher, $factory, new ComponentProperties($propertyAccessor), $stack);
+
+        $twig->addRuntimeLoader(new FactoryRuntimeLoader([
+            ComponentRuntime::class => static fn (): ComponentRuntime => new ComponentRuntime($renderer, $services, $stack),
+        ]));
+
+        if ($translator instanceof TranslatorInterface) {
+            // An extension, as an application registers it: it changes the signature of the compiled templates
+            $twig->addExtension(new class($translator) extends AbstractExtension {
+                public function __construct(private readonly TranslatorInterface $translator)
+                {
+                }
+
+                public function getFilters(): array
+                {
+                    return [new TwigFilter('trans', $this->translator->trans(...))];
+                }
+            });
+        }
+
+        return $twig;
     }
 
     /**

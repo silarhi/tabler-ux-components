@@ -37,6 +37,12 @@ use function strlen;
  * A printed attributes bag starts with a space, so it is written right after
  * the tag name or the previous attribute: `<div{{ attributes }}>` renders
  * `<div class="…">`, not `<div  class="…">` nor `<span class="…" >`.
+ *
+ * The built-in texts are keys of the TablerUxComponents domain, translated
+ * only when the application has a `trans` filter: `{% guard filter trans %}`,
+ * with the English text of the key in its `{% else %}`, since a plain Twig
+ * environment without that filter would not compile the template. Both
+ * catalogues of the bundle (translations/) hold every key.
  */
 final class TemplateConventionsTest extends TestCase
 {
@@ -88,6 +94,78 @@ final class TemplateConventionsTest extends TestCase
             $code,
             'Print the attributes right after the previous one, `<div{{ attributes }}>`: they start with a space.',
         );
+    }
+
+    #[DataProvider('templateProvider')]
+    public function testTemplateGuardsItsTranslations(string $path): void
+    {
+        $code = $this->code($path);
+        $english = $this->catalogue('en');
+        preg_match_all('/\{%-?\s*guard\s+filter\s+trans\s*-?%\}(.*?)\{%-?\s*else\s*-?%\}(.*?)\{%-?\s*endguard\s*-?%\}/s', $code, $guards, \PREG_SET_ORDER);
+
+        foreach ($guards as [, $translated, $fallback]) {
+            // 'modal.close'|trans({}, 'TablerUxComponents') becomes 'Close', and a message with parameters |replace({…})
+            $expected = preg_replace_callback(
+                '/\'([\w.]+)\'\|trans\((\{.*?\}), \'TablerUxComponents\'\)/',
+                static fn (array $match): string => "'" . addcslashes($english[$match[1]] ?? $match[1], "'") . "'" . ('{}' === $match[2] ? '' : '|replace(' . $match[2] . ')'),
+                trim($translated),
+            ) ?? '';
+
+            self::assertSame(
+                preg_replace('/\s+/', ' ', trim($fallback)),
+                preg_replace('/\s+/', ' ', $expected),
+                'Translate a key in the TablerUxComponents domain, |trans({…}, \'TablerUxComponents\'), and set its English text in the {% else %}, with |replace({…}) for the parameters.',
+            );
+        }
+
+        $unguarded = preg_replace('/\{%-?\s*guard\s+filter\s+trans\s*-?%\}.*?\{%-?\s*else\s*-?%\}/s', '', $code) ?? '';
+        self::assertDoesNotMatchRegularExpression('/\|\s*trans\b/', $unguarded, 'Use the trans filter in a {% guard filter trans %}…{% else %}…{% endguard %}: plain Twig has none.');
+    }
+
+    public function testCataloguesHoldTheKeysOfTheTemplates(): void
+    {
+        $keys = [];
+        foreach (self::templateProvider() as [$path]) {
+            preg_match_all('/\'([^\']+)\'\|trans\(/', $this->code($path), $matches);
+            $keys = [...$keys, ...$matches[1]];
+        }
+
+        $keys = array_values(array_unique($keys));
+        sort($keys);
+        $english = $this->catalogue('en');
+
+        foreach (['en', 'fr'] as $locale) {
+            $catalogue = $this->catalogue($locale);
+            $catalogueKeys = array_keys($catalogue);
+            sort($catalogueKeys);
+            self::assertSame($keys, $catalogueKeys, sprintf('translations/TablerUxComponents.%s.php holds the keys the templates translate, and only them.', $locale));
+
+            foreach ($catalogue as $key => $message) {
+                self::assertMatchesRegularExpression('/^[a-z_]+\.[a-z_]+$/', $key, 'A key is "<component>.<text>", in snake case.');
+                preg_match_all('/%\w+%/', $english[$key] ?? '', $expected);
+                preg_match_all('/%\w+%/', $message, $actual);
+                self::assertEqualsCanonicalizing($expected[0], $actual[0], sprintf('The %s message of "%s" keeps the placeholders of the English one.', $locale, $key));
+            }
+        }
+    }
+
+    /**
+     * The template without its comments.
+     */
+    private function code(string $path): string
+    {
+        return preg_replace('/\{#.*?#\}/s', '', (string) file_get_contents($path)) ?? '';
+    }
+
+    /**
+     * @return array<string, string>
+     */
+    private function catalogue(string $locale): array
+    {
+        /** @var array<string, string> $catalogue */
+        $catalogue = require __DIR__ . '/../translations/TablerUxComponents.' . $locale . '.php';
+
+        return $catalogue;
     }
 
     #[DataProvider('templateProvider')]

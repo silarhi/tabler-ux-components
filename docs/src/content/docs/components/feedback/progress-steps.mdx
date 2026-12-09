@@ -33,12 +33,12 @@ One `ProgressSteps:Item` per step gives each step its own color, for instance to
 
 ## Props
 
-| Prop      | Type      | Default     | Description                                                      |
-| --------- | --------- | ----------- | ---------------------------------------------------------------- |
-| `count`   | int       | `0`         | Number of steps; ignored when `labels` is set                    |
-| `labels`  | string[]? | `null`      | Step names, announced to assistive technology (default `Step n`) |
-| `active`  | int       | `1`         | 1-based index of the current step; `0` fills none                |
-| `variant` | string    | `'primary'` | Color of the reached steps, see below                            |
+| Prop      | Type      | Default     | Description                                                                                                           |
+| --------- | --------- | ----------- | --------------------------------------------------------------------------------------------------------------------- |
+| `count`   | int       | `0`         | Number of steps; ignored when `labels` is set                                                                         |
+| `labels`  | string[]? | `null`      | Step names, announced to assistive technology (the [translated](/getting-started/translation/) "Step n" when not set) |
+| `active`  | int       | `1`         | 1-based index of the current step; `0` fills none                                                                     |
+| `variant` | string    | `'primary'` | Color of the reached steps, see below                                                                                 |
 
 `variant` takes `primary` `secondary` `success` `danger` `warning` `info` `dark` `light` `muted`, or a palette color:
 `blue` `azure` `indigo` `purple` `pink` `red` `orange` `yellow` `lime` `green` `teal` `cyan` (`bg-*`).

@@ -49,33 +49,33 @@ button shows Tabler's minus or plus; any content replaces it:
 
 ## Props
 
-| Prop             | Type            | Default      | Description                                                                |
-| ---------------- | --------------- | ------------ | -------------------------------------------------------------------------- |
-| `name`           | string?         | `null`       | The `name` of the input                                                    |
-| `id`             | string?         | `null`       | The `id` of the input, for a `<label for>`                                 |
-| `value`          | number\|string? | `null`       | The initial value                                                          |
-| `min`            | number\|string? | `null`       | The lower bound                                                            |
-| `max`            | number\|string? | `null`       | The upper bound                                                            |
-| `step`           | number\|string? | `null`       | The amount per step (`1` when unset); a fractional step sets the precision |
-| `type`           | string          | `'text'`     | `text`, or `number` to keep the browser's validation                       |
-| `label`          | string?         | `null`       | The accessible name of the input (`aria-label`)                            |
-| `size`           | string          | `'md'`       | `sm` `md` `lg` (`number-input-sm`, `number-input-lg`)                      |
-| `disabled`       | bool            | `false`      | Disables the input and both buttons                                        |
-| `readonly`       | bool            | `false`      | Makes the input read-only; `tabler.js` disables the buttons                |
-| `repeat`         | bool            | `true`       | Keeps stepping while a button is held (`data-bs-repeat="false"` when not)  |
-| `decrementLabel` | string          | `'Decrease'` | The `aria-label` of the decrease button                                    |
-| `incrementLabel` | string          | `'Increase'` | The `aria-label` of the increase button                                    |
+| Prop             | Type            | Default  | Description                                                                                                      |
+| ---------------- | --------------- | -------- | ---------------------------------------------------------------------------------------------------------------- |
+| `name`           | string?         | `null`   | The `name` of the input                                                                                          |
+| `id`             | string?         | `null`   | The `id` of the input, for a `<label for>`                                                                       |
+| `value`          | number\|string? | `null`   | The initial value                                                                                                |
+| `min`            | number\|string? | `null`   | The lower bound                                                                                                  |
+| `max`            | number\|string? | `null`   | The upper bound                                                                                                  |
+| `step`           | number\|string? | `null`   | The amount per step (`1` when unset); a fractional step sets the precision                                       |
+| `type`           | string          | `'text'` | `text`, or `number` to keep the browser's validation                                                             |
+| `label`          | string?         | `null`   | The accessible name of the input (`aria-label`)                                                                  |
+| `size`           | string          | `'md'`   | `sm` `md` `lg` (`number-input-sm`, `number-input-lg`)                                                            |
+| `disabled`       | bool            | `false`  | Disables the input and both buttons                                                                              |
+| `readonly`       | bool            | `false`  | Makes the input read-only; `tabler.js` disables the buttons                                                      |
+| `repeat`         | bool            | `true`   | Keeps stepping while a button is held (`data-bs-repeat="false"` when not)                                        |
+| `decrementLabel` | string?         | `null`   | The `aria-label` of the decrease button; the [translated](/getting-started/translation/) "Decrease" when not set |
+| `incrementLabel` | string?         | `null`   | The `aria-label` of the increase button; the [translated](/getting-started/translation/) "Increase" when not set |
 
 Other attributes go to the root `<div class="number-input">`; compose with `NumberInput:Input` to set any attribute of
 the input.
 
 ### NumberInput:Button
 
-| Prop       | Type    | Default | Description                                           |
-| ---------- | ------- | ------- | ----------------------------------------------------- |
-| `action`   | string  |         | `decrement` or `increment`                            |
-| `label`    | string? | `null`  | The `aria-label`; defaults to `Decrease` / `Increase` |
-| `disabled` | bool    | `false` | Renders the button disabled                           |
+| Prop       | Type    | Default | Description                                                                                             |
+| ---------- | ------- | ------- | ------------------------------------------------------------------------------------------------------- |
+| `action`   | string  |         | `decrement` or `increment`                                                                              |
+| `label`    | string? | `null`  | The `aria-label`; the [translated](/getting-started/translation/) "Decrease" or "Increase" when not set |
+| `disabled` | bool    | `false` | Renders the button disabled                                                                             |
 
 ### NumberInput:Input
 
