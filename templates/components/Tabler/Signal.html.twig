@@ -64,7 +64,7 @@
 ) %}
 
 {% set labeled = 'aria-label' in attributes.all|keys %}
-<span class="{{ signal.apply({variant: variant ?? ''}, attributes.render('class')) }}"{% if labeled %} role="img"{% else %} aria-hidden="true"{% endif %}{{ attributes.without('class') }}>{## The bars: `max` times `Signal:Bar`, the first `value` ones active. #}
+<span class="{{ signal.apply({variant: variant ?? ''}, attributes.render('class')) }}"{{ attributes.without('class').defaults({role: labeled ? 'img' : null, 'aria-hidden': labeled ? null : 'true'}|filter(v => v is not null)) }}>{## The bars: `max` times `Signal:Bar`, the first `value` ones active. #}
     {%- block content -%}
         {%- for i in 1..max -%}
             {%- if i <= value -%}<twig:Tabler:Signal:Bar active />{%- else -%}<twig:Tabler:Signal:Bar />{%- endif -%}

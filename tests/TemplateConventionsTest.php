@@ -90,7 +90,7 @@ final class TemplateConventionsTest extends TestCase
         $code = preg_replace('/\{#.*?#\}/s', '', (string) file_get_contents($path)) ?? '';
 
         self::assertDoesNotMatchRegularExpression(
-            '/(?:"|%\}|\}\}|<[\w-]+)\s+\{\{-?(?!\s*\.\.\.)[^}]*\b(?:attributes|\w+Attributes|\w+_attributes)\b(?![^}]*\.render\()/',
+            '/(?:"|%\}|\}\}|<[\w-]+)\s+\{\{(?!-)(?!\s*\.\.\.)[^}]*\b(?:attributes|\w+Attributes|\w+_attributes)\b(?![^}]*\.render\()/',
             $code,
             'Print the attributes right after the previous one, `<div{{ attributes }}>`: they start with a space.',
         );

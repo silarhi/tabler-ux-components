@@ -96,7 +96,7 @@ final class DropzoneTest extends ComponentTestCase
         $html = $this->renderComponent(<<<'TWIG'
             <twig:Tabler:Dropzone url="/upload" class="mb-3">
                 <twig:Tabler:Dropzone:Area class="py-6">
-                    <twig:Tabler:Dropzone:Input name="files[]" multiple form="upload" />
+                    <twig:Tabler:Dropzone:Input name="files[]" form="upload" multiple />
                     <twig:Tabler:Dropzone:Title>Drop files</twig:Tabler:Dropzone:Title>
                     <twig:Tabler:Dropzone:Hint>Any file</twig:Tabler:Dropzone:Hint>
                 </twig:Tabler:Dropzone:Area>
@@ -106,7 +106,7 @@ final class DropzoneTest extends ComponentTestCase
 
         self::assertHtmlSame(
             '<div class="dropzone mb-3" data-bs-toggle="dropzone" data-bs-url="/upload">'
-            . '<label class="dropzone-area py-6"><input type="file" class="dropzone-input" name="files[]" multiple form="upload">'
+            . '<label class="dropzone-area py-6"><input type="file" class="dropzone-input" name="files[]" form="upload" multiple>'
             . '<span class="dropzone-title">Drop files</span><span class="dropzone-hint">Any file</span></label>'
             . '<div class="dropzone-list mt-2" aria-live="polite"></div>'
             . '</div>',

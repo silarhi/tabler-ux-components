@@ -54,7 +54,7 @@ final class TagTest extends ComponentTestCase
     public function testCheckbox(): void
     {
         self::assertHtmlSame(
-            '<span class="tag"><input type="checkbox" class="form-check-input tag-check" checked aria-label="Selected">Selected</span>',
+            '<span class="tag"><input type="checkbox" class="form-check-input tag-check" aria-label="Selected" checked>Selected</span>',
             $this->renderComponent('<twig:Tabler:Tag label="Selected" checkbox checked />'),
         );
         self::assertHtmlSame(

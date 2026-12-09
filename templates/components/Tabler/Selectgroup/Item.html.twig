@@ -56,12 +56,9 @@
 {% endblock %}{% endset %}
 
 <label class="{{ html_cva(base: 'form-selectgroup-item').apply({}, attributes.render('class')) }}"{{ attributes.without('class') }}>
-    <input type="{{ type }}"
-        {%- if name is not null %} name="{{ name }}"{% endif %}
-        {%- if value is not null %} value="{{ value }}"{% endif %} class="form-selectgroup-input"
+    <input type="{{ type }}"{{ attributes.nested('input').without('class', 'type', 'name', 'value').defaults({name: name, value: value, class: 'form-selectgroup-input', 'aria-label': iconOnly ? label : null}|filter(v => v is not null)) }}
         {%- if checked %} checked{% endif %}
-        {%- if disabled %} disabled{% endif %}
-        {%- if iconOnly and label is not null %} aria-label="{{ label }}"{% endif %}{{ attributes.nested('input').without('class', 'type', 'name', 'value') }}>
+        {%- if disabled %} disabled{% endif %}>
     <twig:Tabler:Selectgroup:Label check="{{ check }}">{{ content_html }}</twig:Tabler:Selectgroup:Label>
 </label>
 {% endapply ~%}

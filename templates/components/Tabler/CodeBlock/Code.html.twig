@@ -30,7 +30,7 @@
         {%- for line in code|replace({'\r\n': '\n'})|trim('\n', 'right')|split('\n') -%}
             {#- Inline, not CodeBlock:Line: a component ends with a line break, which a <pre> would show -#}
             {%- if not loop.first %}{{ '\n' }}{% endif -%}
-            <span class="code-line{% if loop.index in highlight %} code-line-highlight{% endif %}">{{ line }}</span>
+            <span class="{{ html_classes('code-line', {'code-line-highlight': loop.index in highlight}) }}">{{ line }}</span>
         {%- endfor -%}
     {%- elseif code is not null -%}
         {{- code|replace({'\r\n': '\n'})|trim('\n', 'right') -}}

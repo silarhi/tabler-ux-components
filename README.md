@@ -55,7 +55,7 @@
 ## Requirements
 
 - PHP 8.2+
-- Twig 3.15+ / 4.x, with `twig/html-extra` 3.12+ / 4.x, and [Symfony UX Twig Component](https://symfony.com/bundles/ux-twig-component) 2.21+ / 3.x
+- Twig 3.15+ / 4.x, with `twig/html-extra` 3.12+ / 4.x, and [Symfony UX Twig Component](https://symfony.com/bundles/ux-twig-component) 2.25.1+ / 3.x
 - In a Symfony 6.4, 7.x or 8.x app, FrameworkBundle and TwigBundle: the bundle registers `html_cva()` unless
   TwigExtraBundle does. Without a kernel, see [Without the bundle](#without-the-bundle) (UX Twig Component 3.2+, so PHP 8.4+)
 - [Tabler](https://tabler.io/admin-template) 1.6+ on the front-end (1.7+ or 1.8+ for the components that say so): its CSS, `tabler.js` for the interactive components, and

@@ -22,10 +22,14 @@ breaking change with **BC break:** and says what to change. Then check:
 
 ## From 0.16 to 0.17
 
-0.17 changes the HTML the components render in two ways, which only tests comparing it may notice:
+0.17 requires `symfony/ux-twig-component` 2.25.1+ or 3.x, and changes the HTML the components render in three ways,
+which only tests comparing it may notice:
 
 - the attributes have single spaces and none before `>`: `<div class="card">` instead of `<div  class="card">`, and
   `<span class="badge" >` became `<span class="badge">`;
+- an attribute you pass with the name of one the component sets (`id`, `href`, `data-bs-target`, `aria-label`…)
+  replaces it instead of rendering twice, and some attributes come in another order, the boolean ones (`disabled`,
+  `checked`…) last;
 - the texts the components write themselves follow the language of the application when it has a translator: a
   French app renders `aria-label="Fermer"` instead of `aria-label="Close"` on the close buttons. See
   [Translation](/getting-started/translation/) for the list, and pass the prop or the attribute to keep a text.

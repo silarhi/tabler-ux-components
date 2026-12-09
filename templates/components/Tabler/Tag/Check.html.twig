@@ -14,5 +14,5 @@
     checked = false,
 %}
 
-<input type="checkbox" class="{{ ('form-check-input tag-check ' ~ attributes.render('class'))|trim }}"{% if checked %} checked{% endif %}{{ attributes.without('class', 'type') }}>
+<input type="checkbox"{{ attributes.without('type').defaults({class: 'form-check-input tag-check'}) }}{% if checked %} checked{% endif %}>
 {% endapply ~%}

@@ -72,18 +72,19 @@
 ) %}
 
 <input type="tel" class="{{ input.apply({size: size ?? ''}, attributes.render('class')) }}" data-bs-toggle="phone-input"
-    {%- if name is not null %} name="{{ name }}"{% endif %}
-    {%- if id is not null %} id="{{ id }}"{% endif %}
-    {%- if value is not null %} value="{{ value }}"{% endif %}
-    {%- if placeholder is not null %} placeholder="{{ placeholder }}"{% endif %}
-    {%- if country is not null %} data-bs-country="{{ country|lower }}"{% endif %}
-    {%- if preferredCountries is not null %} data-bs-preferred-countries="{{ preferredCountries is iterable ? preferredCountries|join(',') : preferredCountries }}"{% endif %}
-    {%- if onlyCountries is not null %} data-bs-only-countries="{{ onlyCountries is iterable ? onlyCountries|join(',') : onlyCountries }}"{% endif %}
-    {%- if hiddenInput is not null %} data-bs-hidden-input="{{ hiddenInput }}"{% endif %}
-    {%- if not format %} data-bs-format="false"{% endif %}
-    {%- if not autoDetect %} data-bs-auto-detect="false"{% endif %}
-    {%- if countryLabel is not null %} data-bs-country-label="{{ countryLabel }}"{% endif %}
-    {%- if searchPlaceholder is not null %} data-bs-search-placeholder="{{ searchPlaceholder }}"{% endif %}
-    {%- if container is not null %} data-bs-container="{{ container }}"{% endif %}
-    {%- if disabled %} disabled{% endif %}{{ attributes.without('class', 'type') }}>
+    {{- attributes.without('class', 'type').defaults({
+        name: name,
+        id: id,
+        value: value,
+        placeholder: placeholder,
+        'data-bs-country': country is not null ? country|lower : null,
+        'data-bs-preferred-countries': preferredCountries is iterable ? preferredCountries|join(',') : preferredCountries,
+        'data-bs-only-countries': onlyCountries is iterable ? onlyCountries|join(',') : onlyCountries,
+        'data-bs-hidden-input': hiddenInput,
+        'data-bs-format': format ? null : 'false',
+        'data-bs-auto-detect': autoDetect ? null : 'false',
+        'data-bs-country-label': countryLabel,
+        'data-bs-search-placeholder': searchPlaceholder,
+        'data-bs-container': container,
+    }|filter(v => v is not null)) }}{% if disabled %} disabled{% endif %}>
 {% endapply ~%}

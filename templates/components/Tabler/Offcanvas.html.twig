@@ -63,7 +63,7 @@
     },
 ) %}
 
-<div class="{{ offcanvas.apply({placement: placement, narrow: narrow, floating: floating}, attributes.render('class')) }}" tabindex="-1"{% if id is not null %} id="{{ id }}"{% endif %}{% if scrollable %} data-bs-scroll="true"{% endif %}{{ attributes.without('class', 'id') }}>
+<div class="{{ offcanvas.apply({placement: placement, narrow: narrow, floating: floating}, attributes.render('class')) }}" tabindex="-1"{{ attributes.without('class', 'id').defaults({id: id, 'data-bs-scroll': scrollable ? 'true' : null}|filter(v => v is not null)) }}>
     {## The panel content: `header`, `body` and `footer`; replace it to compose freely. -#}
     {% block content %}
         {## The header: `Offcanvas:Header` with the `title` and `dismissible` props, when `title` is set. -#}

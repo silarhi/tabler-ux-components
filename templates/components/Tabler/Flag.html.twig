@@ -44,5 +44,5 @@
 ) %}
 
 <span class="{{ flag.apply({size: size ?? ''}, 'flag-country-' ~ code|lower, attributes.render('class')) }}"
-    {%- if label is not null %} role="img" aria-label="{{ label }}"{% else %} aria-hidden="true"{% endif %}{{ attributes.without('class') }}></span>
+    {{- attributes.without('class').defaults({role: label is not null ? 'img' : null, 'aria-label': label, 'aria-hidden': label is null ? 'true' : null}|filter(v => v is not null)) }}></span>
 {% endapply ~%}

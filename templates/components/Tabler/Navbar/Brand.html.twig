@@ -16,7 +16,7 @@
 %}
 
 {% set tag = href is not null ? 'a' : 'span' %}
-<{{ tag }}{% if href is not null %} href="{{ href }}"{% endif %}{{ attributes.defaults({class: 'navbar-brand'}).without('href') }}>{## The logo or the app name. #}
+<{{ tag }}{{ attributes.without('href').defaults({href: href, class: 'navbar-brand'}|filter(v => v is not null)) }}>{## The logo or the app name. #}
     {%- block content %}{% endblock -%}
 </{{ tag }}>
 {% endapply ~%}

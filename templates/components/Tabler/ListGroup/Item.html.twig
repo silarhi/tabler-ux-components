@@ -99,11 +99,14 @@
 }, attributes.render('class')) %}
 {# with an `href`, the item is a link even when `button` is set #}
 {% set element = href is not null ? 'a' : (button ? 'button' : tag) %}
-<{{ element }}
-    {%- if href is not null and not disabled %} href="{{ href }}"{% endif %}
-    {%- if element == 'button' %} type="button"{% endif %} class="{{ classes }}"
-    {%- if active %} aria-current="true"{% endif %}
-    {%- if disabled %}{% if element == 'button' %} disabled{% else %} aria-disabled="true"{% if href is not null %} tabindex="-1"{% endif %}{% endif %}{% endif %}{{ attributes.without('class', 'href', 'type') }}>{## The item content: the slots when `title`, `description`, `icon` or `meta` is set, else the `label` prop. #}
+<{{ element }}{{ attributes.without('class', 'href', 'type').defaults({
+    href: not disabled ? href : null,
+    type: element == 'button' ? 'button' : null,
+    class: classes,
+    'aria-current': active ? 'true' : null,
+    'aria-disabled': disabled and element != 'button' ? 'true' : null,
+    tabindex: disabled and element != 'button' and href is not null ? '-1' : null,
+}|filter(v => v is not null)) }}{% if disabled and element == 'button' %} disabled{% endif %}>{## The item content: the slots when `title`, `description`, `icon` or `meta` is set, else the `label` prop. #}
     {%- block content -%}
         {%- if title is not null or description is not null or icon is not null or meta is not null -%}
             {## The media slot: `ListGroup:Media` with an `Icon` of the `icon` prop, when set. #}

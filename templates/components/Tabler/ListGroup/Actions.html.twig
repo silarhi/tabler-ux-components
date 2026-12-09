@@ -38,7 +38,7 @@
     },
 ) %}
 
-<{{ tag }}{% if tag == 'a' %} href="{{ href ?? '#' }}"{% endif %} class="{{ actions.apply({show: show}, attributes.render('class')) }}"{{ attributes.without('class', 'href') }}>{## The content: an icon for a link, controls for a slot. #}
+<{{ tag }}{{ attributes.without('class', 'href').defaults({href: tag == 'a' ? (href ?? '#') : null, class: actions.apply({show: show}, attributes.render('class'))}|filter(v => v is not null)) }}>{## The content: an icon for a link, controls for a slot. #}
     {%- block content %}{% endblock -%}
 </{{ tag }}>
 {% endapply ~%}

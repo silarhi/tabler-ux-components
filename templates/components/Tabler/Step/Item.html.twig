@@ -25,7 +25,7 @@
 ) %}
 
 {% set tag = href is not null ? 'a' : 'span' %}
-<{{ tag }}{% if href is not null %} href="{{ href }}"{% endif %} class="{{ item.apply({active: active}, attributes.render('class')) }}"{{ attributes.without('class', 'href') }}>{## The step label. -#}
+<{{ tag }}{{ attributes.without('class', 'href').defaults({href: href, class: item.apply({active: active}, attributes.render('class'))}|filter(v => v is not null)) }}>{## The step label. -#}
     {%- block content %}{% endblock -%}
 </{{ tag }}>
 {% endapply ~%}

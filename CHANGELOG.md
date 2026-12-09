@@ -15,8 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   of `Clipboard`, `Chat:Typing`, `Carousel:Control`, `Trending` and `ProgressSteps`, the search field and the empty
   message of `Combobox` and the title of `Dropzone`. Each one is a key of the `TablerUxComponents` domain
   (`modal.close`), translated with the `trans` filter when the application has one, and the English text otherwise (a
-  plain Twig environment). The bundle ships
-  English and French catalogues (`translations/TablerUxComponents.{en,fr}.php`), which Symfony loads with
+  plain Twig environment). The bundle ships English and French catalogues (`translations/TablerUxComponents.{en,fr}.php`), which Symfony loads with
   `symfony/translation`. A prop or an attribute you pass wins and is not translated. See
   [Translation](https://tabler-ux-components.silarhi.dev/getting-started/translation/).
 
@@ -26,6 +25,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Clipboard`, `copyLabel` of `CodeBlock`, `label` of `CodeBlock:Copy`, `searchPlaceholder` and `noResults` of
   `Combobox`, `placeholder` and `label` of `Combobox:Search`, `title` of `Dropzone`, `removeLabel` of `Dropzone:Item`,
   `decrementLabel` and `incrementLabel` of `NumberInput`, and `label` of `Chat:Typing`.
+- **BC break:** the attributes a component sets only in some cases (`id`, `href`, `style`, `data-bs-*`, `aria-*`…) go
+  through its attributes bag (`attributes.defaults()`), and its classes through `html_classes()`: an attribute of the
+  same name you pass now replaces the component's instead of rendering a second one, and some attributes come in
+  another order, the boolean ones (`disabled`, `checked`…) last. Update the tests that compare the exact HTML.
+- Requires `symfony/ux-twig-component` 2.25.1+ or 3.x, the first releases escaping the values of the attributes bag,
+  which now holds props.
 
 ### Fixed
 

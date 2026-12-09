@@ -53,7 +53,7 @@ final class ClipboardTest extends ComponentTestCase
             TWIG);
 
         self::assertHtmlSame(
-            '<button type="button" class="btn" aria-label="Copy the key" data-bs-toggle="clipboard" data-bs-target="#key">'
+            '<button type="button" class="btn" data-bs-toggle="clipboard" data-bs-target="#key" aria-label="Copy the key">'
             . '<span class="clipboard-label"><i class="ti ti-copy"></i></span>'
             . '<span class="clipboard-feedback text-green"><i class="ti ti-check"></i></span>'
             . '</button>',

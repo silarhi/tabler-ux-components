@@ -38,13 +38,7 @@
 %}
 
 <input type="{{ type }}" class="{{ html_cva(base: 'form-control').apply({}, attributes.render('class')) }}"
-    {%- if name is not null %} name="{{ name }}"{% endif %}
-    {%- if id is not null %} id="{{ id }}"{% endif %}
-    {%- if value is not null %} value="{{ value }}"{% endif %}
-    {%- if min is not null %} min="{{ min }}"{% endif %}
-    {%- if max is not null %} max="{{ max }}"{% endif %}
-    {%- if step is not null %} step="{{ step }}"{% endif %}
-    {%- if label is not null %} aria-label="{{ label }}"{% endif %}
+    {{- attributes.without('class', 'type').defaults({name: name, id: id, value: value, min: min, max: max, step: step, 'aria-label': label}|filter(v => v is not null)) }}
     {%- if disabled %} disabled{% endif %}
-    {%- if readonly %} readonly{% endif %}{{ attributes.without('class', 'type') }}>
+    {%- if readonly %} readonly{% endif %}>
 {% endapply ~%}
