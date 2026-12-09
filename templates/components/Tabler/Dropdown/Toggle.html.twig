@@ -39,5 +39,5 @@
     },
 ) %}
 
-<button type="{{ attributes.render('type') ?? 'button' }}" class="{{ toggle.apply({variant: variant ?? '', noCaret: noCaret, split: split}, attributes.render('class')) }}" data-bs-toggle="dropdown" aria-expanded="false"{{ attributes.without('class', 'type') }}>{## The toggle label. #}{%- block content %}{% endblock -%}</button>
+<button{{ attributes.without('class').defaults({type: 'button', class: toggle.apply({variant: variant ?? '', noCaret: noCaret, split: split}, attributes.render('class')), 'data-bs-toggle': 'dropdown', 'aria-expanded': 'false'}) }}>{## The toggle label. #}{%- block content %}{% endblock -%}</button>
 {% endapply ~%}

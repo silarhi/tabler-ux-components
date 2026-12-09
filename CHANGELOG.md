@@ -39,6 +39,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `collapse`) or goes nowhere (no `href`, `#`, a `javascript:` URL). Pass `role="button"` to keep it on a link whose
   script does something else, and update the tests comparing the HTML of a button link.
 
+### Fixed
+
+- An attribute you pass replaces the one the component writes itself instead of rendering twice (the browser kept
+  the component's) on `Accordion:Button`, `Card:Stamp`, `Dropdown:Toggle`, `Navbar:Toggler`, `NumberInput`,
+  `NumberInput:Button`, `Progress:Bar`, `SegmentedControl:Item`, `Spinner`, `SwitchIcon`, `Tabs:Item`, `Tabs:Pane`
+  and `Toast`: `role="presentation"` on a `Spinner`, `data-bs-toggle="offcanvas"` on a `Navbar:Toggler`.
+
 ## [0.17.0] - 2026-12-09
 
 ### Added

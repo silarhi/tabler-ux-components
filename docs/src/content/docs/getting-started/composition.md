@@ -58,6 +58,18 @@ merged with the ones of the component:
 <twig:Tabler:Button variant="primary" class="ms-auto" data-action="live#action">Save</twig:Tabler:Button>
 ```
 
+Any other attribute the component writes itself (`role`, `aria-*`, `data-bs-*`, `type`…) is a default: pass it and
+your value replaces it, as `role="presentation"` on a `Spinner` inside a button that has its own label:
+
+```twig
+<twig:Tabler:Button disabled>
+    <twig:Tabler:Spinner size="sm" role="presentation" /> Saving
+</twig:Tabler:Button>
+```
+
+Some components render a link inside a list item and give it the attributes prefixed with `link:`
+(`link:data-turbo="false"`), and `SegmentedControl:Option` its label those prefixed with `label:`.
+
 ## Boolean props
 
 A bare attribute is `true`: `<twig:Tabler:Alert dismissible />`. To pass `false`, use a Twig expression, since

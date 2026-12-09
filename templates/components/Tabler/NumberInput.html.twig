@@ -66,7 +66,7 @@
     },
 ) %}
 
-<div class="{{ number_input.apply({size: size}, attributes.render('class')) }}" data-bs-toggle="number-input"{{ attributes.without('class').defaults({'data-bs-repeat': repeat ? null : 'false'}|filter(v => v is not null)) }}>
+<div{{ attributes.without('class').defaults({class: number_input.apply({size: size}, attributes.render('class')), 'data-bs-toggle': 'number-input', 'data-bs-repeat': repeat ? null : 'false'}|filter(v => v is not null)) }}>
     {## The buttons and the input: `decrement`, `input` and `increment`; replace it to compose freely. -#}
     {% block content %}
         {## The decrease button: `NumberInput:Button` with `decrementLabel`. -#}

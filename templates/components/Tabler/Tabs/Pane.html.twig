@@ -23,5 +23,5 @@
     },
 ) %}
 
-<div class="{{ pane.apply({active: active}, attributes.render('class')) }}" id="{{ id }}" role="tabpanel"{{ attributes.without('class', 'id') }}>{## The pane content. #}{%- block content %}{% endblock -%}</div>
+<div{{ attributes.without('class', 'id').defaults({class: pane.apply({active: active}, attributes.render('class')), id: id, role: 'tabpanel'}) }}>{## The pane content. #}{%- block content %}{% endblock -%}</div>
 {% endapply ~%}
