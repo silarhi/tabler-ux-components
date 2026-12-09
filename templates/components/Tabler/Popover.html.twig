@@ -6,12 +6,17 @@
             <twig:Tabler:Button>Click me</twig:Tabler:Button>
         </twig:Tabler:Popover>
 
+    On the target itself, with no wrapper (`tag` names the target's element, its attributes go on it):
+        <twig:Tabler:Popover tag="button" type="button" class="btn" content="Retried 3 times.">Retry policy</twig:Tabler:Popover>
+
     Requires Bootstrap's popover JS to be initialized.
 
     Props:
       content    — popover body text
       title      — optional popover heading
       placement  — top (default) | bottom | left | right
+      tag        — the element carrying the popover: span (default), or the target's own element (button, a…)
+                   to make the popover element the target itself
 #}
 {% apply trim %}
 {% props
@@ -21,7 +26,9 @@
     title = null,
     ## 'top'|'bottom'|'left'|'right' Where the popover opens (`data-bs-placement`).
     placement = 'top',
+    ## string The element carrying the popover: a `span` wrapper, or the target's own element (`button`, `a`…) to make it the target, with no wrapper.
+    tag = 'span',
 %}
 
-<span{{ attributes.defaults({'data-bs-toggle': 'popover', 'data-bs-placement': placement, 'data-bs-title': title, 'data-bs-content': content}|filter(v => v is not null)) }}>{## The element the popover is attached to. #}{%- block content %}{% endblock -%}</span>
+<{{ tag }}{{ attributes.defaults({'data-bs-toggle': 'popover', 'data-bs-placement': placement, 'data-bs-title': title, 'data-bs-content': content}|filter(v => v is not null)) }}>{## The element the popover is attached to, or the content of the target when `tag` names it. #}{%- block content %}{% endblock -%}</{{ tag }}>
 {% endapply ~%}

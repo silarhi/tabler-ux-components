@@ -79,6 +79,14 @@ final class MiscComponentsTest extends ComponentTestCase
         self::assertHtmlSame('<span data-bs-toggle="popover" data-bs-placement="bottom" data-bs-title="Heads up" data-bs-content="Details here.">Click</span>', $html);
     }
 
+    public function testPopoverOnTheTargetItself(): void
+    {
+        self::assertHtmlSame(
+            '<button data-bs-toggle="popover" data-bs-placement="top" data-bs-content="Retried 3 times." type="button" class="btn">Retry policy</button>',
+            $this->renderComponent('<twig:Tabler:Popover tag="button" type="button" class="btn" content="Retried 3 times.">Retry policy</twig:Tabler:Popover>'),
+        );
+    }
+
     public function testTableResponsiveWrapper(): void
     {
         $html = $this->renderComponent(<<<TWIG

@@ -24,6 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   element of the title (`h1` to `h6`, or `div`; their heading level so far by default), and `Alert`, `Card`,
   `Card:Header`, `Modal`, `Modal:Header`, `Offcanvas`, `Offcanvas:Header` and `Timeline:Event` forward it as
   `titleTag`: `<twig:Tabler:Modal title="Edit" titleTag="h1">` makes the title of a modal page its `<h1>`.
+- `Popover` takes a `tag` prop too, `span` by default: `tag="button" type="button"` makes the popover element the
+  button that opens it.
 
 ### Changed
 
