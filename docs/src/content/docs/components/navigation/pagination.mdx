@@ -3,6 +3,7 @@ title: Pagination
 description: Links to the pages of a list, with the current page and disabled items.
 ---
 
+import Since from '@silarhi/docs-kit/components/Since.astro'
 import Example from '../../../../components/Example.astro'
 
 Links to the pages of a long list. Mark the current page `active`, and `disabled` the links that lead nowhere.
@@ -61,7 +62,8 @@ Other attributes go to the root `<ul class="pagination">`.
 | `title`     | string? | `null`  | Page name, for a named pager (`page-item-title`)                                   |
 | `subtitle`  | string? | `null`  | Small uppercase label above the title (`page-item-subtitle`)                       |
 
-Other attributes go to the `<li class="page-item">`. The `subtitle` and `title` render before the content of the item.
+Other attributes go to the `<li class="page-item">`; <Since version="0.18" /> those prefixed with `link:` go to the
+`<a class="page-link">` (`link:data-turbo-action="replace"`). The `subtitle` and `title` render before the content of the item.
 
 ## Sub-components
 

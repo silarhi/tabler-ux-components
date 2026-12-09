@@ -26,6 +26,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `titleTag`: `<twig:Tabler:Modal title="Edit" titleTag="h1">` makes the title of a modal page its `<h1>`.
 - `Popover` takes a `tag` prop too, `span` by default: `tag="button" type="button"` makes the popover element the
   button that opens it.
+- The attributes prefixed with `link:` go to the `<a>` of `Navbar:Item`, `Footer:Item`, `Pagination:Item` and
+  `Breadcrumb:Item`, whose other attributes go to the `<li>`: `link:data-turbo="false"`, `link:target="_blank"`. A
+  `link:class` is added to the link's own class.
 
 ### Changed
 

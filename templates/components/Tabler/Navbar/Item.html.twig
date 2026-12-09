@@ -8,6 +8,9 @@
       href    — link target (defaults to #)
       active  — marks the current page
       icon    — optional leading Tabler icon name
+
+    Attributes go to the <li>, those prefixed with `link:` to its <a> (a `link:class` is added to `nav-link`):
+        <twig:Tabler:Navbar:Item href="/reports" link:data-turbo="false">Reports</twig:Tabler:Navbar:Item>
 #}
 {% apply trim %}
 {% props
@@ -26,8 +29,9 @@
     },
 ) %}
 
+{% set link_attributes = attributes.nested('link') %}
 <li class="{{ item.apply({active: active}, attributes.render('class')) }}"{{ attributes.without('class', 'href') }}>
-    <a class="nav-link" href="{{ href ?? '#' }}"{% if active %} aria-current="page"{% endif %}>
+    <a{{ link_attributes.without('class', 'href').defaults({class: html_cva(base: 'nav-link').apply({}, link_attributes.render('class')), href: href ?? '#', 'aria-current': active ? 'page' : null}|filter(v => v is not null)) }}>
         {%- if icon is not null -%}<span class="nav-link-icon"><twig:Tabler:Icon name="{{ icon }}" /></span>{%- endif -%}
         <span class="nav-link-title">{## The item title. #}{%- block content %}{% endblock -%}</span>
     </a>

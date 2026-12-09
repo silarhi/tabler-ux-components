@@ -10,6 +10,9 @@
       active  — marks the current page (no link)
       icon    — optional leading Tabler icon name (or ux-icons name, `lucide:house`), rendered with
                 <twig:Tabler:Icon> before the label
+
+    Attributes go to the <li>, those prefixed with `link:` to its <a>:
+        <twig:Tabler:Breadcrumb:Item href="/invoices" link:data-turbo-frame="_top">Invoices</twig:Tabler:Breadcrumb:Item>
 #}
 {% apply trim %}
 {% props
@@ -30,7 +33,7 @@
 
 <li class="{{ item.apply({active: active}, attributes.render('class')) }}"{{ attributes.without('class', 'href').defaults({'aria-current': active ? 'page' : null}|filter(v => v is not null)) }}>
     {%- set link = href is not null and not active -%}
-    {%- if link %}<a href="{{ href }}">{% endif -%}
+    {%- if link %}<a{{ attributes.nested('link').without('href').defaults({href: href}) }}>{% endif -%}
     {%- if icon is not null -%}<twig:Tabler:Icon name="{{ icon }}" class="me-1" />{%- endif -%}
     {## The crumb label, after the `icon`, inside the link when there is one. -#}
     {%- block content %}{% endblock -%}

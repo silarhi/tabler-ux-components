@@ -7,6 +7,9 @@
 
     Props:
       href  — link target; when omitted the item is plain text
+
+    Attributes go to the <li>, those prefixed with `link:` to its <a> (a `link:class` is added to `link-secondary`):
+        <twig:Tabler:Footer:Item href="/docs" link:class="link-primary" link:target="_blank">Docs</twig:Tabler:Footer:Item>
 #}
 {% apply trim %}
 {% props
@@ -15,7 +18,8 @@
 %}
 
 <li{{ attributes.defaults({class: 'list-inline-item'}) }}>
-    {%- if href is not null %}<a href="{{ href }}" class="link-secondary">{% endif -%}
+    {%- set link_attributes = attributes.nested('link') -%}
+    {%- if href is not null %}<a{{ link_attributes.without('href', 'class').defaults({href: href, class: html_cva(base: 'link-secondary').apply({}, link_attributes.render('class'))}) }}>{% endif -%}
     {## The item label, inside the link when there is one. -#}
     {%- block content %}{% endblock -%}
     {%- if href is not null %}</a>{% endif -%}
