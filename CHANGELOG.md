@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `Chat:Message` takes a `width` prop, the classes sizing its bubble column after `col` (`col-lg-6` by default):
   `width="col-lg-8"` for wider bubbles, `width=""` for the whole row. `Chat` passes its own `width` to its messages.
+- `Card` documents `form` and `li` for its `tag` prop, which rendered them already: `tag="form"` makes the whole card
+  a form (`method` and `action` as attributes).
 
 ### Changed
 

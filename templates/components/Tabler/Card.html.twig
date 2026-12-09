@@ -1,8 +1,8 @@
 {#
     Tabler Card — main component, shadcn-style.
 
-    Renders a <div> by default, the element named by `tag` (article, section, aside, nav, details), or an
-    <a> when `href` is set.
+    Renders a <div> by default, the element named by `tag` (article, section, aside, nav, details, form,
+    li), or an <a> when `href` is set.
 
     The `content` block wraps the card body (header, body, footer), so composing
     it replaces them — while each named sub-block stays individually overridable.
@@ -63,7 +63,8 @@
       subtitle        — optional subtitle under the title; mirrored by the `header` block
       text            — optional body text; mirrored by the `body` block
       footer          — optional footer text; mirrored by the `footer` block
-      tag             — div (default) | article | section | aside | nav | details: the root element
+      tag             — div (default) | article | section | aside | nav | details | form | li: the root
+                        element; a `form` card takes `method` and `action` as attributes
       href            — when set, renders <a href> instead of the `tag` element
       tooltip         — tooltip text (title, data-bs-toggle="tooltip") on the card itself, the only way to set
                         its HTML `title` (the `title` prop is the header); an explicit `data-bs-toggle` wins
@@ -106,7 +107,7 @@
     text = null,
     ## string|null The footer text, rendered with `Card:Footer`.
     footer = null,
-    ## 'div'|'article'|'section'|'aside'|'nav'|'details' The root element.
+    ## 'div'|'article'|'section'|'aside'|'nav'|'details'|'form'|'li' The root element; a `form` takes `method` and `action` as attributes.
     tag = 'div',
     ## string|null The link target; renders an `<a href>` instead of the `tag` element when set.
     href = null,
