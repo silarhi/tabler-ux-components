@@ -27,6 +27,20 @@ final class LayoutComponentsTest extends ComponentTestCase
         self::assertHtmlSame('<div class="prose"><h1>Title</h1></div>', $html);
     }
 
+    public function testPageHeaderContainer(): void
+    {
+        self::assertHtmlSame(
+            '<div class="page-header d-print-none">'
+            . '<div class="container-xl">'
+            . '<div class="row align-items-center">'
+            . '<div class="col"><h1 class="page-title">Dashboard</h1></div>'
+            . '</div>'
+            . '</div>'
+            . '</div>',
+            $this->renderComponent('<twig:Tabler:PageHeader title="Dashboard" titleTag="h1" container="xl" />'),
+        );
+    }
+
     public function testPageHeaderAllInOne(): void
     {
         $html = $this->renderComponent('<twig:Tabler:PageHeader pretitle="Overview" title="Dashboard" />');

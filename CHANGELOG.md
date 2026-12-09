@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The attributes prefixed with `link:` go to the `<a>` of `Navbar:Item`, `Footer:Item`, `Pagination:Item` and
   `Breadcrumb:Item`, whose other attributes go to the `<li>`: `link:data-turbo="false"`, `link:target="_blank"`. A
   `link:class` is added to the link's own class.
+- `PageHeader` takes a `container` prop, the suffix of a `container-*` around its content (none by default), for a
+  header outside the page container.
 
 ### Changed
 
