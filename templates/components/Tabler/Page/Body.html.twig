@@ -20,7 +20,7 @@
     tag = 'main',
 %}
 
-<{{ tag }} {{ attributes.defaults({class: 'page-body'}) }}>
+<{{ tag }}{{ attributes.defaults({class: 'page-body'}) }}>
     <div class="container-{{ container }}">
         {## The page content, inside the container. -#}
         {% block content %}{% endblock %}

@@ -31,7 +31,7 @@
       checkbox     — leading checkbox, for a selectable filter (Tag:Check)
       checked      — initial state of that checkbox
       badge        — optional counter; mirrored by the `badge` block
-      dismissible  — show a remove button labeled "Remove <label>"; mirrored by the `close` block
+      dismissible  — show a remove button labeled "Remove <label>" (translated); mirrored by the `close` block
 #}
 {% apply trim %}
 {% props
@@ -49,11 +49,17 @@
     checked = false,
     ## string|null The counter at the end, rendered with `Tag:Badge`.
     badge = null,
-    ## bool Whether to add a remove button (`Tag:Close`), labeled "Remove" followed by the `label`.
+    ## bool Whether to add a remove button (`Tag:Close`), labeled with the translated `Remove %label%`, or `Remove` without a `label`.
     dismissible = false,
 %}
 
-<span {{ attributes.defaults({class: 'tag'}) }}>{## The tag content: `leading`, `label`, `badge` and `close`; replace it to compose freely. -#}
+{% guard filter trans %}
+    {% set remove_label = 'tag.remove_label'|trans({'%label%': label ?? ''}, 'TablerUxComponents') %}
+{% else %}
+    {% set remove_label = 'Remove %label%'|replace({'%label%': label ?? ''}) %}
+{% endguard %}
+
+<span{{ attributes.defaults({class: 'tag'}) }}>{## The tag content: `leading`, `label`, `badge` and `close`; replace it to compose freely. -#}
     {%- block content -%}
         {## The leading media: the checkbox, avatar, icon and status dot, each when its prop is set. -#}
         {%- block leading -%}
@@ -70,7 +76,7 @@
         {%- endblock -%}
         {## The remove button: `Tag:Close`, when `dismissible`. -#}
         {%- block close -%}
-            {%- if dismissible -%}<twig:Tabler:Tag:Close aria-label="{{ label is not null ? 'Remove ' ~ label : 'Remove' }}" />{%- endif -%}
+            {%- if dismissible -%}{%- if label is not null -%}<twig:Tabler:Tag:Close aria-label="{{ remove_label }}" />{%- else -%}<twig:Tabler:Tag:Close />{%- endif -%}{%- endif -%}
         {%- endblock -%}
     {%- endblock -%}
 </span>

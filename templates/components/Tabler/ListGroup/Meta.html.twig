@@ -14,5 +14,5 @@
     tag = 'span',
 %}
 
-<{{ tag }} {{ attributes.defaults({class: 'list-group-item-meta'}) }}>{## The meta: a time, a count or a badge. #}{%- block content %}{% endblock -%}</{{ tag }}>
+<{{ tag }}{{ attributes.defaults({class: 'list-group-item-meta'}) }}>{## The meta: a time, a count or a badge. #}{%- block content %}{% endblock -%}</{{ tag }}>
 {% endapply ~%}

@@ -15,7 +15,7 @@
 
     Props:
       count    — number of steps; ignored when `labels` is set
-      labels   — step names, announced to assistive technology (default "Step n")
+      labels   — step names, announced to assistive technology (default "Step n", translated)
       active   — 1-based index of the current step (default 1); 0 fills none
       variant  — color of the reached steps (default primary): primary | secondary | success | danger | warning | info | dark | light | muted,
                  or a palette color: blue | azure | indigo | purple | pink | red | orange | yellow | lime | green | teal | cyan
@@ -24,7 +24,7 @@
 {% props
     ## int The number of steps; ignored when `labels` is set.
     count = 0,
-    ## list<string>|null The step names, announced to assistive technology (default `Step n`).
+    ## list<string>|null The step names, announced to assistive technology (default the translated `Step n`).
     labels = null,
     ## int The 1-based index of the current step; `0` fills none.
     active = 1,
@@ -32,12 +32,18 @@
     variant = 'primary',
 %}
 
+{% guard filter trans %}
+    {% set step_label = 'progress_steps.step'|trans({}, 'TablerUxComponents') %}
+{% else %}
+    {% set step_label = 'Step %number%' %}
+{% endguard %}
+
 {% set steps = labels ?? (count > 0 ? range(1, count)|map(i => null) : []) %}
-<ol {{ attributes.defaults({class: 'progress-steps'}) }}>{## The steps: one `ProgressSteps:Item` per step, from `count` or `labels`. -#}
+<ol{{ attributes.defaults({class: 'progress-steps'}) }}>{## The steps: one `ProgressSteps:Item` per step, from `count` or `labels`. -#}
     {%- block content -%}
         {%- for step in steps -%}
             {%- set index = loop.index -%}
-            <twig:Tabler:ProgressSteps:Item variant="{{ index <= active ? variant : '' }}" current="{{ index == active }}" label="{{ step ?? ('Step ' ~ index) }}" />
+            <twig:Tabler:ProgressSteps:Item variant="{{ index <= active ? variant : '' }}" current="{{ index == active }}" label="{{ step ?? step_label|replace({'%number%': index}) }}" />
         {%- endfor -%}
     {%- endblock -%}
 </ol>

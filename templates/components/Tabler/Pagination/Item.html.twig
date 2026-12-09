@@ -44,7 +44,7 @@
 ) %}
 
 {# a disabled item is an <a> without href, as in Tabler's markup: a <span> could not hold the title <div>s #}
-<li class="{{ item.apply({active: active, disabled: disabled, direction: direction ?? ''}, attributes.render('class')) }}" {{ attributes.without('class', 'href') }}>
+<li class="{{ item.apply({active: active, disabled: disabled, direction: direction ?? ''}, attributes.render('class')) }}"{{ attributes.without('class', 'href') }}>
     <a class="page-link"
         {%- if disabled %} aria-disabled="true"{% else %} href="{{ href ?? '#' }}"{% if direction is not null %} rel="{{ direction }}"{% endif %}{% endif %}
         {%- if active %} aria-current="page"{% endif %}>

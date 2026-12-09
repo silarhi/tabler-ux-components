@@ -72,7 +72,7 @@
     },
 ) %}
 
-<span class="{{ status.apply({variant: variant, lite: lite}, attributes.render('class')) }}" {{ (tooltip is not null ? attributes.defaults({'data-bs-toggle': 'tooltip', title: tooltip}) : attributes).without('class') }}>{## The whole status content: `dot` and `label`; replace it to compose freely. #}
+<span class="{{ status.apply({variant: variant, lite: lite}, attributes.render('class')) }}"{{ (tooltip is not null ? attributes.defaults({'data-bs-toggle': 'tooltip', title: tooltip}) : attributes).without('class') }}>{## The whole status content: `dot` and `label`; replace it to compose freely. #}
     {%- block content -%}
         {## The dot: `Status:Dot`, animated when `animated`, when `dot` is set. -#}
         {%- block dot -%}

@@ -36,7 +36,7 @@
     },
 ) %}
 
-<div {{ attributes.defaults({class: datagrid.apply({horizontal: horizontal, cols: cols ?? ''})}) }}>
+<div{{ attributes.defaults({class: datagrid.apply({horizontal: horizontal, cols: cols ?? ''})}) }}>
     {## The title/value pairs: `Datagrid:Item` components. -#}
     {% block content %}{% endblock %}
 </div>

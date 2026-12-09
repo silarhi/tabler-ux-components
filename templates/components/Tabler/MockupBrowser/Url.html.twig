@@ -15,7 +15,7 @@
     icon = null,
 %}
 
-<div {{ attributes.defaults({class: 'mockup-browser-url'}) }}>
+<div{{ attributes.defaults({class: 'mockup-browser-url'}) }}>
     {## The icon: an `Icon` with the `icon` prop, when set. -#}
     {% block icon %}{% if icon is not null %}<twig:Tabler:Icon name="{{ icon }}" />{% endif %}{% endblock -%}
     <span>{## The address. #}{%- block content %}{% endblock -%}</span>

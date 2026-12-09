@@ -20,5 +20,5 @@
     placement = 'top',
 %}
 
-<span data-bs-toggle="tooltip" data-bs-placement="{{ placement }}" data-bs-title="{{ title }}" {{ attributes }}>{## The element the tooltip is attached to. #}{%- block content %}{% endblock -%}</span>
+<span data-bs-toggle="tooltip" data-bs-placement="{{ placement }}" data-bs-title="{{ title }}"{{ attributes }}>{## The element the tooltip is attached to. #}{%- block content %}{% endblock -%}</span>
 {% endapply ~%}

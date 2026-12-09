@@ -21,7 +21,7 @@
     alt = '',
 %}
 
-<div {{ attributes.defaults({class: 'hover-gallery-item'}) }}>{## The image: an `<img>` with the `src` and `alt` props, when `src` is set. #}
+<div{{ attributes.defaults({class: 'hover-gallery-item'}) }}>{## The image: an `<img>` with the `src` and `alt` props, when `src` is set. #}
     {%- block content %}{% if src is not null %}<img src="{{ src }}" alt="{{ alt }}">{% endif %}{% endblock -%}
 </div>
 {% endapply ~%}

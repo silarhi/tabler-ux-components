@@ -6,5 +6,5 @@
         <twig:Tabler:Combobox:NoResults>No country found</twig:Tabler:Combobox:NoResults>
 #}
 {% apply trim %}
-<div {{ attributes.defaults({class: 'combobox-no-results d-none'}) }}>{## The message. #}{%- block content %}{% endblock -%}</div>
+<div{{ attributes.defaults({class: 'combobox-no-results d-none'}) }}>{## The message. #}{%- block content %}{% endblock -%}</div>
 {% endapply ~%}

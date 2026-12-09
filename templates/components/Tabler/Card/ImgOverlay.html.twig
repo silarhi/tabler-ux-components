@@ -18,5 +18,5 @@
     dark = false,
 %}
 
-<div {{ attributes.defaults({class: dark ? 'card-img-overlay card-img-overlay-dark' : 'card-img-overlay'}) }}>{## The content laid over the image. #}{%- block content %}{% endblock -%}</div>
+<div{{ attributes.defaults({class: dark ? 'card-img-overlay card-img-overlay-dark' : 'card-img-overlay'}) }}>{## The content laid over the image. #}{%- block content %}{% endblock -%}</div>
 {% endapply ~%}

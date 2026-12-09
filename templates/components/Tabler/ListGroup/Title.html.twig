@@ -19,5 +19,5 @@
 %}
 
 {% set tag = href is not null ? 'a' : tag %}
-<{{ tag }}{% if href is not null %} href="{{ href }}"{% endif %} {{ attributes.without('href').defaults({class: 'list-group-item-title'}) }}>{## The title. #}{%- block content %}{% endblock -%}</{{ tag }}>
+<{{ tag }}{% if href is not null %} href="{{ href }}"{% endif %}{{ attributes.without('href').defaults({class: 'list-group-item-title'}) }}>{## The title. #}{%- block content %}{% endblock -%}</{{ tag }}>
 {% endapply ~%}

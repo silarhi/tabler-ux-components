@@ -33,7 +33,7 @@
     live = false,
 %}
 
-<{{ tag }} class="{{ html_cva(base: 'text-shimmer').apply({}, attributes.render('class')) }}"{% if live %} role="status" aria-live="polite"{% endif %} {{ attributes.without('class') }}>
+<{{ tag }} class="{{ html_cva(base: 'text-shimmer').apply({}, attributes.render('class')) }}"{% if live %} role="status" aria-live="polite"{% endif %}{{ attributes.without('class') }}>
     {## The spinner: `TextShimmer:Loader`, when `loader` is set. -#}
     {%- block loader -%}
         {%- if loader -%}<twig:Tabler:TextShimmer:Loader />{%- endif -%}

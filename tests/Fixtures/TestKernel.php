@@ -36,7 +36,8 @@ use Twig\Extra\TwigExtraBundle\TwigExtraBundle;
  * The WITHOUT_TWIG_EXTRA_BUNDLE environment leaves TwigExtraBundle out, so
  * the bundle registers `html_cva()` itself. The WITH_APP_TEMPLATES one uses
  * tests/Fixtures/app/templates as the application's templates, which override
- * some components.
+ * some components. The FRENCH one renders in French, with the catalogues of
+ * the bundle only (the application's translations/ directory is elsewhere).
  */
 final class TestKernel extends Kernel
 {
@@ -44,6 +45,7 @@ final class TestKernel extends Kernel
 
     public const WITHOUT_TWIG_EXTRA_BUNDLE = 'test_without_twig_extra';
     public const WITH_APP_TEMPLATES = 'test_app_templates';
+    public const FRENCH = 'test_french';
 
     /**
      * @return iterable<BundleInterface>
@@ -80,6 +82,14 @@ final class TestKernel extends Kernel
                 'type' => 'service',
             ],
         ]);
+
+        if (self::FRENCH === $this->environment) {
+            $container->extension('framework', [
+                'default_locale' => 'fr',
+                // Not the project's translations/ directory, which holds the bundle's catalogues
+                'translator' => ['default_path' => '%kernel.project_dir%/tests/Fixtures/translations', 'fallbacks' => ['en']],
+            ]);
+        }
 
         // The form type extensions and the form themes are tested with real forms (tests/Form/)
         if (interface_exists(FormFactoryInterface::class)) {

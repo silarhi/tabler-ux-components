@@ -23,7 +23,7 @@
       value      — the change, a number or a signed string (rendered as written)
       unit       — text after the value (default %; "" for none)
       direction  — up | down | neutral, to override the direction read from `value`
-      label      — visually-hidden prefix; defaults to "Increased by" / "Decreased by" / "No change,"
+      label      — visually-hidden prefix; defaults to "Increased by" / "Decreased by" / "No change,", translated
 #}
 {% apply trim %}
 {% props
@@ -33,9 +33,15 @@
     unit = '%',
     ## 'up'|'down'|'neutral'|null Overrides the direction read from `value`.
     direction = null,
-    ## string|null The visually hidden prefix; defaults to `Increased by`, `Decreased by` or `No change,`.
+    ## string|null The visually hidden prefix; defaults to the translated `Increased by`, `Decreased by` or `No change,`.
     label = null,
 %}
+
+{% guard filter trans %}
+    {% set default_labels = {up: 'trending.up'|trans({}, 'TablerUxComponents'), neutral: 'trending.neutral'|trans({}, 'TablerUxComponents'), down: 'trending.down'|trans({}, 'TablerUxComponents')} %}
+{% else %}
+    {% set default_labels = {up: 'Increased by', neutral: 'No change,', down: 'Decreased by'} %}
+{% endguard %}
 
 {% set amount = (value ~ '')|trim %}
 {#- a zero (12.0, 0,0) is neutral; a number with a minus (- or U+2212) is down, any other number up; anything else (N/A) neutral -#}
@@ -52,11 +58,11 @@
     },
 ) %}
 
-<span class="{{ trending.apply({trend: trend}, attributes.render('class')) }}" {{ attributes.without('class') }}>{## The whole indicator: `label`, `value` and `icon`; replace it to compose freely. -#}
+<span class="{{ trending.apply({trend: trend}, attributes.render('class')) }}"{{ attributes.without('class') }}>{## The whole indicator: `label`, `value` and `icon`; replace it to compose freely. -#}
     {%- block content -%}
         {## The visually hidden prefix, from `label` or the direction. -#}
         {%- block label -%}
-            <span class="visually-hidden">{{ label ?? {up: 'Increased by', neutral: 'No change,', down: 'Decreased by'}[trend] }} </span>
+            <span class="visually-hidden">{{ label ?? default_labels[trend] }} </span>
         {%- endblock -%}
         {## The `value` followed by the `unit`. -#}
         {%- block value -%}{{ amount }}{{ unit }}{%- endblock -%}

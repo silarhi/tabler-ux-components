@@ -46,7 +46,7 @@
     },
 ) %}
 
-<div class="{{ selectgroup.apply({variant: variant ?? '', vertical: vertical}, attributes.render('class')) }}" {{ attributes.without('class') }}>
+<div class="{{ selectgroup.apply({variant: variant ?? '', vertical: vertical}, attributes.render('class')) }}"{{ attributes.without('class') }}>
     {## The items: a `Selectgroup:Item` per entry of `items`; replace it to compose freely. -#}
     {% block content %}
         {## The `items`, each rendered with `Selectgroup:Item`. -#}

@@ -65,5 +65,5 @@
 
 <span class="{{ file_icon.apply({variant: variant ?? '', size: size ?? ''}, attributes.render('class')) }}"
     {%- if type is not null %} data-type="{{ type }}"{% endif %}
-    {%- if label is not null %} role="img" aria-label="{{ label }}"{% else %} aria-hidden="true"{% endif %} {{ attributes.without('class') }}></span>
+    {%- if label is not null %} role="img" aria-label="{{ label }}"{% else %} aria-hidden="true"{% endif %}{{ attributes.without('class') }}></span>
 {% endapply ~%}

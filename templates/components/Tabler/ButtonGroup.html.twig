@@ -37,7 +37,7 @@
     },
 ) %}
 
-<div class="{{ group.apply({vertical: vertical, size: size}, attributes.render('class')) }}" {{ attributes.defaults({role: 'group'}).without('class') }}>{## The buttons. #}
+<div class="{{ group.apply({vertical: vertical, size: size}, attributes.render('class')) }}"{{ attributes.defaults({role: 'group'}).without('class') }}>{## The buttons. #}
     {%- block content %}{% endblock -%}
 </div>
 {% endapply ~%}

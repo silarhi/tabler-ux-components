@@ -24,8 +24,8 @@
       size                — sm | lg (number-input-sm / number-input-lg)
       disabled, readonly  — lock the field; both buttons follow
       repeat              — keep stepping while a button is held down (default true; data-bs-repeat="false")
-      decrementLabel      — aria-label of the decrease button (default "Decrease")
-      incrementLabel      — aria-label of the increase button (default "Increase")
+      decrementLabel      — aria-label of the decrease button (default "Decrease", translated)
+      incrementLabel      — aria-label of the increase button (default "Increase", translated)
 #}
 {% apply trim %}
 {% props
@@ -53,10 +53,10 @@
     readonly = false,
     ## bool Whether to keep stepping while a button is held down (`data-bs-repeat="false"` when not).
     repeat = true,
-    ## string The `aria-label` of the decrease button.
-    decrementLabel = 'Decrease',
-    ## string The `aria-label` of the increase button.
-    incrementLabel = 'Increase',
+    ## string|null The `aria-label` of the decrease button; defaults to the translated `Decrease`.
+    decrementLabel = null,
+    ## string|null The `aria-label` of the increase button; defaults to the translated `Increase`.
+    incrementLabel = null,
 %}
 
 {% set number_input = html_cva(
@@ -66,7 +66,7 @@
     },
 ) %}
 
-<div class="{{ number_input.apply({size: size}, attributes.render('class')) }}" data-bs-toggle="number-input"{% if not repeat %} data-bs-repeat="false"{% endif %} {{ attributes.without('class') }}>
+<div class="{{ number_input.apply({size: size}, attributes.render('class')) }}" data-bs-toggle="number-input"{% if not repeat %} data-bs-repeat="false"{% endif %}{{ attributes.without('class') }}>
     {## The buttons and the input: `decrement`, `input` and `increment`; replace it to compose freely. -#}
     {% block content %}
         {## The decrease button: `NumberInput:Button` with `decrementLabel`. -#}

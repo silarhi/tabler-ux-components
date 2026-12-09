@@ -28,7 +28,7 @@
     title = null,
 %}
 
-<div {{ attributes.defaults({class: 'page-header d-print-none'}) }}>
+<div{{ attributes.defaults({class: 'page-header d-print-none'}) }}>
     {## The whole header row; replacing it drops the `pretitle` and `title` props. -#}
     {% block content %}
         <div class="row align-items-center">

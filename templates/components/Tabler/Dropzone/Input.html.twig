@@ -34,5 +34,5 @@
     {%- if accept is not null %} accept="{{ accept }}"{% endif %}
     {%- if multiple %} multiple{% endif %}
     {%- if required %} required{% endif %}
-    {%- if disabled %} disabled{% endif %} {{ attributes.without('class', 'type') }}>
+    {%- if disabled %} disabled{% endif %}{{ attributes.without('class', 'type') }}>
 {% endapply ~%}

@@ -3,7 +3,15 @@
 
     Usage:
         <twig:Tabler:Toast:Close />
+
+    Its `aria-label` defaults to the translated "Close"; an explicit one wins.
 #}
 {% apply trim %}
-<button type="button" {{ attributes.defaults({class: 'ms-2 btn-close', 'data-bs-dismiss': 'toast', 'aria-label': 'Close'}) }}></button>
+{% guard filter trans %}
+    {% set default_label = 'toast.close'|trans({}, 'TablerUxComponents') %}
+{% else %}
+    {% set default_label = 'Close' %}
+{% endguard %}
+
+<button type="button"{{ attributes.defaults({class: 'ms-2 btn-close', 'data-bs-dismiss': 'toast', 'aria-label': default_label}) }}></button>
 {% endapply ~%}

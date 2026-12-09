@@ -36,7 +36,7 @@
     dismissible = true,
 %}
 
-<div {{ attributes.defaults({class: 'toast-header'}) }}>{## The header content: `title`, `time` and `close`; replace it to compose freely. #}
+<div{{ attributes.defaults({class: 'toast-header'}) }}>{## The header content: `title`, `time` and `close`; replace it to compose freely. #}
     {%- block content -%}
         {## The title: `Toast:Title` with the `title` prop, when set. -#}
         {% block title %}

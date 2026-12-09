@@ -35,7 +35,7 @@
       paramName   — field name of the file in the upload request (data-bs-param-name)
       autoUpload  — upload as soon as a file is added (default true); false waits for `upload()`
       icon        — Tabler icon name above the title
-      title       — main line of the area (Dropzone:Title); mirrored by the `title` block
+      title       — main line of the area (Dropzone:Title, default "Drop files here or click to upload", translated); mirrored by the `title` block
       hint        — second line, for the accepted types and size (Dropzone:Hint); mirrored by the `hint` block
       files       — rows to show from the start, e.g. files already on the server: list of
                     {name, meta?, type?, state?, progress?} (Dropzone:Item); tabler.js does not track them
@@ -66,13 +66,19 @@
     autoUpload = true,
     ## string|null The Tabler icon name above the title, rendered with `Tabler:Icon`.
     icon = null,
-    ## string The main line of the area, rendered with `Dropzone:Title`.
-    title = 'Drop files here or click to upload',
+    ## string|null The main line of the area, rendered with `Dropzone:Title`; defaults to the translated `Drop files here or click to upload`.
+    title = null,
     ## string|null The second line of the area, for the accepted types and size, rendered with `Dropzone:Hint`.
     hint = null,
     ## list<array<string,mixed>> The rows shown from the start: `{name, meta?, type?, state?, progress?}`, each rendered with `Dropzone:Item`.
     files = [],
 %}
+
+{% guard filter trans %}
+    {% set default_title = 'dropzone.title'|trans({}, 'TablerUxComponents') %}
+{% else %}
+    {% set default_title = 'Drop files here or click to upload' %}
+{% endguard %}
 
 {# Captured blocks are already escaped and marked safe: print them as is, never through |raw, and never joined with ~ #}
 {% set input_html %}{## The file input: `Dropzone:Input` with the input props. #}{% block input %}
@@ -84,7 +90,7 @@
 {% endblock %}{% endset %}
 
 {% set title_html %}{## The title: `Dropzone:Title` with the `title` prop. #}{% block title %}
-    <twig:Tabler:Dropzone:Title>{{ title }}</twig:Tabler:Dropzone:Title>
+    <twig:Tabler:Dropzone:Title>{{ title ?? default_title }}</twig:Tabler:Dropzone:Title>
 {% endblock %}{% endset %}
 
 {% set hint_html %}{## The hint: `Dropzone:Hint` with the `hint` prop, when set. #}{% block hint %}
@@ -96,7 +102,7 @@
     {%- if maxFiles is not null %} data-bs-max-files="{{ maxFiles }}"{% endif %}
     {%- if url is not null %} data-bs-url="{{ url }}"{% endif %}
     {%- if paramName is not null %} data-bs-param-name="{{ paramName }}"{% endif %}
-    {%- if not autoUpload %} data-bs-auto-upload="false"{% endif %} {{ attributes.without('class') }}>
+    {%- if not autoUpload %} data-bs-auto-upload="false"{% endif %}{{ attributes.without('class') }}>
     {## The whole dropzone content: `area` and `files`; replace it to compose freely. -#}
     {% block content %}
         {## The drop area: `Dropzone:Area` with `input`, `icon`, `title` and `hint`. -#}

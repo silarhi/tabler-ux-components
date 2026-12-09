@@ -53,7 +53,7 @@ See [Composition](/getting-started/composition/) for how blocks work.
 ## Typing indicator
 
 `Chat:Typing` is a bubble with an italic text followed by animated dots. Its text comes from the children or from
-`label` (default "Typing"); always keep a text, the dots alone say nothing. Put it in a `Chat:Message` row to align it
+`label` (default "Typing", [translated](/getting-started/translation/)); always keep a text, the dots alone say nothing. Put it in a `Chat:Message` row to align it
 with an avatar. Placed directly in `Chat:Bubbles`, it sits at the start, as wide as its text.
 
 <Example name="chat/typing" />
@@ -98,16 +98,16 @@ Other attributes go to the root `<div class="chat-bubble">`.
 
 ## Sub-components
 
-| Component            | Renders                                                                                                                                   |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| `Chat:Bubbles`       | `<div class="chat-bubbles">`: stacks the rows with a gap                                                                                  |
-| `Chat:Message`       | `<div>` with a `row`: the avatar column and the bubble column, see its props above                                                        |
-| `Chat:Bubble`        | `<div class="chat-bubble">`: one message, see its props above                                                                             |
-| `Chat:Bubble:Title`  | `<div class="chat-bubble-title">` with a `row`; `author` and `date` (default `null`)                                                      |
-| `Chat:Bubble:Author` | `<div class="col chat-bubble-author">`                                                                                                    |
-| `Chat:Bubble:Date`   | `<div class="col-auto chat-bubble-date">`                                                                                                 |
-| `Chat:Bubble:Body`   | `<div class="chat-bubble-body">`                                                                                                          |
-| `Chat:Typing`        | `<div class="chat-bubble align-self-start">` with the text and `<span class="animated-dots">`; `label` (default `'Typing'`) sets the text |
+| Component            | Renders                                                                                                                                                                                      |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Chat:Bubbles`       | `<div class="chat-bubbles">`: stacks the rows with a gap                                                                                                                                     |
+| `Chat:Message`       | `<div>` with a `row`: the avatar column and the bubble column, see its props above                                                                                                           |
+| `Chat:Bubble`        | `<div class="chat-bubble">`: one message, see its props above                                                                                                                                |
+| `Chat:Bubble:Title`  | `<div class="chat-bubble-title">` with a `row`; `author` and `date` (default `null`)                                                                                                         |
+| `Chat:Bubble:Author` | `<div class="col chat-bubble-author">`                                                                                                                                                       |
+| `Chat:Bubble:Date`   | `<div class="col-auto chat-bubble-date">`                                                                                                                                                    |
+| `Chat:Bubble:Body`   | `<div class="chat-bubble-body">`                                                                                                                                                             |
+| `Chat:Typing`        | `<div class="chat-bubble align-self-start">` with the text and `<span class="animated-dots">`; `label` (the [translated](/getting-started/translation/) "Typing" when not set) sets the text |
 
 `Chat:Bubble:Title` renders its `author` and `date` props with `Chat:Bubble:Author` and `Chat:Bubble:Date`; children go
 inside its `row` instead.

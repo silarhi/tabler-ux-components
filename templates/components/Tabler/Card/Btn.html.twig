@@ -15,7 +15,7 @@
 %}
 
 {% set tag = href is not null ? 'a' : 'button' %}
-<{{ tag }}{% if href is not null %} href="{{ href }}"{% else %} type="button"{% endif %} {{ attributes.defaults({class: 'card-btn'}).without('href', 'type') }}>{## The button label. #}
+<{{ tag }}{% if href is not null %} href="{{ href }}"{% else %} type="button"{% endif %}{{ attributes.defaults({class: 'card-btn'}).without('href', 'type') }}>{## The button label. #}
     {%- block content %}{% endblock -%}
 </{{ tag }}>
 {% endapply ~%}

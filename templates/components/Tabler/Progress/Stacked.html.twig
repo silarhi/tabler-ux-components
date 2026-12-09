@@ -17,5 +17,5 @@
     separated = false,
 %}
 
-<div {{ attributes.defaults({class: separated ? 'progress-stacked progress-separated' : 'progress-stacked'}) }}>{## The segments: `Progress:Segment` children. #}{%- block content %}{% endblock -%}</div>
+<div{{ attributes.defaults({class: separated ? 'progress-stacked progress-separated' : 'progress-stacked'}) }}>{## The segments: `Progress:Segment` children. #}{%- block content %}{% endblock -%}</div>
 {% endapply ~%}

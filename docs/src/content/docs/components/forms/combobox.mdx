@@ -61,37 +61,37 @@ attribute on a `ChoiceType`.
 
 ## Props
 
-| Prop                | Type    | Default              | Description                                                                         |
-| ------------------- | ------- | -------------------- | ----------------------------------------------------------------------------------- |
-| `items`             | array   | `[]`                 | `{value, label, description?, icon?, selected?, disabled?}`, each a `Combobox:Item` |
-| `name`              | string? | `null`               | Name of the hidden input `tabler.js` adds for the form (`data-bs-name`)             |
-| `id`                | string? | `null`               | The `id` of the toggle, for a `<label for>`                                         |
-| `label`             | string? | `null`               | The accessible name of the toggle (`aria-label`)                                    |
-| `placeholder`       | string? | `null`               | Text shown while nothing is selected (`data-bs-placeholder`)                        |
-| `multiple`          | bool    | `false`              | Several items can be selected; the menu stays open (`data-bs-multiple`)             |
-| `check`             | bool    | `false`              | Shows a check mark on the selected items (`dropdown-item-check`)                    |
-| `search`            | bool    | `false`              | Adds a search field (`Combobox:Search`) and a `Combobox:NoResults` message          |
-| `searchPlaceholder` | string  | `'Search…'`          | The placeholder of the search field                                                 |
-| `noResults`         | string  | `'No results found'` | The message shown when the search finds nothing                                     |
-| `searchNormalize`   | bool    | `false`              | Ignores accents when searching (`data-bs-search-normalize`)                         |
-| `size`              | string? | `null`               | `sm` `lg` (`form-select-sm`, `form-select-lg`)                                      |
-| `disabled`          | bool    | `false`              | Disables the toggle                                                                 |
-| `container`         | string? | `null`               | Where `tabler.js` appends the menu, e.g. `body` (`data-bs-container`)               |
+| Prop                | Type    | Default | Description                                                                                                                      |
+| ------------------- | ------- | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `items`             | array   | `[]`    | `{value, label, description?, icon?, selected?, disabled?}`, each a `Combobox:Item`                                              |
+| `name`              | string? | `null`  | Name of the hidden input `tabler.js` adds for the form (`data-bs-name`)                                                          |
+| `id`                | string? | `null`  | The `id` of the toggle, for a `<label for>`                                                                                      |
+| `label`             | string? | `null`  | The accessible name of the toggle (`aria-label`)                                                                                 |
+| `placeholder`       | string? | `null`  | Text shown while nothing is selected (`data-bs-placeholder`)                                                                     |
+| `multiple`          | bool    | `false` | Several items can be selected; the menu stays open (`data-bs-multiple`)                                                          |
+| `check`             | bool    | `false` | Shows a check mark on the selected items (`dropdown-item-check`)                                                                 |
+| `search`            | bool    | `false` | Adds a search field (`Combobox:Search`) and a `Combobox:NoResults` message                                                       |
+| `searchPlaceholder` | string? | `null`  | The placeholder of the search field; the [translated](/getting-started/translation/) "Search…" when not set                      |
+| `noResults`         | string? | `null`  | The message shown when the search finds nothing; the [translated](/getting-started/translation/) "No results found" when not set |
+| `searchNormalize`   | bool    | `false` | Ignores accents when searching (`data-bs-search-normalize`)                                                                      |
+| `size`              | string? | `null`  | `sm` `lg` (`form-select-sm`, `form-select-lg`)                                                                                   |
+| `disabled`          | bool    | `false` | Disables the toggle                                                                                                              |
+| `container`         | string? | `null`  | Where `tabler.js` appends the menu, e.g. `body` (`data-bs-container`)                                                            |
 
 Other attributes go to the root `<div>`; override the `toggle` block with `Combobox:Toggle` to set any attribute of the
 toggle (`class="is-invalid"`, `aria-describedby`…).
 
 ### Combobox:Item
 
-| Prop          | Type    | Default | Description                                                     |
-| ------------- | ------- | ------- | --------------------------------------------------------------- |
-| `value`       | string  |         | The value submitted when the item is selected (`data-bs-value`) |
-| `label`       | string? | `null`  | The text (`dropdown-item-label`)                                |
-| `description` | string? | `null`  | Secondary text under the label (`dropdown-item-description`)    |
-| `icon`        | string? | `null`  | Tabler icon before the label (`dropdown-item-indicator`)        |
-| `selected`    | bool    | `false` | Selected on load (`selected`, `aria-selected`)                  |
-| `disabled`    | bool    | `false` | Cannot be selected                                              |
-| `check`       | bool    | `false` | Shows a check mark when selected                                |
+| Prop          | Type    | Default | Description                                                                                                            |
+| ------------- | ------- | ------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `value`       | string  |         | The value submitted when the item is selected (`data-bs-value`)                                                        |
+| `label`       | string? | `null`  | The accessible name of the field (`aria-label`); the [translated](/getting-started/translation/) "Search" when not set |
+| `description` | string? | `null`  | Secondary text under the label (`dropdown-item-description`)                                                           |
+| `icon`        | string? | `null`  | Tabler icon before the label (`dropdown-item-indicator`)                                                               |
+| `selected`    | bool    | `false` | Selected on load (`selected`, `aria-selected`)                                                                         |
+| `disabled`    | bool    | `false` | Cannot be selected                                                                                                     |
+| `check`       | bool    | `false` | Shows a check mark when selected                                                                                       |
 
 ### Combobox:Toggle
 
@@ -100,10 +100,10 @@ of `Combobox`. Other attributes go to the `<button>`.
 
 ### Combobox:Search
 
-| Prop          | Type   | Default     | Description                                     |
-| ------------- | ------ | ----------- | ----------------------------------------------- |
-| `placeholder` | string | `'Search…'` | The placeholder of the field                    |
-| `label`       | string | `'Search'`  | The accessible name of the field (`aria-label`) |
+| Prop          | Type    | Default    | Description                                                                                          |
+| ------------- | ------- | ---------- | ---------------------------------------------------------------------------------------------------- |
+| `placeholder` | string? | `null`     | The placeholder of the field; the [translated](/getting-started/translation/) "Search…" when not set |
+| `label`       | string  | `'Search'` | The accessible name of the field (`aria-label`)                                                      |
 
 ## Sub-components
 

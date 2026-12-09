@@ -20,7 +20,7 @@
     label = null,
 %}
 
-<div {{ attributes.defaults({class: 'progress card-progress'}) }}>
+<div{{ attributes.defaults({class: 'progress card-progress'}) }}>
     <twig:Tabler:Progress:Bar value="{{ value }}" variant="{{ variant }}" aria-label="{{ label ?? (value ~ '%') }}" />
 </div>
 {% endapply ~%}

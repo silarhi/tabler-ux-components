@@ -10,7 +10,7 @@
         </twig:Tabler:Page:Wrapper>
 #}
 {% apply trim %}
-<div {{ attributes.defaults({class: 'page-wrapper'}) }}>
+<div{{ attributes.defaults({class: 'page-wrapper'}) }}>
     {## The page header, the `Page:Body` and the `Footer`. -#}
     {% block content %}{% endblock %}
 </div>

@@ -53,7 +53,7 @@
     },
 ) %}
 
-<div class="{{ menu.apply({end: end, arrow: arrow, dark: dark, scrollable: scrollable, card: card}, attributes.render('class')) }}" {{ attributes.without('class') }}>
+<div class="{{ menu.apply({end: end, arrow: arrow, dark: dark, scrollable: scrollable, card: card}, attributes.render('class')) }}"{{ attributes.without('class') }}>
     {## The menu entries: a `Dropdown:Item`, `Dropdown:Divider` or `Dropdown:Header` for each entry of `items`. -#}
     {% block content %}
         {%- for entry in items ?? [] -%}

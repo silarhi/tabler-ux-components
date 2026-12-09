@@ -17,7 +17,7 @@
     squares = false,
 %}
 
-<div {{ attributes.defaults({class: squares ? 'tracking tracking-squares' : 'tracking'}) }}>
+<div{{ attributes.defaults({class: squares ? 'tracking tracking-squares' : 'tracking'}) }}>
     {## The `Tracking:Block` items. -#}
     {% block content %}{% endblock %}
 </div>

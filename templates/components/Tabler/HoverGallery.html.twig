@@ -38,7 +38,7 @@
     },
 ) %}
 
-<div class="{{ gallery.apply({indicators: indicators}, attributes.render('class')) }}" {{ attributes.without('class') }}>{## A `HoverGallery:Item` for each entry of `images`; replace it to compose freely. #}
+<div class="{{ gallery.apply({indicators: indicators}, attributes.render('class')) }}"{{ attributes.without('class') }}>{## A `HoverGallery:Item` for each entry of `images`; replace it to compose freely. #}
     {%- block content -%}
         {%- for image in images ?? [] -%}
             <twig:Tabler:HoverGallery:Item src="{{ image.src }}" alt="{{ image.alt ?? '' }}" />

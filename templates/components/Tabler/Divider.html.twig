@@ -44,8 +44,8 @@
 ) %}
 
 {% if label|trim %}
-    <div class="{{ divider.apply({position: position, variant: variant ?? '', spaceless: spaceless}, attributes.render('class')) }}" {{ attributes.without('class') }}>{{- label -}}</div>
+    <div class="{{ divider.apply({position: position, variant: variant ?? '', spaceless: spaceless}, attributes.render('class')) }}"{{ attributes.without('class') }}>{{- label -}}</div>
 {% else %}
-    <hr {{ attributes.defaults({class: 'hr'}) }}>
+    <hr{{ attributes.defaults({class: 'hr'}) }}>
 {% endif %}
 {% endapply ~%}

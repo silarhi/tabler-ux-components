@@ -1,5 +1,6 @@
 {#
     Carousel indicator — a single slide button inside <twig:Tabler:Carousel:Indicators>.
+    Its `aria-label` defaults to the translated "Slide n"; an explicit one wins.
 
     Usage:
         <twig:Tabler:Carousel:Indicator target="hero" slideTo="0" active />
@@ -23,17 +24,14 @@
     image = null,
 %}
 
+{% guard filter trans %}
+    {% set default_label = 'carousel.slide'|trans({'%number%': slideTo + 1}, 'TablerUxComponents') %}
+{% else %}
+    {% set default_label = 'Slide %number%'|replace({'%number%': slideTo + 1}) %}
+{% endguard %}
+
 {%- set classes = ((image is not null ? 'ratio ratio-4x3 ' : '') ~ (active ? 'active' : '') ~ ' ' ~ attributes.render('class'))|trim -%}
 {#- the thumbnail goes first so a user `style` can still override it -#}
 {%- set style = [image is not null ? 'background-image: url(' ~ image ~ ')' : null, attributes.render('style')]|filter(v => v is not empty)|join('; ') -%}
-<button
-    type="button"
-    {% if target is not null %}data-bs-target="#{{ target }}"{% endif %}
-    data-bs-slide-to="{{ slideTo }}"
-    aria-label="Slide {{ slideTo + 1 }}"
-    {%- if active %} aria-current="true"{% endif %}
-    {%- if style %} style="{{ style }}"{% endif %}
-    {%- if classes %} class="{{ classes }}"{% endif %}
-    {{ attributes.without('class', 'style') }}
-></button>
+<button type="button"{% if target is not null %} data-bs-target="#{{ target }}"{% endif %} data-bs-slide-to="{{ slideTo }}" aria-label="{{ attributes.render('aria-label') ?? default_label }}"{% if active %} aria-current="true"{% endif %}{% if style %} style="{{ style }}"{% endif %}{% if classes %} class="{{ classes }}"{% endif %}{{ attributes.without('class', 'style', 'aria-label') }}></button>
 {% endapply ~%}

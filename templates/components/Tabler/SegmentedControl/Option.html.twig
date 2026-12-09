@@ -49,9 +49,9 @@
     icon = null,
 %}
 
-<input type="{{ type }}" class="nav-link-input btn-check d-block" id="{{ id }}"{% if name is not null %} name="{{ name }}"{% endif %}{% if value is not null %} value="{{ value }}"{% endif %}{% if checked %} checked{% endif %}{% if disabled %} disabled{% endif %} {{ attributes.defaults({autocomplete: 'off'}).without('class', 'type', 'id') }}>
+<input type="{{ type }}" class="nav-link-input btn-check d-block" id="{{ id }}"{% if name is not null %} name="{{ name }}"{% endif %}{% if value is not null %} value="{{ value }}"{% endif %}{% if checked %} checked{% endif %}{% if disabled %} disabled{% endif %}{{ attributes.defaults({autocomplete: 'off'}).without('class', 'type', 'id') }}>
 {% set label_attributes = attributes.nested('label') %}
-<label class="{{ html_cva(base: 'nav-link').apply({}, attributes.render('class'), label_attributes.render('class')) }}" for="{{ id }}" {{ label_attributes.without('class', 'for') }}>
+<label class="{{ html_cva(base: 'nav-link').apply({}, attributes.render('class'), label_attributes.render('class')) }}" for="{{ id }}"{{ label_attributes.without('class', 'for') }}>
     {## The icon: a `Tabler:Icon` named `icon`, when set. -#}
     {%- block icon -%}
         {%- if icon is not null -%}<twig:Tabler:Icon name="{{ icon }}" class="nav-link-icon" />{%- endif -%}

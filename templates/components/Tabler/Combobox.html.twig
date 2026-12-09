@@ -32,8 +32,8 @@
       multiple           — allow several items; the menu stays open (data-bs-multiple)
       check              — show a check mark on the selected items (dropdown-item-check)
       search             — add a search field above the items (Combobox:Search); mirrored by the `search` block
-      searchPlaceholder  — placeholder of the search field (default "Search…")
-      noResults          — message shown when the search finds nothing (default "No results found")
+      searchPlaceholder  — placeholder of the search field (default "Search…", translated)
+      noResults          — message shown when the search finds nothing (default "No results found", translated)
       searchNormalize    — ignore accents when searching (data-bs-search-normalize)
       size               — sm | lg (form-select-sm / form-select-lg)
       disabled           — disable the toggle
@@ -57,10 +57,10 @@
     check = false,
     ## bool Whether to add a search field above the items (`Combobox:Search`) and a message when it finds nothing (`Combobox:NoResults`).
     search = false,
-    ## string The placeholder of the search field.
-    searchPlaceholder = 'Search…',
-    ## string The message shown when the search finds nothing.
-    noResults = 'No results found',
+    ## string|null The placeholder of the search field; defaults to the translated `Search…`.
+    searchPlaceholder = null,
+    ## string|null The message shown when the search finds nothing; defaults to the translated `No results found`.
+    noResults = null,
     ## bool Whether to ignore accents when searching (`data-bs-search-normalize`).
     searchNormalize = false,
     ## 'sm'|'lg'|null The size of the toggle (`form-select-sm`, `form-select-lg`).
@@ -71,7 +71,13 @@
     container = null,
 %}
 
-<div {{ attributes }}>
+{% guard filter trans %}
+    {% set default_no_results = 'combobox.no_results'|trans({}, 'TablerUxComponents') %}
+{% else %}
+    {% set default_no_results = 'No results found' %}
+{% endguard %}
+
+<div{{ attributes }}>
     {## The toggle button: `Combobox:Toggle` with the field props. -#}
     {% block toggle %}
         <twig:Tabler:Combobox:Toggle id="{{ id }}" name="{{ name }}" label="{{ label }}" placeholder="{{ placeholder }}" multiple="{{ multiple }}" searchNormalize="{{ searchNormalize }}" size="{{ size }}" disabled="{{ disabled }}" container="{{ container }}" />
@@ -91,7 +97,7 @@
             {% endblock %}
             {## The message shown when the search finds nothing: `Combobox:NoResults` with `noResults`, when `search`. -#}
             {% block noResults %}
-                {%- if search -%}<twig:Tabler:Combobox:NoResults>{{ noResults }}</twig:Tabler:Combobox:NoResults>{%- endif -%}
+                {%- if search -%}<twig:Tabler:Combobox:NoResults>{{ noResults ?? default_no_results }}</twig:Tabler:Combobox:NoResults>{%- endif -%}
             {% endblock %}
         {% endblock %}
     </div>

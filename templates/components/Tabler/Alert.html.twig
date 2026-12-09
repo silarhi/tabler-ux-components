@@ -93,7 +93,7 @@
 {% endblock %}{% endset %}
 
 {% set wrapper_class = alert.apply({variant: variant, important: important, minor: minor, dismissible: dismissible}, attributes.render('class')) %}
-<div class="{{ wrapper_class }}" {{ attributes.defaults({role: 'alert'}).without('class') }}>
+<div class="{{ wrapper_class }}"{{ attributes.defaults({role: 'alert'}).without('class') }}>
     {## The whole alert content: `icon`, `body` and `dismiss`; replace it to compose freely. -#}
     {% block content %}
         {## The icon: `Alert:Icon` with a `Tabler:Icon` named `icon`, when set. -#}

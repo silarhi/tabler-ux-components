@@ -70,7 +70,7 @@ final class CodeBlockTest extends ComponentTestCase
         self::assertStringStartsWith('<div class="code-block code-block-numbered code-block-scroll"', $html);
         // Lines separated by exactly one line break, indentation kept, no trailing empty line
         self::assertStringContainsString(
-            '<pre  id="share"><code><span class="code-line">  const a = 1</span>' . "\n"
+            '<pre id="share"><code><span class="code-line">  const a = 1</span>' . "\n"
             . '<span class="code-line"></span>' . "\n"
             . '<span class="code-line code-line-highlight">share(a)</span></code></pre>',
             $html,

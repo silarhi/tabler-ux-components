@@ -23,5 +23,5 @@
     placement = 'top',
 %}
 
-<span data-bs-toggle="popover" data-bs-placement="{{ placement }}"{% if title is not null %} data-bs-title="{{ title }}"{% endif %} data-bs-content="{{ content }}" {{ attributes }}>{## The element the popover is attached to. #}{%- block content %}{% endblock -%}</span>
+<span data-bs-toggle="popover" data-bs-placement="{{ placement }}"{% if title is not null %} data-bs-title="{{ title }}"{% endif %} data-bs-content="{{ content }}"{{ attributes }}>{## The element the popover is attached to. #}{%- block content %}{% endblock -%}</span>
 {% endapply ~%}

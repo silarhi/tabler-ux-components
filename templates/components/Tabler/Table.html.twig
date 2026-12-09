@@ -108,6 +108,6 @@
     card: card,
 }, attributes.render('class')) %}
 {% if responsive %}<div class="table-responsive">{% endif %}
-<table class="{{ classes }}" {{ attributes.without('class') }}>{## The table rows: the `<thead>` and `<tbody>`. #}{%- block content %}{% endblock -%}</table>
+<table class="{{ classes }}"{{ attributes.without('class') }}>{## The table rows: the `<thead>` and `<tbody>`. #}{%- block content %}{% endblock -%}</table>
 {% if responsive %}</div>{% endif %}
 {% endapply ~%}

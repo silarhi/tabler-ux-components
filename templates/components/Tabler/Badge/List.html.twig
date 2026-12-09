@@ -22,7 +22,7 @@
     items = null,
 %}
 
-<div {{ attributes.defaults({class: 'badge-list'}) }}>{## The badges: a `Tabler:Badge` for each entry of `items`. #}
+<div{{ attributes.defaults({class: 'badge-list'}) }}>{## The badges: a `Tabler:Badge` for each entry of `items`. #}
     {%- block content -%}
         {%- for item in items ?? [] -%}
             <twig:Tabler:Badge

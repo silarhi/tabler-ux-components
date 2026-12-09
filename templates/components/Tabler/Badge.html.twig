@@ -170,7 +170,7 @@
         {% set defaults = defaults|merge({'aria-label': tooltip}) %}
     {% endif %}
 {% endif %}
-<{{ tag }}{% if href is not null %} href="{{ href }}"{% endif %} class="{{ classes }}" {{ attributes.defaults(defaults).without('class', 'href') }}>{## The leading icon: a `Tabler:Icon` named `icon`, when set. #}
+<{{ tag }}{% if href is not null %} href="{{ href }}"{% endif %} class="{{ classes }}"{{ attributes.defaults(defaults).without('class', 'href') }}>{## The leading icon: a `Tabler:Icon` named `icon`, when set. #}
     {%- block icon %}{% if icon is not null %}<twig:Tabler:Icon name="{{ icon }}" class="icon" aria-hidden="true" />{% endif %}{% endblock -%}
     {## The badge label. -#}
     {%- block content %}{% endblock -%}
