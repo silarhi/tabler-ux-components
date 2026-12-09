@@ -13,7 +13,10 @@ declare(strict_types=1);
 
 namespace Silarhi\TablerUxComponents\Tests\Component;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use Silarhi\TablerUxComponents\Tests\ComponentTestCase;
+
+use function sprintf;
 
 final class LayoutComponentsTest extends ComponentTestCase
 {
@@ -168,6 +171,78 @@ final class LayoutComponentsTest extends ComponentTestCase
         self::assertHtmlSame(
             '<div class="col-12">'
             . '<h2 class="page-section-title">Line charts</h2>'
+            . '<p class="page-section-description">Trends over time.</p>'
+            . '</div>',
+            $html,
+        );
+    }
+
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function headingTags(): iterable
+    {
+        foreach (['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as $tag) {
+            yield $tag => [$tag];
+        }
+    }
+
+    public function testPageHeaderTitleIsAnH2ByDefault(): void
+    {
+        $html = $this->renderComponent('<twig:Tabler:PageHeader:Title>Dashboard</twig:Tabler:PageHeader:Title>');
+
+        self::assertHtmlSame('<h2 class="page-title">Dashboard</h2>', $html);
+    }
+
+    #[DataProvider('headingTags')]
+    public function testPageHeaderTitleTag(string $tag): void
+    {
+        $html = $this->renderComponent(sprintf('<twig:Tabler:PageHeader:Title tag="%s" class="text-white" id="title">Dashboard</twig:Tabler:PageHeader:Title>', $tag));
+
+        self::assertHtmlSame(sprintf('<%1$s class="page-title text-white" id="title">Dashboard</%1$s>', $tag), $html);
+    }
+
+    #[DataProvider('headingTags')]
+    public function testPageHeaderForwardsTitleTag(string $tag): void
+    {
+        $html = $this->renderComponent(sprintf('<twig:Tabler:PageHeader pretitle="Overview" title="Dashboard" titleTag="%s" />', $tag));
+
+        self::assertHtmlSame(
+            '<div class="page-header d-print-none">'
+            . '<div class="row align-items-center">'
+            . '<div class="col">'
+            . '<div class="page-pretitle">Overview</div>'
+            . sprintf('<%1$s class="page-title">Dashboard</%1$s>', $tag)
+            . '</div>'
+            . '</div>'
+            . '</div>',
+            $html,
+        );
+    }
+
+    public function testPageSectionTitleIsAnH2ByDefault(): void
+    {
+        $html = $this->renderComponent('<twig:Tabler:PageSection:Title>Line charts</twig:Tabler:PageSection:Title>');
+
+        self::assertHtmlSame('<h2 class="page-section-title">Line charts</h2>', $html);
+    }
+
+    #[DataProvider('headingTags')]
+    public function testPageSectionTitleTag(string $tag): void
+    {
+        $html = $this->renderComponent(sprintf('<twig:Tabler:PageSection:Title tag="%s" class="mt-4" id="charts">Line charts</twig:Tabler:PageSection:Title>', $tag));
+
+        self::assertHtmlSame(sprintf('<%1$s class="page-section-title mt-4" id="charts">Line charts</%1$s>', $tag), $html);
+    }
+
+    #[DataProvider('headingTags')]
+    public function testPageSectionForwardsTitleTag(string $tag): void
+    {
+        $html = $this->renderComponent(sprintf('<twig:Tabler:PageSection title="Line charts" description="Trends over time." titleTag="%s" class="col-12" />', $tag));
+
+        self::assertHtmlSame(
+            '<div class="col-12">'
+            . sprintf('<%1$s class="page-section-title">Line charts</%1$s>', $tag)
             . '<p class="page-section-description">Trends over time.</p>'
             . '</div>',
             $html,

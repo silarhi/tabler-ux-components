@@ -3,7 +3,17 @@
 
     Usage:
         <twig:Tabler:PageHeader:Title>Dashboard</twig:Tabler:PageHeader:Title>
+        <twig:Tabler:PageHeader:Title tag="h1">Dashboard</twig:Tabler:PageHeader:Title>
+
+    Props:
+      tag  — heading element: h2 (default) | h1, the single top-level heading of the page | h3 | h4 |
+             h5 | h6
 #}
 {% apply trim %}
-<h2 {{ attributes.defaults({class: 'page-title'}) }}>{## The page title. #}{%- block content %}{% endblock -%}</h2>
+{% props
+    ## 'h1'|'h2'|'h3'|'h4'|'h5'|'h6' The heading element, e.g. `h1` when the title is the top-level heading of the page.
+    tag = 'h2',
+%}
+
+<{{ tag }} {{ attributes.defaults({class: 'page-title'}) }}>{## The page title. #}{%- block content %}{% endblock -%}</{{ tag }}>
 {% endapply ~%}
