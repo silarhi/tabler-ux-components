@@ -6,11 +6,16 @@
             <twig:Tabler:Button>Hover me</twig:Tabler:Button>
         </twig:Tabler:Tooltip>
 
+    On the target itself, with no wrapper (`tag` names the target's element, its attributes go on it):
+        <twig:Tabler:Tooltip tag="a" href="/invoices/42" title="Paid on March 3">INV-0042</twig:Tabler:Tooltip>
+
     Requires Bootstrap's tooltip JS to be initialized.
 
     Props:
       title      — tooltip text
       placement  — top (default) | bottom | left | right
+      tag        — the element carrying the tooltip: span (default), or the target's own element (a, button,
+                   abbr…) to make the tooltip element the target itself
 #}
 {% apply trim %}
 {% props
@@ -18,7 +23,9 @@
     title,
     ## 'top'|'bottom'|'left'|'right' Where the tooltip opens (`data-bs-placement`).
     placement = 'top',
+    ## string The element carrying the tooltip: a `span` wrapper, or the target's own element (`a`, `button`, `abbr`…) to make it the target, with no wrapper.
+    tag = 'span',
 %}
 
-<span data-bs-toggle="tooltip" data-bs-placement="{{ placement }}" data-bs-title="{{ title }}"{{ attributes }}>{## The element the tooltip is attached to. #}{%- block content %}{% endblock -%}</span>
+<{{ tag }}{{ attributes.defaults({'data-bs-toggle': 'tooltip', 'data-bs-placement': placement, 'data-bs-title': title}) }}>{## The element the tooltip is attached to, or the content of the target when `tag` names it. #}{%- block content %}{% endblock -%}</{{ tag }}>
 {% endapply ~%}

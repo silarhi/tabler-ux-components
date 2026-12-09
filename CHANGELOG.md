@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `width="col-lg-8"` for wider bubbles, `width=""` for the whole row. `Chat` passes its own `width` to its messages.
 - `Card` documents `form` and `li` for its `tag` prop, which rendered them already: `tag="form"` makes the whole card
   a form (`method` and `action` as attributes).
+- `Tooltip` takes a `tag` prop, the element carrying the tooltip (`span` by default): name the target's own element
+  (`tag="a" href="…"`) to put the tooltip on the target itself, with no wrapper. An attribute you pass now replaces
+  the `data-bs-*` one the tooltip sets instead of rendering twice.
 
 ### Changed
 
