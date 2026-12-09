@@ -54,7 +54,7 @@
 %}
 
 {% guard filter trans %}
-    {% set remove_label = 'Remove %label%'|trans({'%label%': label ?? ''}, 'TablerUxComponents') %}
+    {% set remove_label = 'tag.remove_label'|trans({'%label%': label ?? ''}, 'TablerUxComponents') %}
 {% else %}
     {% set remove_label = 'Remove %label%'|replace({'%label%': label ?? ''}) %}
 {% endguard %}

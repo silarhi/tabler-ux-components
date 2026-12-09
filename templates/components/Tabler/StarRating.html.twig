@@ -43,7 +43,7 @@
 %}
 
 {% guard filter trans %}
-    {% set default_label = '%value% out of %max%'|trans({'%value%': value, '%max%': max}, 'TablerUxComponents') %}
+    {% set default_label = 'star_rating.label'|trans({'%value%': value, '%max%': max}, 'TablerUxComponents') %}
 {% else %}
     {% set default_label = '%value% out of %max%'|replace({'%value%': value, '%max%': max}) %}
 {% endguard %}

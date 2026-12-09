@@ -23,7 +23,7 @@
 %}
 
 {% guard filter trans %}
-    {% set default_label = action == 'increment' ? 'Increase'|trans({}, 'TablerUxComponents') : 'Decrease'|trans({}, 'TablerUxComponents') %}
+    {% set default_label = action == 'increment' ? 'number_input.increase'|trans({}, 'TablerUxComponents') : 'number_input.decrease'|trans({}, 'TablerUxComponents') %}
 {% else %}
     {% set default_label = action == 'increment' ? 'Increase' : 'Decrease' %}
 {% endguard %}

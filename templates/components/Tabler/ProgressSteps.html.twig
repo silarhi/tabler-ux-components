@@ -33,7 +33,7 @@
 %}
 
 {% guard filter trans %}
-    {% set step_label = 'Step %number%'|trans({}, 'TablerUxComponents') %}
+    {% set step_label = 'progress_steps.step'|trans({}, 'TablerUxComponents') %}
 {% else %}
     {% set step_label = 'Step %number%' %}
 {% endguard %}

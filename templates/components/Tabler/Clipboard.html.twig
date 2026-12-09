@@ -34,8 +34,8 @@
 %}
 
 {% guard filter trans %}
-    {% set default_label = 'Copy'|trans({}, 'TablerUxComponents') %}
-    {% set default_feedback = 'Copied'|trans({}, 'TablerUxComponents') %}
+    {% set default_label = 'clipboard.copy'|trans({}, 'TablerUxComponents') %}
+    {% set default_feedback = 'clipboard.copied'|trans({}, 'TablerUxComponents') %}
 {% else %}
     {% set default_label = 'Copy' %}
     {% set default_feedback = 'Copied' %}

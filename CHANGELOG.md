@@ -13,8 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `Banner:Dismiss`, `Modal:Close`, `Offcanvas:Close`, `Toast:Close`, `Tag:Close`, `Dropzone:Item`), of the
   `Navbar:Toggler`, `NumberInput`, `CodeBlock:Copy`, `Carousel:Indicator`, `StarRating` and `Breadcrumb`, the labels
   of `Clipboard`, `Chat:Typing`, `Carousel:Control`, `Trending` and `ProgressSteps`, the search field and the empty
-  message of `Combobox` and the title of `Dropzone`. They go through the `trans` filter, in the `TablerUxComponents`
-  domain, when the application has one, and stay in English otherwise (a plain Twig environment). The bundle ships
+  message of `Combobox` and the title of `Dropzone`. Each one is a key of the `TablerUxComponents` domain
+  (`modal.close`), translated with the `trans` filter when the application has one, and the English text otherwise (a
+  plain Twig environment). The bundle ships
   English and French catalogues (`translations/TablerUxComponents.{en,fr}.php`), which Symfony loads with
   `symfony/translation`. A prop or an attribute you pass wins and is not translated. See
   [Translation](https://tabler-ux-components.silarhi.dev/getting-started/translation/).

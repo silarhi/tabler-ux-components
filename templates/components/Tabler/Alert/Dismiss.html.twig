@@ -14,7 +14,7 @@
 #}
 {% apply trim %}
 {% guard filter trans %}
-    {% set default_label = 'Close'|trans({}, 'TablerUxComponents') %}
+    {% set default_label = 'alert.dismiss'|trans({}, 'TablerUxComponents') %}
 {% else %}
     {% set default_label = 'Close' %}
 {% endguard %}

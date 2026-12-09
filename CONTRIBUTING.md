@@ -57,9 +57,9 @@ Templates never bypass Twig's autoescaping: `tests/TemplateConventionsTest.php` 
 - **Capture only to test for emptiness.** A captured `{% set x %}…{% endset %}` block is already escaped and marked
   safe: print it as `{{ x }}`, never through `|raw`, and never joined with `~` for output (that escapes it twice).
 - **Translate the texts the component writes itself.** A built-in text (an `aria-label`, a placeholder, a default
-  label) is the English key of the `TablerUxComponents` domain, translated in a `{% guard filter trans %}` with the
-  same English text in its `{% else %}` (plain Twig has no `trans` filter), and added to both catalogues of
-  `translations/`. Its prop defaults to `null`, and a prop or an attribute passed by the user wins.
+  label) is a `<component>.<text>` key of the `TablerUxComponents` domain (`modal.close`), translated in a
+  `{% guard filter trans %}` with its English text in the `{% else %}` (plain Twig has no `trans` filter), and added to
+  both catalogues of `translations/`. Its prop defaults to `null`, and a prop or an attribute passed by the user wins.
   `TemplateConventionsTest` checks the guards and the catalogues.
 - **Print the attributes right after the previous one**: `<div{{ attributes }}>` and `class="…"{{ attributes }}`, since
   they start with a space.

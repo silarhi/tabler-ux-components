@@ -34,7 +34,7 @@
 %}
 
 {% guard filter trans %}
-    {% set nav_label = 'breadcrumbs'|trans({}, 'TablerUxComponents') %}
+    {% set nav_label = 'breadcrumb.label'|trans({}, 'TablerUxComponents') %}
 {% else %}
     {% set nav_label = 'breadcrumbs' %}
 {% endguard %}

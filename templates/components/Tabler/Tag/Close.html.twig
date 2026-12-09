@@ -7,7 +7,7 @@
 #}
 {% apply trim %}
 {% guard filter trans %}
-    {% set default_label = 'Remove'|trans({}, 'TablerUxComponents') %}
+    {% set default_label = 'tag.remove'|trans({}, 'TablerUxComponents') %}
 {% else %}
     {% set default_label = 'Remove' %}
 {% endguard %}

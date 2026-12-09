@@ -72,7 +72,7 @@
 %}
 
 {% guard filter trans %}
-    {% set default_no_results = 'No results found'|trans({}, 'TablerUxComponents') %}
+    {% set default_no_results = 'combobox.no_results'|trans({}, 'TablerUxComponents') %}
 {% else %}
     {% set default_no_results = 'No results found' %}
 {% endguard %}

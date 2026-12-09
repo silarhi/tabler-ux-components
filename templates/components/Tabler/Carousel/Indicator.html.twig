@@ -25,7 +25,7 @@
 %}
 
 {% guard filter trans %}
-    {% set default_label = 'Slide %number%'|trans({'%number%': slideTo + 1}, 'TablerUxComponents') %}
+    {% set default_label = 'carousel.slide'|trans({'%number%': slideTo + 1}, 'TablerUxComponents') %}
 {% else %}
     {% set default_label = 'Slide %number%'|replace({'%number%': slideTo + 1}) %}
 {% endguard %}

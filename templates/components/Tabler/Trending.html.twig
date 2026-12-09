@@ -38,7 +38,7 @@
 %}
 
 {% guard filter trans %}
-    {% set default_labels = {up: 'Increased by'|trans({}, 'TablerUxComponents'), neutral: 'No change,'|trans({}, 'TablerUxComponents'), down: 'Decreased by'|trans({}, 'TablerUxComponents')} %}
+    {% set default_labels = {up: 'trending.up'|trans({}, 'TablerUxComponents'), neutral: 'trending.neutral'|trans({}, 'TablerUxComponents'), down: 'trending.down'|trans({}, 'TablerUxComponents')} %}
 {% else %}
     {% set default_labels = {up: 'Increased by', neutral: 'No change,', down: 'Decreased by'} %}
 {% endguard %}

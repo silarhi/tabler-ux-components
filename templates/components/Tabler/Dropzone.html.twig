@@ -75,7 +75,7 @@
 %}
 
 {% guard filter trans %}
-    {% set default_title = 'Drop files here or click to upload'|trans({}, 'TablerUxComponents') %}
+    {% set default_title = 'dropzone.title'|trans({}, 'TablerUxComponents') %}
 {% else %}
     {% set default_title = 'Drop files here or click to upload' %}
 {% endguard %}

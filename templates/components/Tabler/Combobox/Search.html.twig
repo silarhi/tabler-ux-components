@@ -20,8 +20,8 @@
 %}
 
 {% guard filter trans %}
-    {% set default_placeholder = 'Search…'|trans({}, 'TablerUxComponents') %}
-    {% set default_label = 'Search'|trans({}, 'TablerUxComponents') %}
+    {% set default_placeholder = 'combobox.search_placeholder'|trans({}, 'TablerUxComponents') %}
+    {% set default_label = 'combobox.search_label'|trans({}, 'TablerUxComponents') %}
 {% else %}
     {% set default_placeholder = 'Search…' %}
     {% set default_label = 'Search' %}

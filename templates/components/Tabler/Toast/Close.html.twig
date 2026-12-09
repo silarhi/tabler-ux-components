@@ -8,7 +8,7 @@
 #}
 {% apply trim %}
 {% guard filter trans %}
-    {% set default_label = 'Close'|trans({}, 'TablerUxComponents') %}
+    {% set default_label = 'toast.close'|trans({}, 'TablerUxComponents') %}
 {% else %}
     {% set default_label = 'Close' %}
 {% endguard %}

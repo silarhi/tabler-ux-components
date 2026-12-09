@@ -10,9 +10,9 @@ import Since from '@silarhi/docs-kit/components/Since.astro'
 <Since version="0.17" />
 
 A few components write a text of their own: the `aria-label` of the close buttons ("Close"), the copy buttons
-("Copy code"), the search field of a `Combobox` ("Search…"), the title of a `Dropzone`… Each of these texts goes
-through Twig's `trans` filter, in the `TablerUxComponents` domain, when the application has one; without it, the
-components render the English text.
+("Copy code"), the search field of a `Combobox` ("Search…"), the title of a `Dropzone`… Each of these texts is a key of
+the `TablerUxComponents` domain, `modal.close` for the close button of a modal, which goes through Twig's `trans` filter
+when the application has one. Without the filter, the components write the English text.
 
 A prop or an attribute you pass always wins, and is never translated: `<twig:Tabler:Modal:Close aria-label="Fermer la
 fenêtre" />` keeps its label in every language.
@@ -26,21 +26,31 @@ them like those of any bundle: install `symfony/translation` and the components 
 composer require symfony/translation
 ```
 
-To change a text, or to add a language, translate the domain in your application: a
-`translations/TablerUxComponents.<locale>.<format>` file wins over the bundle's. The keys are the English texts:
+For the other languages, keep English as a fallback locale, or the components print the keys:
+
+```yaml
+# config/packages/translation.yaml
+framework:
+    translator:
+        fallbacks: ['en']
+```
+
+To change a text, or to add a language, translate the keys in your application: a
+`translations/TablerUxComponents.<locale>.<format>` file wins over the bundle's.
 
 ```yaml
 # translations/TablerUxComponents.fr.yaml
-Close: Fermer le panneau
-Search…: Filtrer…
+modal.close: Fermer la fenêtre
+combobox.search_placeholder: Filtrer…
 ```
 
 ## Without the bundle
 
 A plain Twig environment (see
 [Without the bundle](https://github.com/silarhi/tabler-ux-components#without-the-bundle) in the README) has no `trans`
-filter: the components render in English. Add one, Symfony's `TranslationExtension` (`symfony/twig-bridge`) or yours,
-and load the catalogue of the bundle into the translator. The catalogues are PHP arrays, so any translator reads them:
+filter: the components write English. Add one, Symfony's `TranslationExtension` (`symfony/twig-bridge`) or yours, and
+load the catalogues of the bundle into the translator, English included as a fallback. They are PHP arrays, so any
+translator reads them:
 
 ```php
 use Symfony\Bridge\Twig\Extension\TranslationExtension;
@@ -48,50 +58,57 @@ use Symfony\Component\Translation\Loader\ArrayLoader;
 use Symfony\Component\Translation\Translator;
 
 $translator = new Translator('fr');
+$translator->setFallbackLocales(['en']);
 $translator->addLoader('array', new ArrayLoader());
-$translator->addResource('array', require __DIR__ . '/vendor/silarhi/tabler-ux-components/translations/TablerUxComponents.fr.php', 'fr', 'TablerUxComponents');
+foreach (['en', 'fr'] as $locale) {
+    $translator->addResource('array', require __DIR__ . "/vendor/silarhi/tabler-ux-components/translations/TablerUxComponents.$locale.php", $locale, 'TablerUxComponents');
+}
 
 $twig->addExtension(new TranslationExtension($translator));
 ```
 
 The templates look for the filter when Twig compiles them (`{% guard filter trans %}`), so the components need nothing
-else. A translator without the catalogue returns the keys, which are the English texts.
+else. With a `trans` filter, a translator that knows none of the keys prints them as they are (`modal.close`).
 
 ## With the Symfony UX Toolkit
 
 The components installed with `ux:install` translate their texts the same way, with the `trans` filter of the
 application, but the catalogues stay in the bundle: copy the
 [`translations/` files](https://github.com/silarhi/tabler-ux-components/tree/main/translations) of the languages you
-need into your application, or translate the `TablerUxComponents` domain yourself.
+need into your application, the English one at least, or translate the keys yourself.
 
 ## Messages
 
-| Message (English key)                | French                                               | Component                                                                          |
-| ------------------------------------ | ---------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `Close`                              | Fermer                                               | `Alert:Dismiss`, `Banner:Dismiss`, `Modal:Close`, `Offcanvas:Close`, `Toast:Close` |
-| `Remove`                             | Retirer                                              | `Tag:Close`                                                                        |
-| `Remove %label%`                     | Retirer %label%                                      | `Tag` (`dismissible`)                                                              |
-| `Copy`                               | Copier                                               | `Clipboard` (`label`)                                                              |
-| `Copied`                             | Copié                                                | `Clipboard` (`feedback`)                                                           |
-| `Copy code`                          | Copier le code                                       | `CodeBlock` (`copyLabel`), `CodeBlock:Copy` (`label`)                              |
-| `Search…`                            | Rechercher…                                          | `Combobox` (`searchPlaceholder`), `Combobox:Search` (`placeholder`)                |
-| `Search`                             | Rechercher                                           | `Combobox:Search` (`label`)                                                        |
-| `No results found`                   | Aucun résultat                                       | `Combobox` (`noResults`)                                                           |
-| `Drop files here or click to upload` | Déposez des fichiers ici ou cliquez pour les envoyer | `Dropzone` (`title`)                                                               |
-| `Remove file`                        | Retirer le fichier                                   | `Dropzone:Item` (`removeLabel`)                                                    |
-| `Decrease`                           | Diminuer                                             | `NumberInput` (`decrementLabel`), `NumberInput:Button` (`label`)                   |
-| `Increase`                           | Augmenter                                            | `NumberInput` (`incrementLabel`), `NumberInput:Button` (`label`)                   |
-| `Toggle navigation`                  | Afficher ou masquer la navigation                    | `Navbar:Toggler` (`aria-label`)                                                    |
-| `Typing`                             | En train d’écrire                                    | `Chat:Typing` (`label`)                                                            |
-| `Previous`                           | Précédent                                            | `Carousel:Control` (`label`)                                                       |
-| `Next`                               | Suivant                                              | `Carousel:Control` (`label`)                                                       |
-| `Slide %number%`                     | Diapositive %number%                                 | `Carousel:Indicator` (`aria-label`)                                                |
-| `Increased by`                       | En hausse de                                         | `Trending` (`label`)                                                               |
-| `Decreased by`                       | En baisse de                                         | `Trending` (`label`)                                                               |
-| `No change,`                         | Sans changement,                                     | `Trending` (`label`)                                                               |
-| `%value% out of %max%`               | %value% sur %max%                                    | `StarRating` (`aria-label`)                                                        |
-| `Step %number%`                      | Étape %number%                                       | `ProgressSteps` (`labels`)                                                         |
-| `breadcrumbs`                        | fil d’Ariane                                         | `Breadcrumb` (the `aria-label` of its `<nav>`)                                     |
+| Key                           | English                            | French                                               | Component                                                           |
+| ----------------------------- | ---------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------- |
+| `alert.dismiss`               | Close                              | Fermer                                               | `Alert:Dismiss`                                                     |
+| `banner.dismiss`              | Close                              | Fermer                                               | `Banner:Dismiss`                                                    |
+| `breadcrumb.label`            | breadcrumbs                        | fil d’Ariane                                         | `Breadcrumb` (the `aria-label` of its `<nav>`)                      |
+| `carousel.next`               | Next                               | Suivant                                              | `Carousel:Control` (`label`)                                        |
+| `carousel.previous`           | Previous                           | Précédent                                            | `Carousel:Control` (`label`)                                        |
+| `carousel.slide`              | Slide %number%                     | Diapositive %number%                                 | `Carousel:Indicator` (`aria-label`)                                 |
+| `chat.typing`                 | Typing                             | En train d’écrire                                    | `Chat:Typing` (`label`)                                             |
+| `clipboard.copied`            | Copied                             | Copié                                                | `Clipboard` (`feedback`)                                            |
+| `clipboard.copy`              | Copy                               | Copier                                               | `Clipboard` (`label`)                                               |
+| `code_block.copy`             | Copy code                          | Copier le code                                       | `CodeBlock` (`copyLabel`), `CodeBlock:Copy` (`label`)               |
+| `combobox.no_results`         | No results found                   | Aucun résultat                                       | `Combobox` (`noResults`)                                            |
+| `combobox.search_label`       | Search                             | Rechercher                                           | `Combobox:Search` (`label`)                                         |
+| `combobox.search_placeholder` | Search…                            | Rechercher…                                          | `Combobox` (`searchPlaceholder`), `Combobox:Search` (`placeholder`) |
+| `dropzone.remove_file`        | Remove file                        | Retirer le fichier                                   | `Dropzone:Item` (`removeLabel`)                                     |
+| `dropzone.title`              | Drop files here or click to upload | Déposez des fichiers ici ou cliquez pour les envoyer | `Dropzone` (`title`)                                                |
+| `modal.close`                 | Close                              | Fermer                                               | `Modal:Close`                                                       |
+| `navbar.toggle`               | Toggle navigation                  | Afficher ou masquer la navigation                    | `Navbar:Toggler` (`aria-label`)                                     |
+| `number_input.decrease`       | Decrease                           | Diminuer                                             | `NumberInput` (`decrementLabel`), `NumberInput:Button` (`label`)    |
+| `number_input.increase`       | Increase                           | Augmenter                                            | `NumberInput` (`incrementLabel`), `NumberInput:Button` (`label`)    |
+| `offcanvas.close`             | Close                              | Fermer                                               | `Offcanvas:Close`                                                   |
+| `progress_steps.step`         | Step %number%                      | Étape %number%                                       | `ProgressSteps` (`labels`)                                          |
+| `star_rating.label`           | %value% out of %max%               | %value% sur %max%                                    | `StarRating` (`aria-label`)                                         |
+| `tag.remove`                  | Remove                             | Retirer                                              | `Tag:Close`                                                         |
+| `tag.remove_label`            | Remove %label%                     | Retirer %label%                                      | `Tag` (`dismissible`)                                               |
+| `toast.close`                 | Close                              | Fermer                                               | `Toast:Close`                                                       |
+| `trending.down`               | Decreased by                       | En baisse de                                         | `Trending` (`label`)                                                |
+| `trending.neutral`            | No change,                         | Sans changement,                                     | `Trending` (`label`)                                                |
+| `trending.up`                 | Increased by                       | En hausse de                                         | `Trending` (`label`)                                                |
 
 The texts that `tabler.js` writes in the browser are not part of these catalogues: the `PhoneInput` country picker is
 labeled "Country" unless you pass `countryLabel`.

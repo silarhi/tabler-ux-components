@@ -21,7 +21,7 @@
 %}
 
 {% guard filter trans %}
-    {% set default_label = direction == 'prev' ? 'Previous'|trans({}, 'TablerUxComponents') : 'Next'|trans({}, 'TablerUxComponents') %}
+    {% set default_label = direction == 'prev' ? 'carousel.previous'|trans({}, 'TablerUxComponents') : 'carousel.next'|trans({}, 'TablerUxComponents') %}
 {% else %}
     {% set default_label = direction == 'prev' ? 'Previous' : 'Next' %}
 {% endguard %}
