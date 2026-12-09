@@ -172,8 +172,14 @@
     {% endif %}
 {% endif %}
 
-<{{ element }}{% if element == 'button' %} type="{{ type }}"{% elseif link and href is not null %} href="{{ href }}"{% endif %} class="{{ classes }}"{{ attributes.defaults(defaults).without('class', 'href', 'type') }}
-    {%- if disabled %}{% if element == 'button' %} disabled{% else %} aria-disabled="true"{% if link %} tabindex="-1"{% endif %}{% endif %}{% endif %}>{## The leading icon: a `Tabler:Icon` named `icon`, when set. #}
+<{{ element }}{{ attributes.without('class', 'href', 'type').defaults({
+    type: element == 'button' ? type : null,
+    href: element != 'button' and link ? href : null,
+    class: classes,
+}|merge(defaults)|merge({
+    'aria-disabled': disabled and element != 'button' ? 'true' : null,
+    tabindex: disabled and element != 'button' and link ? '-1' : null,
+})|filter(v => v is not null)) }}{% if disabled and element == 'button' %} disabled{% endif %}>{## The leading icon: a `Tabler:Icon` named `icon`, when set. #}
     {%- block icon %}{% if icon is not null %}<twig:Tabler:Icon name="{{ icon }}" class="icon" aria-hidden="true" />{% endif %}{% endblock -%}
     {## The button label. -#}
     {%- block content %}{% endblock -%}

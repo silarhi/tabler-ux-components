@@ -140,7 +140,7 @@ foreach ($names as $component) {
     if ([] !== $recipes) {
         $dependencies['recipe'] = $recipes;
     }
-    if (str_contains($sources, 'html_cva(')) {
+    if (1 === preg_match('/\bhtml_(cva|classes)\(/', $sources)) {
         $dependencies['composer'] = ['twig/extra-bundle', 'twig/html-extra:^3.12.0'];
     }
     // Icon renders the names with an icon set prefix with symfony/ux-icons

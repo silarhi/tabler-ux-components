@@ -52,7 +52,7 @@
 %}
 
 {% set tag = href is not null ? 'a' : 'span' %}
-<{{ tag }}{% if href is not null %} href="{{ href }}"{% endif %}{{ attributes.defaults({class: 'mention'}).without('href') }}>{## The whole mention content: `leading`, `label` and `count`; replace it to compose freely. #}
+<{{ tag }}{{ attributes.without('href').defaults({href: href, class: 'mention'}|filter(v => v is not null)) }}>{## The whole mention content: `leading`, `label` and `count`; replace it to compose freely. #}
     {%- block content -%}
         {## The avatar, logo and color dot, each when its prop is set. -#}
         {%- block leading -%}

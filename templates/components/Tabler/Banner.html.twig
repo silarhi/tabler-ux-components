@@ -89,8 +89,7 @@
 ) %}
 
 <div class="{{ banner.apply({variant: variant ?? '', light: light, start: start}, attributes.render('class')) }}"
-    {%- if label is not null %} role="region" aria-label="{{ label }}"{% endif %}
-    {%- if rememberId is not null %} data-bs-banner-id="{{ rememberId }}"{% endif %}{{ attributes.without('class') }}>
+    {{- attributes.without('class').defaults({role: label is not null ? 'region' : null, 'aria-label': label, 'data-bs-banner-id': rememberId}|filter(v => v is not null)) }}>
     {## The whole banner content: `icon`, `message`, `link` and `dismiss`; replace it to compose freely. -#}
     {% block content %}
         {## The icon: a `Tabler:Icon` named `icon`, when set. -#}

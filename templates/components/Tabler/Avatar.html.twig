@@ -123,7 +123,7 @@
     {% set defaults = defaults|merge({'data-bs-toggle': 'tooltip', title: tooltip}) %}
 {% endif %}
 
-<span class="{{ avatar.apply({size: size, variant: color is null ? variant ?? '' : '', color: color ?? '', rounded: rounded, square: square, cover: cover}, attributes.render('class')) }}"{% if style %} style="{{ style }}"{% endif %}{{ attributes.defaults(defaults).without('class', 'style') }}>{## The avatar content: the initials of `name` without an `image`, or the children (initials or an icon). #}
+<span class="{{ avatar.apply({size: size, variant: color is null ? variant ?? '' : '', color: color ?? '', rounded: rounded, square: square, cover: cover}, attributes.render('class')) }}"{{ attributes.without('class', 'style').defaults({style: style ?: null}|merge(defaults)|filter(v => v is not null)) }}>{## The avatar content: the initials of `name` without an `image`, or the children (initials or an icon). #}
     {%- block content -%}
         {%- if label is not empty and image is null -%}
             {{- label|split(' ')|filter(word => word is not empty)|slice(0, 2)|map(word => word|first|upper)|join -}}

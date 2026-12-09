@@ -31,7 +31,7 @@
 ) %}
 
 {% set classes = kbd.apply({group: keys is not null}, attributes.render('class')) %}
-<kbd{% if classes is not same as('') %} class="{{ classes }}"{% endif %}{{ attributes.without('class') }}>{## The key, or the `keys` of a shortcut; replace it to compose freely. -#}
+<kbd{{ attributes.without('class').defaults({class: classes ?: null}|filter(v => v is not null)) }}>{## The key, or the `keys` of a shortcut; replace it to compose freely. -#}
     {%- block content -%}
         {## The shortcut: a `Kbd:Key` per key of `keys`, when set. -#}
         {%- block keys -%}

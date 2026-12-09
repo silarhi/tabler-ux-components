@@ -41,10 +41,7 @@
     {% set default_feedback = 'Copied' %}
 {% endguard %}
 
-<button type="button"{{ attributes.defaults({class: 'btn'}).without('type') }} data-bs-toggle="clipboard"
-    {%- if target is not null %} data-bs-target="{{ target }}"{% endif %}
-    {%- if text is not null %} data-bs-text="{{ text }}"{% endif %}
-    {%- if delay is not null %} data-bs-delay="{{ delay }}"{% endif %}>{## The button content: `label` and `feedback`; replace it to compose freely. -#}
+<button type="button"{{ attributes.without('type').defaults({class: 'btn', 'data-bs-toggle': 'clipboard', 'data-bs-target': target, 'data-bs-text': text, 'data-bs-delay': delay}|filter(v => v is not null)) }}>{## The button content: `label` and `feedback`; replace it to compose freely. -#}
     {%- block content -%}
         {## The resting state: `Clipboard:Label` with the `label` prop. -#}
         {%- block label -%}<twig:Tabler:Clipboard:Label>{{ label ?? default_label }}</twig:Tabler:Clipboard:Label>{%- endblock -%}

@@ -69,7 +69,7 @@
 {% endif %}
 {# the List:Item children inherit `inline` through the context of the content block #}
 {% set _tabler_list_inline = textInline %}
-<{{ tag }} class="{{ list.apply({separated: separated, inline: textInline, dots: textInline and dots, unstyled: unstyled, icon: icon, iconInline: icon and inline}, attributes.render('class')) }}"{% if style %} style="{{ style }}"{% endif %}{{ attributes.without('class', 'style') }}>{## The list items: `List:Item` components. -#}
+<{{ tag }} class="{{ list.apply({separated: separated, inline: textInline, dots: textInline and dots, unstyled: unstyled, icon: icon, iconInline: icon and inline}, attributes.render('class')) }}"{{ attributes.without('class', 'style').defaults({style: style ?: null}|filter(v => v is not null)) }}>{## The list items: `List:Item` components. -#}
     {%- block content %}{% endblock -%}
 </{{ tag }}>
 {% endapply ~%}

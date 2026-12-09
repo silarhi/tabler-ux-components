@@ -105,6 +105,5 @@
     'data-bs-height': circle ? 40 : null,
 }|filter(v => v is not null) %}
 <span class="{{ sparkline.apply({size: size, square: square or circle, disabled: disabled, variant: variant ?? ''}, attributes.render('class')) }}" data-bs-toggle="sparkline"
-    {%- for name, v in data %} {{ name }}="{{ v }}"{% endfor %}
-    {%- if 'aria-label' in attributes.all|keys %} role="img"{% endif %}{{ attributes.without('class') }}></span>
+    {{- attributes.without('class').defaults(data|merge({role: 'aria-label' in attributes.all|keys ? 'img' : null})|filter(v => v is not null)) }}></span>
 {% endapply ~%}

@@ -35,8 +35,8 @@
     },
 ) %}
 
-<li class="nav-item{% if keep %} nav-overflow-keep{% endif %}">
-    <a class="{{ link.apply({active: active, disabled: disabled}, attributes.render('class')) }}"{% if href is not null %} href="{{ href }}"{% endif %}{% if active %} aria-current="page"{% endif %}{% if disabled %} aria-disabled="true"{% endif %}{{ attributes.without('class', 'href') }}>
+<li class="{{ html_classes('nav-item', {'nav-overflow-keep': keep}) }}">
+    <a class="{{ link.apply({active: active, disabled: disabled}, attributes.render('class')) }}"{{ attributes.without('class', 'href').defaults({href: href, 'aria-current': active ? 'page' : null, 'aria-disabled': disabled ? 'true' : null}|filter(v => v is not null)) }}>
         {%- if icon is not null -%}<span class="nav-link-icon"><twig:Tabler:Icon name="{{ icon }}" /></span>{%- endif -%}
         {## The link text, after the `icon`. -#}
         {%- block content %}{% endblock -%}

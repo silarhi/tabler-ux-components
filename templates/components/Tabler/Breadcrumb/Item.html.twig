@@ -28,7 +28,7 @@
     },
 ) %}
 
-<li class="{{ item.apply({active: active}, attributes.render('class')) }}"{% if active %} aria-current="page"{% endif %}{{ attributes.without('class', 'href') }}>
+<li class="{{ item.apply({active: active}, attributes.render('class')) }}"{{ attributes.without('class', 'href').defaults({'aria-current': active ? 'page' : null}|filter(v => v is not null)) }}>
     {%- set link = href is not null and not active -%}
     {%- if link %}<a href="{{ href }}">{% endif -%}
     {%- if icon is not null -%}<twig:Tabler:Icon name="{{ icon }}" class="me-1" />{%- endif -%}

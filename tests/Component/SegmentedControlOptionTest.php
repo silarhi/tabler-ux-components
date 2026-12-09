@@ -28,7 +28,7 @@ final class SegmentedControlOptionTest extends ComponentTestCase
 
         self::assertHtmlSame(
             '<nav class="nav nav-segmented" role="radiogroup" aria-label="Period">'
-            . '<input type="radio" class="nav-link-input btn-check d-block" id="period-day" name="period" value="day" checked autocomplete="off">'
+            . '<input type="radio" class="nav-link-input btn-check d-block" id="period-day" name="period" value="day" autocomplete="off" checked>'
             . '<label class="nav-link" for="period-day">Day</label>'
             . '<input type="radio" class="nav-link-input btn-check d-block" id="period-week" name="period" value="week" autocomplete="off">'
             . '<label class="nav-link" for="period-week"><i class="ti ti-calendar nav-link-icon"></i>Week</label>'
@@ -44,7 +44,7 @@ final class SegmentedControlOptionTest extends ComponentTestCase
         );
 
         self::assertHtmlSame(
-            '<input type="checkbox" class="nav-link-input btn-check d-block" id="o" disabled autocomplete="on" data-x="1">'
+            '<input type="checkbox" class="nav-link-input btn-check d-block" id="o" autocomplete="on" data-x="1" disabled>'
             . '<label class="nav-link px-3" for="o" title="Bold text">Bold</label>',
             $html,
         );

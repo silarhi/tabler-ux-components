@@ -63,8 +63,11 @@ Templates never bypass Twig's autoescaping: `tests/TemplateConventionsTest.php` 
   `TemplateConventionsTest` checks the guards and the catalogues.
 - **Print the attributes right after the previous one**: `<div{{ attributes }}>` and `class="…"{{ attributes }}`, since
   they start with a space.
-- **Never forward a possibly-null value as an HTML attribute.** Older ux-twig-component releases render a `null`
-  attribute as `"true"`; guard it with `{% if %}`, or make it a declared prop.
+- **Conditional attributes go through the attributes bag**, not `{% if %} attr="…"{% endif %}`:
+  `{{ attributes.without('class').defaults({'data-label': label, class: html_classes({'td-truncate': truncate}, attributes.render('class') ?? '') ?: null}|filter(v => v is not null)) }}`.
+  The `|filter` drops the absent ones, since ux-twig-component renders a `null` attribute as `"true"` on 2.x and a
+  `false` `aria-*` one as `"false"` on 3.x. Boolean attributes (`disabled`, `checked`…) stay in an `{% if %}` after the
+  bag, which 2.x and 3.x print differently. Build classes with `html_classes()`.
 
 ## Documentation
 

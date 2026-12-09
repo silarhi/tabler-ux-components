@@ -47,14 +47,15 @@
 ) %}
 
 <button type="button" class="{{ toggle.apply({size: size ?? ''}, attributes.render('class')) }}" data-bs-toggle="combobox"
-    {%- if id is not null %} id="{{ id }}"{% endif %}
-    {%- if label is not null %} aria-label="{{ label }}"{% endif %}
-    {%- if placeholder is not null %} data-bs-placeholder="{{ placeholder }}"{% endif %}
-    {%- if name is not null %} data-bs-name="{{ name }}"{% endif %}
-    {%- if multiple %} data-bs-multiple="true"{% endif %}
-    {%- if searchNormalize %} data-bs-search-normalize="true"{% endif %}
-    {%- if container is not null %} data-bs-container="{{ container }}"{% endif %}
-    {%- if disabled %} disabled{% endif %}{{ attributes.without('class', 'type') }}>
+    {{- attributes.without('class', 'type').defaults({
+        id: id,
+        'aria-label': label,
+        'data-bs-placeholder': placeholder,
+        'data-bs-name': name,
+        'data-bs-multiple': multiple ? 'true' : null,
+        'data-bs-search-normalize': searchNormalize ? 'true' : null,
+        'data-bs-container': container,
+    }|filter(v => v is not null)) }}{% if disabled %} disabled{% endif %}>
     {## The value tabler.js fills with the selected label or the placeholder. -#}
     {%- block content %}<span class="combobox-value"></span>{% endblock -%}
 </button>

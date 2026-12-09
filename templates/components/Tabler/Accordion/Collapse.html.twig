@@ -29,7 +29,7 @@
     },
 ) %}
 
-<div{% if id is not null %} id="{{ id }}"{% endif %} class="{{ collapse.apply({open: open}, attributes.render('class')) }}"{% if parent is not null %} data-bs-parent="#{{ parent }}"{% endif %}{{ attributes.without('class', 'id') }}>{## The panel content, e.g. `Accordion:Body`. #}
+<div{{ attributes.without('class', 'id').defaults({id: id, class: collapse.apply({open: open}, attributes.render('class')), 'data-bs-parent': parent is not null ? '#' ~ parent : null}|filter(v => v is not null)) }}>{## The panel content, e.g. `Accordion:Body`. #}
     {%- block content %}{% endblock -%}
 </div>
 {% endapply ~%}

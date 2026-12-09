@@ -58,7 +58,7 @@ final class ButtonGroupTest extends ComponentTestCase
 
         self::assertHtmlSame(
             '<div class="btn-group" role="group" aria-label="Period">'
-            . '<input type="radio" class="btn-check" id="period-day" name="period" value="day" checked autocomplete="off">'
+            . '<input type="radio" class="btn-check" id="period-day" name="period" value="day" autocomplete="off" checked>'
             . '<label class="btn" for="period-day">Day</label>'
             . '<input type="radio" class="btn-check" id="period-week" name="period" value="week" autocomplete="off">'
             . '<label class="btn" for="period-week">Week</label>'
@@ -72,7 +72,7 @@ final class ButtonGroupTest extends ComponentTestCase
         $html = $this->renderComponent('<twig:Tabler:ButtonGroup:Toggle id="bold" type="checkbox" variant="primary" appearance="outline" disabled class="px-3" data-format="bold">Bold</twig:Tabler:ButtonGroup:Toggle>');
 
         self::assertHtmlSame(
-            '<input type="checkbox" class="btn-check" id="bold" disabled autocomplete="off" data-format="bold">'
+            '<input type="checkbox" class="btn-check" id="bold" autocomplete="off" data-format="bold" disabled>'
             . '<label class="btn btn-outline-primary px-3" for="bold">Bold</label>',
             $html,
         );
