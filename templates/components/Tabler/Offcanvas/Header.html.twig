@@ -21,12 +21,15 @@
 
     Props:
       title        — optional title; mirrored by the `title` block
+      titleTag     — the element of the title: h5 (default), h1 to h6 or div (`tag` of Offcanvas:Title)
       dismissible  — add a close button (Offcanvas:Close); mirrored by the `close` block (default true)
 #}
 {% apply trim %}
 {% props
     ## string|null The title, rendered with `Offcanvas:Title`.
     title = null,
+    ## 'h1'|'h2'|'h3'|'h4'|'h5'|'h6'|'div' The element of the title, the `tag` of `Offcanvas:Title`: another heading level to fit the outline of the page.
+    titleTag = 'h5',
     ## bool Whether to add a close button, rendered with `Offcanvas:Close`.
     dismissible = true,
 %}
@@ -35,7 +38,7 @@
     {%- block content -%}
         {## The title: `Offcanvas:Title` with the `title` prop, when set. -#}
         {% block title %}
-            {%- if title is not null -%}<twig:Tabler:Offcanvas:Title>{{ title }}</twig:Tabler:Offcanvas:Title>{%- endif -%}
+            {%- if title is not null -%}<twig:Tabler:Offcanvas:Title {{ ...(titleTag != 'h5' ? {tag: titleTag} : {}) }}>{{ title }}</twig:Tabler:Offcanvas:Title>{%- endif -%}
         {% endblock %}
         {## The close button: `Offcanvas:Close`, when `dismissible`. -#}
         {% block close %}

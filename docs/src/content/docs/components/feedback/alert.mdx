@@ -3,6 +3,7 @@ title: Alert
 description: Contextual feedback messages, with a title, a description, an icon and a close button.
 ---
 
+import Since from '@silarhi/docs-kit/components/Since.astro'
 import Example from '../../../../components/Example.astro'
 
 Contextual feedback messages: the result of an action, a warning, an error.
@@ -46,17 +47,25 @@ Each prop has a matching block. Override one, and the others keep rendering from
 
 <Example name="alert/block" />
 
+## Heading level
+
+<Since version="0.18" />
+
+The title is an `<h4>`. Set `titleTag` to another level, `h1` to `h6`, to fit the outline of the page, or to `div`
+when the title is not a heading; the `alert-heading` class keeps the look. Composed, give the element to `Alert:Title` with `tag`.
+
 ## Props
 
-| Prop          | Type    | Default  | Description                                                                   |
-| ------------- | ------- | -------- | ----------------------------------------------------------------------------- |
-| `variant`     | string  | `'info'` | `primary` `secondary` `success` `danger` `warning` `info`                     |
-| `important`   | bool    | `false`  | Filled background (`alert-important`)                                         |
-| `minor`       | bool    | `false`  | Plain border, no tinted background (`alert-minor`)                            |
-| `icon`        | string? | `null`   | Tabler icon or UX Icons name, rendered with `Tabler:Icon` inside `Alert:Icon` |
-| `title`       | string? | `null`   | Rendered with `Alert:Title`                                                   |
-| `description` | string? | `null`   | Rendered with `Alert:Description`                                             |
-| `dismissible` | bool    | `false`  | Adds a close button (`Alert:Dismiss`)                                         |
+| Prop          | Type    | Default  | Description                                                                                          |
+| ------------- | ------- | -------- | ---------------------------------------------------------------------------------------------------- |
+| `variant`     | string  | `'info'` | `primary` `secondary` `success` `danger` `warning` `info`                                            |
+| `important`   | bool    | `false`  | Filled background (`alert-important`)                                                                |
+| `minor`       | bool    | `false`  | Plain border, no tinted background (`alert-minor`)                                                   |
+| `icon`        | string? | `null`   | Tabler icon or UX Icons name, rendered with `Tabler:Icon` inside `Alert:Icon`                        |
+| `title`       | string? | `null`   | Rendered with `Alert:Title`                                                                          |
+| `titleTag`    | string  | `'h4'`   | <Since version="0.18" /> `h1` to `h6` or `div`: the element of the title, the `tag` of `Alert:Title` |
+| `description` | string? | `null`   | Rendered with `Alert:Description`                                                                    |
+| `dismissible` | bool    | `false`  | Adds a close button (`Alert:Dismiss`)                                                                |
 
 Other attributes go to the root `<div role="alert">`.
 
@@ -65,7 +74,7 @@ Other attributes go to the root `<div role="alert">`.
 | Component           | Renders                                                                                                                                          |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `Alert:Icon`        | `<div class="alert-icon">`: put any icon inside (Tabler Icons, SVG, ux-icons)                                                                    |
-| `Alert:Title`       | `<h4 class="alert-heading">`                                                                                                                     |
+| `Alert:Title`       | `<h4 class="alert-heading">`, or the `tag` element (<Since version="0.18" />)                                                                    |
 | `Alert:Description` | `<div class="alert-description">`                                                                                                                |
 | `Alert:Link`        | `<a class="alert-link">`: a link in the alert color; `href` defaults to `#`                                                                      |
 | `Alert:Action`      | `<a class="alert-action">`: a link on its own line; `href` defaults to `#`                                                                       |

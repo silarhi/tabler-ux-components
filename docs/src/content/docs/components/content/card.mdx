@@ -179,6 +179,13 @@ Override one, and the others keep rendering from their props:
 Passing children replaces the `content` block, and so the three blocks. The status border is rendered before
 `content`, so it is kept. See [Composition](/getting-started/composition/) for how blocks work.
 
+## Heading level
+
+<Since version="0.18" />
+
+The title is an `<h3>`. Set `titleTag` to another level, `h1` to `h6`, to fit the outline of the page, or to `div`
+when the title is not a heading; the `card-title` class keeps the look. Composed, give the element to `Card:Title` with `tag`.
+
 ## Props
 
 | Prop                | Type          | Default | Description                                                                                                                         |
@@ -198,6 +205,7 @@ Passing children replaces the `content` block, and so the three blocks. The stat
 | `rotate`            | string?       | `null`  | `start` `end` `left` `right`: tilts the card (`card-rotate-*`)                                                                      |
 | `link`              | bool\|string  | `false` | Hover effect for a link card: `true` (`card-link`), `pop` (`card-link-pop`) or `rotate` (`card-link-rotate`)                        |
 | `title`             | string?       | `null`  | Rendered with `Card:Header` and `Card:Title`                                                                                        |
+| `titleTag`          | string        | `'h3'`  | <Since version="0.18" /> `h1` to `h6` or `div`: the element of the title, the `tag` of `Card:Title`                                 |
 | `subtitle`          | string?       | `null`  | Rendered with `Card:Header` and `Card:Subtitle`, under the title                                                                    |
 | `text`              | string?       | `null`  | Rendered with `Card:Body`                                                                                                           |
 | `footer`            | string?       | `null`  | Rendered with `Card:Footer`                                                                                                         |
@@ -212,7 +220,7 @@ Other attributes go to the root `<div class="card">` (or the `tag` element, or `
 | Component         | Renders                                                                            |
 | ----------------- | ---------------------------------------------------------------------------------- |
 | `Card:Header`     | `<div class="card-header">` (or `<header>`, `<summary>` with `tag`)                |
-| `Card:Title`      | `<h3 class="card-title">`                                                          |
+| `Card:Title`      | `<h3 class="card-title">`, or the `tag` element (<Since version="0.18" />)         |
 | `Card:Subtitle`   | `<div class="card-subtitle">`: small muted text under the title                    |
 | `Card:Actions`    | `<div class="card-actions">`: buttons or links at the end of the header            |
 | `Card:Body`       | `<div class="card-body">`                                                          |
@@ -233,6 +241,7 @@ Other attributes go to the root `<div class="card">` (or the `tag` element, or `
 | Prop       | Type    | Default | Description                                                                                                        |
 | ---------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
 | `title`    | string? | `null`  | Rendered with `Card:Title`                                                                                         |
+| `titleTag` | string  | `'h3'`  | <Since version="0.18" /> `h1` to `h6` or `div`: the element of the title, the `tag` of `Card:Title`                |
 | `subtitle` | string? | `null`  | Rendered with `Card:Subtitle`; the title and the subtitle are then wrapped in a `<div>`                            |
 | `tag`      | string  | `'div'` | <Since version="0.13" /> `div` `header` `summary`: the element, `summary` for the toggle of a `tag="details"` card |
 

@@ -20,6 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `<li>`, and `tag="ol"` an ordered list. Composed, `Nav:Item` leaves its `<li>` out with `listItem="{{ false }}"`.
 - `Table:Sort` takes an `href` prop, which renders a link instead of a button, for a header that reloads the page
   sorted.
+- `Alert:Title`, `Card:Title`, `Modal:Title`, `Offcanvas:Title` and `Timeline:Event:Title` take a `tag` prop, the
+  element of the title (`h1` to `h6`, or `div`; their heading level so far by default), and `Alert`, `Card`,
+  `Card:Header`, `Modal`, `Modal:Header`, `Offcanvas`, `Offcanvas:Header` and `Timeline:Event` forward it as
+  `titleTag`: `<twig:Tabler:Modal title="Edit" titleTag="h1">` makes the title of a modal page its `<h1>`.
 
 ### Changed
 
