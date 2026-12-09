@@ -1,0 +1,13 @@
+{# templates/invoice/index.html.twig #}
+<twig:Tabler:Table>
+    <thead>
+        <tr>
+            <th aria-sort="ascending"><twig:Tabler:Table:Sort href="/invoices?sort=number&direction=desc" direction="asc">Invoice</twig:Tabler:Table:Sort></th>
+            <th><twig:Tabler:Table:Sort href="/invoices?sort=customer&direction=asc">Customer</twig:Tabler:Table:Sort></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>INV-0142</td><td>Acme Corp</td></tr>
+        <tr><td>INV-0143</td><td>Globex</td></tr>
+    </tbody>
+</twig:Tabler:Table>

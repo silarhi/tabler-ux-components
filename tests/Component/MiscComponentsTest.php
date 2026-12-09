@@ -122,6 +122,10 @@ final class MiscComponentsTest extends ComponentTestCase
             $this->renderComponent('<twig:Tabler:Table:Sort field="name" direction="asc">Name</twig:Tabler:Table:Sort>'),
         );
         self::assertHtmlSame(
+            '<a href="?sort=name&amp;direction=desc" class="table-sort asc" data-turbo-action="replace">Name</a>',
+            $this->renderComponent('<twig:Tabler:Table:Sort href="?sort=name&direction=desc" direction="asc" data-turbo-action="replace">Name</twig:Tabler:Table:Sort>'),
+        );
+        self::assertHtmlSame(
             '<input type="checkbox" class="form-check-input table-selectable-check" aria-label="Select all rows">',
             $this->renderComponent('<twig:Tabler:Table:Check aria-label="Select all rows" />'),
         );

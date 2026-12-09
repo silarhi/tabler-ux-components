@@ -3,6 +3,7 @@ title: Table
 description: A styled table, wrapped for horizontal scrolling on small screens.
 ---
 
+import Since from '@silarhi/docs-kit/components/Since.astro'
 import Example from '../../../../components/Example.astro'
 
 A styled `<table>`. Write the `<thead>` and `<tbody>` yourself; the component sets the classes and the scroll wrapper.
@@ -55,6 +56,14 @@ your own JavaScript:
 
 <Example name="table/selectable" />
 
+<Since version="0.18" />
+
+With `href`, `Table:Sort` renders a link instead of a button: the page reloads sorted, with no JavaScript. Point it at
+the URL sorting by the column in the other direction, and tell screen readers the current sort with `aria-sort` on
+the `<th>`:
+
+<Example name="table/sort-links" />
+
 ## In a card
 
 `card` runs the table edge to edge in a card, aligned with the card padding and without a bottom margin
@@ -91,12 +100,13 @@ Other attributes go to the `<table>`.
 
 `Table:Sort`:
 
-| Prop        | Type    | Default | Description                                    |
-| ----------- | ------- | ------- | ---------------------------------------------- |
-| `field`     | string? | `null`  | Sort key, rendered as `data-sort`              |
-| `direction` | string? | `null`  | `asc` `desc`: marks the current sort direction |
+| Prop        | Type    | Default | Description                                                                                                        |
+| ----------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
+| `field`     | string? | `null`  | Sort key, rendered as `data-sort`                                                                                  |
+| `direction` | string? | `null`  | `asc` `desc`: marks the current sort direction                                                                     |
+| `href`      | string? | `null`  | <Since version="0.18" /> Renders an `<a href>` instead of the `<button>`: the URL of the page sorted by the column |
 
-Other attributes go to the `<button class="table-sort">`.
+Other attributes go to the `<button class="table-sort">` (or the `<a>`).
 
 `Table:Cell`:
 
@@ -112,7 +122,7 @@ Other attributes go to the `<td>`. `Table:Check` has no props: its attributes (`
 
 | Component     | Renders                                                                                   |
 | ------------- | ----------------------------------------------------------------------------------------- |
-| `Table:Sort`  | `<button type="button" class="table-sort">`: a sortable header                            |
+| `Table:Sort`  | `<button type="button" class="table-sort">` (or `<a href>`): a sortable header            |
 | `Table:Check` | `<input type="checkbox" class="form-check-input table-selectable-check">`: a row checkbox |
 | `Table:Cell`  | `<td>`: a cell with a mobile label or a truncated content                                 |
 

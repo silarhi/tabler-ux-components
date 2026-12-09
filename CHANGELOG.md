@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the `data-bs-*` one the tooltip sets instead of rendering twice.
 - `Nav` takes a `tag` prop, `ul` by default: `tag="nav"` renders a `<nav>` of plain links, its `items` without their
   `<li>`, and `tag="ol"` an ordered list. Composed, `Nav:Item` leaves its `<li>` out with `listItem="{{ false }}"`.
+- `Table:Sort` takes an `href` prop, which renders a link instead of a button, for a header that reloads the page
+  sorted.
 
 ### Changed
 
