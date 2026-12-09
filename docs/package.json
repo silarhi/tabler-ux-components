@@ -15,5 +15,5 @@
         "prettier": "^3.10.2",
         "sass": "^1.108.2"
     },
-    "packageManager": "pnpm@12.26.0"
+    "packageManager": "pnpm@12.27.0"
 }
