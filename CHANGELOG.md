@@ -7,7 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.17.0] - Unreleased
 
+### Added
+
+- The texts the components write themselves are translatable: the `aria-label` of the close buttons (`Alert:Dismiss`,
+  `Banner:Dismiss`, `Modal:Close`, `Offcanvas:Close`, `Toast:Close`, `Tag:Close`, `Dropzone:Item`), of the
+  `Navbar:Toggler`, `NumberInput`, `CodeBlock:Copy`, `Carousel:Indicator`, `StarRating` and `Breadcrumb`, the labels
+  of `Clipboard`, `Chat:Typing`, `Carousel:Control`, `Trending` and `ProgressSteps`, the search field and the empty
+  message of `Combobox` and the title of `Dropzone`. They go through the `trans` filter, in the `TablerUxComponents`
+  domain, when the application has one, and stay in English otherwise (a plain Twig environment). The bundle ships
+  English and French catalogues (`translations/TablerUxComponents.{en,fr}.php`), which Symfony loads with
+  `symfony/translation`. A prop or an attribute you pass wins and is not translated. See
+  [Translation](https://tabler-ux-components.silarhi.dev/getting-started/translation/).
+
+### Changed
+
+- The props holding one of these texts default to `null`, which renders the translated text: `label` and `feedback` of
+  `Clipboard`, `copyLabel` of `CodeBlock`, `label` of `CodeBlock:Copy`, `searchPlaceholder` and `noResults` of
+  `Combobox`, `placeholder` and `label` of `Combobox:Search`, `title` of `Dropzone`, `removeLabel` of `Dropzone:Item`,
+  `decrementLabel` and `incrementLabel` of `NumberInput`, and `label` of `Chat:Typing`.
+
 ### Fixed
+
+- An `aria-label` passed to `Navbar:Toggler` or `Carousel:Indicator` replaces the default one instead of rendering a
+  second `aria-label` attribute.
 
 - **BC break:** the components print their attributes with single spaces and no space before `>`: `<div class="…">`
   instead of `<div  class="…">`, and `<span class="…">` instead of `<span class="…" >`. Browsers never saw the

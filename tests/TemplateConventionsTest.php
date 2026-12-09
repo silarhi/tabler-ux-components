@@ -37,6 +37,12 @@ use function strlen;
  * A printed attributes bag starts with a space, so it is written right after
  * the tag name or the previous attribute: `<div{{ attributes }}>` renders
  * `<div class="…">`, not `<div  class="…">` nor `<span class="…" >`.
+ *
+ * The built-in texts go through the `trans` filter, in the TablerUxComponents
+ * domain, only when the application has one: `{% guard filter trans %}`, with
+ * the English text in its `{% else %}`, since a plain Twig environment without
+ * that filter would not compile the template. The bundle's catalogues
+ * (translations/) hold every one of these texts.
  */
 final class TemplateConventionsTest extends TestCase
 {
@@ -88,6 +94,61 @@ final class TemplateConventionsTest extends TestCase
             $code,
             'Print the attributes right after the previous one, `<div{{ attributes }}>`: they start with a space.',
         );
+    }
+
+    #[DataProvider('templateProvider')]
+    public function testTemplateGuardsItsTranslations(string $path): void
+    {
+        $code = $this->code($path);
+        preg_match_all('/\{%-?\s*guard\s+filter\s+trans\s*-?%\}(.*?)\{%-?\s*else\s*-?%\}(.*?)\{%-?\s*endguard\s*-?%\}/s', $code, $guards, \PREG_SET_ORDER);
+
+        foreach ($guards as [, $translated, $english]) {
+            self::assertSame(
+                preg_replace('/\s+/', ' ', trim($english)),
+                preg_replace(['/\|trans\(\{\}, \'TablerUxComponents\'\)/', '/\|trans\((\{.*?\}), \'TablerUxComponents\'\)/', '/\s+/'], ['', '|replace($1)', ' '], trim($translated)),
+                'Translate in the TablerUxComponents domain, |trans({…}, \'TablerUxComponents\'), and set the same English texts in the {% else %}, with |replace({…}) for the parameters.',
+            );
+        }
+
+        $unguarded = preg_replace('/\{%-?\s*guard\s+filter\s+trans\s*-?%\}.*?\{%-?\s*else\s*-?%\}/s', '', $code) ?? '';
+        self::assertDoesNotMatchRegularExpression('/\|\s*trans\b/', $unguarded, 'Use the trans filter in a {% guard filter trans %}…{% else %}…{% endguard %}: plain Twig has none.');
+    }
+
+    public function testCataloguesHoldTheMessagesOfTheTemplates(): void
+    {
+        $messages = [];
+        foreach (self::templateProvider() as [$path]) {
+            preg_match_all('/\'([^\']+)\'\|trans\(/', $this->code($path), $matches);
+            $messages = [...$messages, ...$matches[1]];
+        }
+
+        $messages = array_values(array_unique($messages));
+        sort($messages);
+
+        foreach (['en', 'fr'] as $locale) {
+            /** @var array<string, string> $catalogue */
+            $catalogue = require __DIR__ . '/../translations/TablerUxComponents.' . $locale . '.php';
+            $keys = array_map(strval(...), array_keys($catalogue));
+            sort($keys);
+            self::assertSame($messages, $keys, sprintf('translations/TablerUxComponents.%s.php holds the messages the templates translate, and only them.', $locale));
+
+            foreach ($catalogue as $key => $message) {
+                preg_match_all('/%\w+%/', $key, $expected);
+                preg_match_all('/%\w+%/', $message, $actual);
+                self::assertEqualsCanonicalizing($expected[0], $actual[0], sprintf('The %s message of "%s" keeps its placeholders.', $locale, $key));
+                if ('en' === $locale) {
+                    self::assertSame($key, $message, 'The keys are the English texts.');
+                }
+            }
+        }
+    }
+
+    /**
+     * The template without its comments.
+     */
+    private function code(string $path): string
+    {
+        return preg_replace('/\{#.*?#\}/s', '', (string) file_get_contents($path)) ?? '';
     }
 
     #[DataProvider('templateProvider')]

@@ -9,18 +9,24 @@
 
     Props:
       action    — decrement | increment
-      label     — the accessible name (aria-label); defaults to "Decrease" / "Increase"
+      label     — the accessible name (aria-label); defaults to "Decrease" / "Increase", translated
       disabled  — render the button disabled (tabler.js then updates it with the field and the bounds)
 #}
 {% apply trim %}
 {% props
     ## 'decrement'|'increment' What the button does.
     action,
-    ## string|null The accessible name (`aria-label`); defaults to `Decrease` or `Increase`.
+    ## string|null The accessible name (`aria-label`); defaults to the translated `Decrease` or `Increase`.
     label = null,
     ## bool Whether the button is disabled.
     disabled = false,
 %}
 
-<button type="button" class="{{ html_cva(base: 'btn btn-icon').apply({}, attributes.render('class')) }}" data-bs-number-input-action="{{ action }}" aria-label="{{ label ?? (action == 'increment' ? 'Increase' : 'Decrease') }}"{% if disabled %} disabled{% endif %}{{ attributes.without('class', 'type') }}>{## The icon; empty, Tabler's CSS draws a minus or a plus. #}{%- block content %}{% endblock -%}</button>
+{% guard filter trans %}
+    {% set default_label = action == 'increment' ? 'Increase'|trans({}, 'TablerUxComponents') : 'Decrease'|trans({}, 'TablerUxComponents') %}
+{% else %}
+    {% set default_label = action == 'increment' ? 'Increase' : 'Decrease' %}
+{% endguard %}
+
+<button type="button" class="{{ html_cva(base: 'btn btn-icon').apply({}, attributes.render('class')) }}" data-bs-number-input-action="{{ action }}" aria-label="{{ label ?? default_label }}"{% if disabled %} disabled{% endif %}{{ attributes.without('class', 'type') }}>{## The icon; empty, Tabler's CSS draws a minus or a plus. #}{%- block content %}{% endblock -%}</button>
 {% endapply ~%}

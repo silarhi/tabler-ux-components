@@ -7,15 +7,16 @@ sidebar:
 
 ## Requirements
 
-| Dependency                                                                                   | Version         |
-| -------------------------------------------------------------------------------------------- | --------------- |
-| PHP                                                                                          | 8.2+            |
-| Symfony (`framework-bundle`, `twig-bundle`), for the bundle                                  | 6.4 / 7.x / 8.x |
-| [Symfony UX Twig Component](https://symfony.com/bundles/ux-twig-component)                   | 2.21+ / 3.x     |
-| Twig (`twig/twig`)                                                                           | 3.15+ / 4.x     |
-| Twig extensions (`twig/html-extra`)                                                          | 3.12+ / 4.x     |
-| [Symfony UX Icons](https://symfony.com/bundles/ux-icons), optional                           | 2.17+ / 3.x     |
-| Symfony Form (`symfony/form`), optional, for the [form themes](/getting-started/form-theme/) | 6.4 / 7.x / 8.x |
+| Dependency                                                                                                       | Version         |
+| ---------------------------------------------------------------------------------------------------------------- | --------------- |
+| PHP                                                                                                              | 8.2+            |
+| Symfony (`framework-bundle`, `twig-bundle`), for the bundle                                                      | 6.4 / 7.x / 8.x |
+| [Symfony UX Twig Component](https://symfony.com/bundles/ux-twig-component)                                       | 2.21+ / 3.x     |
+| Twig (`twig/twig`)                                                                                               | 3.15+ / 4.x     |
+| Twig extensions (`twig/html-extra`)                                                                              | 3.12+ / 4.x     |
+| [Symfony UX Icons](https://symfony.com/bundles/ux-icons), optional                                               | 2.17+ / 3.x     |
+| Symfony Form (`symfony/form`), optional, for the [form themes](/getting-started/form-theme/)                     | 6.4 / 7.x / 8.x |
+| Symfony Translation (`symfony/translation`), optional, for the [translated texts](/getting-started/translation/) | 6.4 / 7.x / 8.x |
 
 The bundle registers `html_cva()` (`twig/html-extra`) unless `twig/extra-bundle` already does. An application without
 a Symfony kernel can render the components in a plain Twig environment from UX Twig Component 3.2 (PHP 8.4+): see
