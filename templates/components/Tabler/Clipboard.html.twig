@@ -33,7 +33,7 @@
     feedback = 'Copied',
 %}
 
-<button type="button" {{ attributes.defaults({class: 'btn'}).without('type') }} data-bs-toggle="clipboard"
+<button type="button"{{ attributes.defaults({class: 'btn'}).without('type') }} data-bs-toggle="clipboard"
     {%- if target is not null %} data-bs-target="{{ target }}"{% endif %}
     {%- if text is not null %} data-bs-text="{{ text }}"{% endif %}
     {%- if delay is not null %} data-bs-delay="{{ delay }}"{% endif %}>{## The button content: `label` and `feedback`; replace it to compose freely. -#}

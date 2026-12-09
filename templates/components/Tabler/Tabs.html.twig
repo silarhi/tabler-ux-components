@@ -69,7 +69,7 @@
     })]) %}
 {% endfor %}
 
-<ul class="{{ tabs.apply({look: pills ? 'pills' : (underline ? 'underline' : 'tabs'), bordered: bordered, fill: fill, card: card}, attributes.render('class')) }}"{% if id is not null %} id="{{ id }}"{% endif %} data-bs-toggle="tabs" role="tablist" {{ attributes.without('class') }}>
+<ul class="{{ tabs.apply({look: pills ? 'pills' : (underline ? 'underline' : 'tabs'), bordered: bordered, fill: fill, card: card}, attributes.render('class')) }}"{% if id is not null %} id="{{ id }}"{% endif %} data-bs-toggle="tabs" role="tablist"{{ attributes.without('class') }}>
     {## The tabs: a `Tabs:Item` for each entry of `items`. -#}
     {% block content %}
         {%- for tab in tab_items -%}

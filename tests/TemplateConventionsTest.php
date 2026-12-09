@@ -33,6 +33,10 @@ use function strlen;
  * Every template also trims its output, so a component used in running text
  * (`Click <twig:Tabler:Badge>New</twig:Tabler:Badge>.`) adds no space before
  * it, then ends with one line break (see testTemplateTrimsItsOutput()).
+ *
+ * A printed attributes bag starts with a space, so it is written right after
+ * the tag name or the previous attribute: `<div{{ attributes }}>` renders
+ * `<div class="…">`, not `<div  class="…">` nor `<span class="…" >`.
  */
 final class TemplateConventionsTest extends TestCase
 {
@@ -72,6 +76,18 @@ final class TemplateConventionsTest extends TestCase
         foreach (self::FORBIDDEN as $pattern => $what) {
             self::assertDoesNotMatchRegularExpression($pattern, $code, sprintf('Use a block or a sub-component instead of %s.', $what));
         }
+    }
+
+    #[DataProvider('templateProvider')]
+    public function testTemplateDoesNotSpaceOutItsAttributes(string $path): void
+    {
+        $code = preg_replace('/\{#.*?#\}/s', '', (string) file_get_contents($path)) ?? '';
+
+        self::assertDoesNotMatchRegularExpression(
+            '/(?:"|%\}|\}\}|<[\w-]+)\s+\{\{-?(?!\s*\.\.\.)[^}]*\b(?:attributes|\w+Attributes|\w+_attributes)\b(?![^}]*\.render\()/',
+            $code,
+            'Print the attributes right after the previous one, `<div{{ attributes }}>`: they start with a space.',
+        );
     }
 
     #[DataProvider('templateProvider')]

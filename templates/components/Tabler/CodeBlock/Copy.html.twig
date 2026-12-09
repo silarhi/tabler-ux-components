@@ -29,7 +29,7 @@
     label = 'Copy code',
 %}
 
-<button type="button" {{ attributes.defaults({class: 'code-block-copy', 'aria-label': label}).without('type') }} data-bs-toggle="clipboard"
+<button type="button"{{ attributes.defaults({class: 'code-block-copy', 'aria-label': label}).without('type') }} data-bs-toggle="clipboard"
     {%- if target is not null %} data-bs-target="{{ target }}"{% endif %}
     {%- if text is not null %} data-bs-text="{{ text }}"{% endif %}>
     {## The copy and check icons, shown before and after a copy. -#}

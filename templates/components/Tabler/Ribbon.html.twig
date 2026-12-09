@@ -45,5 +45,5 @@
     },
 ) %}
 
-<div class="{{ ribbon.apply({variant: variant ?? '', position: position, bookmark: bookmark}, attributes.render('class')) }}" {{ attributes.without('class') }}>{## The ribbon content: a short label or an icon. #}{%- block content %}{% endblock -%}</div>
+<div class="{{ ribbon.apply({variant: variant ?? '', position: position, bookmark: bookmark}, attributes.render('class')) }}"{{ attributes.without('class') }}>{## The ribbon content: a short label or an icon. #}{%- block content %}{% endblock -%}</div>
 {% endapply ~%}

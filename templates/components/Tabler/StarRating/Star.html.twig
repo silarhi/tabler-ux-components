@@ -53,7 +53,7 @@
     },
 ) %}
 
-<span class="{{ star.apply({variant: active ? (variant ?? '') : ''}, attributes.render('class')) }}" {{ attributes.without('class') }}>{## The `icon`, hidden from assistive technology. #}
+<span class="{{ star.apply({variant: active ? (variant ?? '') : ''}, attributes.render('class')) }}"{{ attributes.without('class') }}>{## The `icon`, hidden from assistive technology. #}
     {%- block content -%}<twig:Tabler:Icon name="{{ icon }}" filled="{{ filled }}" aria-hidden="true" />{%- endblock -%}
 </span>
 {% endapply ~%}

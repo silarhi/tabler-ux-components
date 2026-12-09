@@ -36,7 +36,7 @@
     messages = null,
 %}
 
-<div {{ attributes.defaults({class: 'chat'}) }}>{## The conversation: `Chat:Bubbles` with a `Chat:Message` per message, when `messages` is set. -#}
+<div{{ attributes.defaults({class: 'chat'}) }}>{## The conversation: `Chat:Bubbles` with a `Chat:Message` per message, when `messages` is set. -#}
     {%- block content -%}
         {%- if messages is not null -%}
             <twig:Tabler:Chat:Bubbles>

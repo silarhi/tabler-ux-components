@@ -62,7 +62,7 @@
     {%- if icon is not null or loader -%}<twig:Tabler:InputIcon:Addon icon="{{ icon }}" loader="{{ loader }}" />{%- endif -%}
 {% endblock %}{% endset %}
 
-<div class="{{ html_cva(base: 'input-icon').apply({}, attributes.render('class')) }}" {{ attributes.without('class') }}>
+<div class="{{ html_cva(base: 'input-icon').apply({}, attributes.render('class')) }}"{{ attributes.without('class') }}>
     {%- if position == 'start' %}{{ addon_html }}{% endif %}
     {## The input: a `<input class="form-control">` from the input props. -#}
     {% block content %}

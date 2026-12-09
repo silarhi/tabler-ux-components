@@ -49,7 +49,7 @@ final class DropzoneTest extends ComponentTestCase
     public function testDisabled(): void
     {
         self::assertStringContainsString(
-            '<input type="file" class="dropzone-input" name="file" disabled >',
+            '<input type="file" class="dropzone-input" name="file" disabled>',
             $this->renderComponent('<twig:Tabler:Dropzone name="file" disabled />'),
         );
     }
@@ -122,6 +122,6 @@ final class DropzoneTest extends ComponentTestCase
             </twig:Tabler:Dropzone>
             TWIG);
 
-        self::assertStringContainsString('<span  class="dropzone-title">Drop your <strong>CV</strong></span>', $html);
+        self::assertStringContainsString('<span class="dropzone-title">Drop your <strong>CV</strong></span>', $html);
     }
 }

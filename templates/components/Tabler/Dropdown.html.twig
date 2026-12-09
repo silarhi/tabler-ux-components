@@ -59,7 +59,7 @@
     },
 ) %}
 
-<div class="{{ dropdown.apply({direction: direction}, attributes.render('class')) }}" {{ attributes.without('class') }}>
+<div class="{{ dropdown.apply({direction: direction}, attributes.render('class')) }}"{{ attributes.without('class') }}>
     {## The toggle and the menu: the `toggle` and `menu` blocks; replace it to compose freely. -#}
     {% block content %}
         {## The toggle: `Dropdown:Toggle` with the `icon` and the `label`, when one of them is set. -#}

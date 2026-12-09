@@ -42,7 +42,7 @@
     },
 ) %}
 
-<div class="{{ indicators.apply({appearance: appearance, vertical: vertical}, attributes.render('class')) }}" {{ attributes.without('class') }}>{## The indicators: `count` generated `Carousel:Indicator`, when set. #}
+<div class="{{ indicators.apply({appearance: appearance, vertical: vertical}, attributes.render('class')) }}"{{ attributes.without('class') }}>{## The indicators: `count` generated `Carousel:Indicator`, when set. #}
     {%- block content -%}
         {%- if count is not null -%}
             {% for i in 0..(count - 1) %}

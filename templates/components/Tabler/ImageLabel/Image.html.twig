@@ -17,5 +17,5 @@
     alt = '',
 %}
 
-<img src="{{ src }}" alt="{{ alt }}" {{ attributes.without('src', 'alt') }}>
+<img src="{{ src }}" alt="{{ alt }}"{{ attributes.without('src', 'alt') }}>
 {% endapply ~%}

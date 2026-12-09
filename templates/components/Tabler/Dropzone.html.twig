@@ -96,7 +96,7 @@
     {%- if maxFiles is not null %} data-bs-max-files="{{ maxFiles }}"{% endif %}
     {%- if url is not null %} data-bs-url="{{ url }}"{% endif %}
     {%- if paramName is not null %} data-bs-param-name="{{ paramName }}"{% endif %}
-    {%- if not autoUpload %} data-bs-auto-upload="false"{% endif %} {{ attributes.without('class') }}>
+    {%- if not autoUpload %} data-bs-auto-upload="false"{% endif %}{{ attributes.without('class') }}>
     {## The whole dropzone content: `area` and `files`; replace it to compose freely. -#}
     {% block content %}
         {## The drop area: `Dropzone:Area` with `input`, `icon`, `title` and `hint`. -#}

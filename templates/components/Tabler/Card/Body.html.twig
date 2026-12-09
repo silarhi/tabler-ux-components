@@ -13,5 +13,5 @@
     scrollable = false,
 %}
 
-<div {{ attributes.defaults({class: scrollable ? 'card-body card-body-scrollable' : 'card-body'}) }}>{## The body content. #}{%- block content %}{% endblock -%}</div>
+<div{{ attributes.defaults({class: scrollable ? 'card-body card-body-scrollable' : 'card-body'}) }}>{## The body content. #}{%- block content %}{% endblock -%}</div>
 {% endapply ~%}

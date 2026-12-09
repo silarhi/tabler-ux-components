@@ -47,7 +47,7 @@
 {% set style = ['width: ' ~ value ~ '%', attributes.render('style')]|filter(v => v is not empty)|join('; ') %}
 
 {# the segment is the progressbar; its fill is decorative, without a role of its own (Bootstrap 5.3 markup) #}
-<div {{ attributes.defaults({class: 'progress'}).without('style') }} style="{{ style }}" role="progressbar" aria-valuenow="{{ value }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ label ?? (value ~ '% of total') }}">
+<div{{ attributes.defaults({class: 'progress'}).without('style') }} style="{{ style }}" role="progressbar" aria-valuenow="{{ value }}" aria-valuemin="0" aria-valuemax="100" aria-label="{{ label ?? (value ~ '% of total') }}">
     <div class="{{ bar.apply({variant: variant, striped: striped and not animated, animated: animated ? true : false}) }}"></div>
 </div>
 {% endapply ~%}

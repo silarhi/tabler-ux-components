@@ -50,7 +50,7 @@
     },
 ) %}
 
-<div class="{{ progress.apply({size: size, separated: separated}, attributes.render('class')) }}" {{ attributes.without('class') }}>
+<div class="{{ progress.apply({size: size, separated: separated}, attributes.render('class')) }}"{{ attributes.without('class') }}>
     {## The whole track content, the `bar`; replace it with `Progress:Bar` children to stack bars. -#}
     {% block content %}
         {## The single bar: a `Progress:Bar` from `value`, `variant`, `label`, `striped` and `animated`, or an indeterminate one. -#}

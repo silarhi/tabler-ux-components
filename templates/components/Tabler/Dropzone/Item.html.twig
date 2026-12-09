@@ -47,7 +47,7 @@
 
 {% set type = type ?? ('.' in name ? name|split('.')|last|lower : null) %}
 
-<div class="{{ item.apply({state: state ?? ''}, attributes.render('class')) }}" {{ attributes.without('class') }}>
+<div class="{{ item.apply({state: state ?? ''}, attributes.render('class')) }}"{{ attributes.without('class') }}>
     {## The row content: the file icon, the name, `meta`, the progress bar and the remove button; replace it to compose freely. -#}
     {% block content %}
         <twig:Tabler:FileIcon type="{{ type }}" size="sm" />

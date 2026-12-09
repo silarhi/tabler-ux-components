@@ -56,5 +56,5 @@
 {% set composed = stars != default_stars %}
 {% set labeled = 'aria-label' in attributes.all|keys %}
 
-<div {{ attributes.defaults({class: 'stars'}|merge(labeled or not composed ? {role: 'img'} : {})|merge(composed ? {} : {'aria-label': value ~ ' out of ' ~ max})) }}>{{ stars }}</div>
+<div{{ attributes.defaults({class: 'stars'}|merge(labeled or not composed ? {role: 'img'} : {})|merge(composed ? {} : {'aria-label': value ~ ' out of ' ~ max})) }}>{{ stars }}</div>
 {% endapply ~%}

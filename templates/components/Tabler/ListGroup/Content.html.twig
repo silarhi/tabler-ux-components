@@ -28,7 +28,7 @@
     tag = 'span',
 %}
 
-<{{ tag }} {{ attributes.defaults({class: 'list-group-item-content'}) }}>
+<{{ tag }}{{ attributes.defaults({class: 'list-group-item-content'}) }}>
     {## The content: `title` and `description`; replace it to compose freely. -#}
     {% block content %}
         {## The title: `ListGroup:Title` with the `title` prop, when set. -#}

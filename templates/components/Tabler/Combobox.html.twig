@@ -71,7 +71,7 @@
     container = null,
 %}
 
-<div {{ attributes }}>
+<div{{ attributes }}>
     {## The toggle button: `Combobox:Toggle` with the field props. -#}
     {% block toggle %}
         <twig:Tabler:Combobox:Toggle id="{{ id }}" name="{{ name }}" label="{{ label }}" placeholder="{{ placeholder }}" multiple="{{ multiple }}" searchNormalize="{{ searchNormalize }}" size="{{ size }}" disabled="{{ disabled }}" container="{{ container }}" />

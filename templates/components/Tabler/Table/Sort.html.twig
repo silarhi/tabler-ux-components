@@ -26,7 +26,7 @@
     },
 ) %}
 
-<button type="button" class="{{ sort.apply({direction: direction ?? ''}, attributes.render('class')) }}"{% if field is not null %} data-sort="{{ field }}"{% endif %} {{ attributes.without('class', 'type') }}>{## The header label. #}
+<button type="button" class="{{ sort.apply({direction: direction ?? ''}, attributes.render('class')) }}"{% if field is not null %} data-sort="{{ field }}"{% endif %}{{ attributes.without('class', 'type') }}>{## The header label. #}
     {%- block content %}{% endblock -%}
 </button>
 {% endapply ~%}

@@ -171,7 +171,7 @@
 }, attributes.render('class')) %}
 {% set element = href is not null ? 'a' : tag %}
 
-<{{ element }} class="{{ classes }}"{% if href is not null %} href="{{ href }}"{% endif %} {{ (tooltip is not null ? attributes.defaults({'data-bs-toggle': 'tooltip', title: tooltip}) : attributes).without('class', 'href') }}>
+<{{ element }} class="{{ classes }}"{% if href is not null %} href="{{ href }}"{% endif %}{{ (tooltip is not null ? attributes.defaults({'data-bs-toggle': 'tooltip', title: tooltip}) : attributes).without('class', 'href') }}>
     {%- if status is not null -%}
         <twig:Tabler:Card:Status variant="{{ status }}" position="{{ statusPosition }}" />
     {%- endif -%}

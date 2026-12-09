@@ -80,7 +80,7 @@
     {%- endif -%}
 {% endblock %}{% endset %}
 
-<footer class="{{ footer.apply({transparent: transparent}, attributes.render('class')) }}" {{ attributes.without('class') }}>
+<footer class="{{ footer.apply({transparent: transparent}, attributes.render('class')) }}"{{ attributes.without('class') }}>
     <div class="container-{{ container }}">
         {## The footer row: the `end` side then the `start` side (`flex-row-reverse`); replace it to compose freely. -#}
         {% block content %}

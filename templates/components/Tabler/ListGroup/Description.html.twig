@@ -15,5 +15,5 @@
     tag = 'span',
 %}
 
-<{{ tag }} {{ attributes.defaults({class: 'list-group-item-description'}) }}>{## The description. #}{%- block content %}{% endblock -%}</{{ tag }}>
+<{{ tag }}{{ attributes.defaults({class: 'list-group-item-description'}) }}>{## The description. #}{%- block content %}{% endblock -%}</{{ tag }}>
 {% endapply ~%}

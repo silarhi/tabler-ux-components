@@ -19,7 +19,7 @@
     loader = false,
 %}
 
-<span {{ attributes.defaults({class: 'input-icon-addon'}) }}>{## The icon: a `Tabler:Spinner` when `loader` is set, else a `Tabler:Icon` named `icon`, when set. -#}
+<span{{ attributes.defaults({class: 'input-icon-addon'}) }}>{## The icon: a `Tabler:Spinner` when `loader` is set, else a `Tabler:Icon` named `icon`, when set. -#}
     {%- block content -%}
         {%- if loader -%}
             <twig:Tabler:Spinner size="sm" variant="secondary" />

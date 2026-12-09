@@ -52,7 +52,7 @@
     },
 ) %}
 
-<span class="{{ trending.apply({trend: trend}, attributes.render('class')) }}" {{ attributes.without('class') }}>{## The whole indicator: `label`, `value` and `icon`; replace it to compose freely. -#}
+<span class="{{ trending.apply({trend: trend}, attributes.render('class')) }}"{{ attributes.without('class') }}>{## The whole indicator: `label`, `value` and `icon`; replace it to compose freely. -#}
     {%- block content -%}
         {## The visually hidden prefix, from `label` or the direction. -#}
         {%- block label -%}

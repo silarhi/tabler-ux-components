@@ -66,7 +66,7 @@
 ) %}
 
 {% if overflow %}<div class="nav-overflow" data-bs-toggle="nav-overflow">{% endif %}
-<ul class="{{ nav.apply({variant: variant, vertical: vertical, fill: fill, justified: justified}, attributes.render('class')) }}" {{ attributes.without('class') }}>
+<ul class="{{ nav.apply({variant: variant, vertical: vertical, fill: fill, justified: justified}, attributes.render('class')) }}"{{ attributes.without('class') }}>
     {## The nav items: a `Nav:Item` for each entry of `items`. -#}
     {% block content %}
         {%- for entry in items ?? [] -%}

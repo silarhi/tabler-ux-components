@@ -46,5 +46,5 @@
     {%- if step is not null %} step="{{ step }}"{% endif %}
     {%- if label is not null %} aria-label="{{ label }}"{% endif %}
     {%- if disabled %} disabled{% endif %}
-    {%- if readonly %} readonly{% endif %} {{ attributes.without('class', 'type') }}>
+    {%- if readonly %} readonly{% endif %}{{ attributes.without('class', 'type') }}>
 {% endapply ~%}

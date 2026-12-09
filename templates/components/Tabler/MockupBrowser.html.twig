@@ -54,7 +54,7 @@
     },
 ) %}
 
-<div class="{{ browser.apply({size: size ?? ''}, attributes.render('class')) }}" {{ attributes.without('class') }}>
+<div class="{{ browser.apply({size: size ?? ''}, attributes.render('class')) }}"{{ attributes.without('class') }}>
     {## The frame parts: `toolbar` and `body`; replace it to compose freely. -#}
     {% block content %}
         {## The toolbar: `MockupBrowser:Toolbar` with the `url` and `icon` props. -#}

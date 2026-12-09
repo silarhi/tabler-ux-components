@@ -85,5 +85,5 @@
     {%- if countryLabel is not null %} data-bs-country-label="{{ countryLabel }}"{% endif %}
     {%- if searchPlaceholder is not null %} data-bs-search-placeholder="{{ searchPlaceholder }}"{% endif %}
     {%- if container is not null %} data-bs-container="{{ container }}"{% endif %}
-    {%- if disabled %} disabled{% endif %} {{ attributes.without('class', 'type') }}>
+    {%- if disabled %} disabled{% endif %}{{ attributes.without('class', 'type') }}>
 {% endapply ~%}

@@ -55,13 +55,13 @@
     {%- if label is not null and not iconOnly %}{{ label }}{% endif -%}
 {% endblock %}{% endset %}
 
-<label class="{{ html_cva(base: 'form-selectgroup-item').apply({}, attributes.render('class')) }}" {{ attributes.without('class') }}>
+<label class="{{ html_cva(base: 'form-selectgroup-item').apply({}, attributes.render('class')) }}"{{ attributes.without('class') }}>
     <input type="{{ type }}"
         {%- if name is not null %} name="{{ name }}"{% endif %}
         {%- if value is not null %} value="{{ value }}"{% endif %} class="form-selectgroup-input"
         {%- if checked %} checked{% endif %}
         {%- if disabled %} disabled{% endif %}
-        {%- if iconOnly and label is not null %} aria-label="{{ label }}"{% endif %} {{ attributes.nested('input').without('class', 'type', 'name', 'value') }}>
+        {%- if iconOnly and label is not null %} aria-label="{{ label }}"{% endif %}{{ attributes.nested('input').without('class', 'type', 'name', 'value') }}>
     <twig:Tabler:Selectgroup:Label check="{{ check }}">{{ content_html }}</twig:Tabler:Selectgroup:Label>
 </label>
 {% endapply ~%}

@@ -61,7 +61,7 @@
     {%- if text is not null -%}<twig:Tabler:Accordion:Body>{{ text }}</twig:Tabler:Accordion:Body>{%- endif -%}
 {% endblock %}{% endset %}
 
-<div {{ attributes.defaults({class: 'accordion-item'}) }}>{## The whole item: `header`, then `Accordion:Collapse` holding `body`; replace it to compose freely. #}
+<div{{ attributes.defaults({class: 'accordion-item'}) }}>{## The whole item: `header`, then `Accordion:Collapse` holding `body`; replace it to compose freely. #}
     {%- block content -%}
         {## The header: `Accordion:Header` with an `Accordion:Button` holding `title`. -#}
         {% block header %}

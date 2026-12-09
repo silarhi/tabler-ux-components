@@ -22,7 +22,7 @@
 %}
 
 {% if collapse %}<div class="collapse navbar-collapse"{% if id is not null %} id="{{ id }}"{% endif %}>{% endif %}
-<ul {{ attributes.defaults({class: 'navbar-nav'}).without('id') }}>{## The nav entries: `Navbar:Item` and `Navbar:SectionTitle`. #}{% block content %}{% endblock %}</ul>{## Trailing entries after the list, inside the collapse panel: put a `Navbar:Side` in it. #}
+<ul{{ attributes.defaults({class: 'navbar-nav'}).without('id') }}>{## The nav entries: `Navbar:Item` and `Navbar:SectionTitle`. #}{% block content %}{% endblock %}</ul>{## Trailing entries after the list, inside the collapse panel: put a `Navbar:Side` in it. #}
 {%- block side %}{% endblock -%}
 {% if collapse %}</div>{% endif %}
 {% endapply ~%}

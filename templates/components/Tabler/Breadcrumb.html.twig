@@ -44,7 +44,7 @@
 {# Until an entry sets `active`, the last crumb is the current page #}
 {% set explicit_active = (items ?? [])|filter(crumb => crumb.active is defined)|length > 0 %}
 <nav aria-label="breadcrumbs">
-    <ol class="{{ breadcrumb.apply({separator: separator, muted: muted}, attributes.render('class')) }}" {{ attributes.without('class') }}>
+    <ol class="{{ breadcrumb.apply({separator: separator, muted: muted}, attributes.render('class')) }}"{{ attributes.without('class') }}>
         {## The crumbs: a `Breadcrumb:Item` for each entry of `items`. -#}
         {% block content %}
             {%- for crumb in items ?? [] -%}

@@ -67,7 +67,7 @@
 ) %}
 
 {% set tag = vertical ? 'aside' : 'header' %}
-<{{ tag }} class="{{ navbar.apply({expand: expand, dark: dark, vertical: vertical, folded: folded, floating: floating}, attributes.render('class')) }}" {{ attributes.without('class') }}>
+<{{ tag }} class="{{ navbar.apply({expand: expand, dark: dark, vertical: vertical, folded: folded, floating: floating}, attributes.render('class')) }}"{{ attributes.without('class') }}>
     <div class="container-{{ container ?? (vertical ? 'fluid' : 'xl') }}">
         {## The navbar content, inside the container: `Navbar:Toggler`, `Navbar:Brand`, `Navbar:Nav` and the like. -#}
         {% block content %}{% endblock %}

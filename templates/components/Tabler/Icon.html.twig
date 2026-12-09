@@ -93,6 +93,6 @@
         {{ ...iconAttributes.without('class').all }}
     />
 {% else %}
-    <i class="{{ icon.apply({filled: filled, variant: variant ?? '', animation: animation ?? '', size: size ?? ''}, (filled ? 'ti-filled-' : 'ti-') ~ name, attributes.render('class')) }}" {{ iconAttributes.without('class') }}></i>
+    <i class="{{ icon.apply({filled: filled, variant: variant ?? '', animation: animation ?? '', size: size ?? ''}, (filled ? 'ti-filled-' : 'ti-') ~ name, attributes.render('class')) }}"{{ iconAttributes.without('class') }}></i>
 {% endif %}
 {% endapply ~%}

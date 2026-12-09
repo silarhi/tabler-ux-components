@@ -71,7 +71,7 @@
 
 {% set actions_html %}{## The page header actions, e.g. a `PageHeader:Actions`; empty by default. #}{% block actions %}{% endblock %}{% endset %}
 
-<div class="{{ page.apply({fluid: fluid, center: center}, attributes.render('class')) }}" {{ attributes.without('class') }}>
+<div class="{{ page.apply({fluid: fluid, center: center}, attributes.render('class')) }}"{{ attributes.without('class') }}>
     {## The navigation: a `Navbar`, or a vertical `Navbar` then a horizontal one; empty by default. -#}
     {% block navbar %}{% endblock %}
     {## The page wrapper with `header`, `body` and `footer`; replace it to compose freely. -#}

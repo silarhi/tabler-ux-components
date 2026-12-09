@@ -20,6 +20,12 @@ breaking change with **BC break:** and says what to change. Then check:
 - the Tabler version on the front-end: a component added for a newer Tabler release says "Requires Tabler 1.7+" or
   "Requires Tabler 1.8+" on its page, and the others keep working with Tabler 1.6+.
 
+## From 0.16 to 0.17
+
+The attributes of the components have single spaces and none before `>`: `<div class="card">` instead of
+`<div  class="card">`, and `<span class="badge" >` became `<span class="badge">`. Only the tests that compare the
+exact HTML of a component notice it.
+
 ## From 0.12 to 0.15
 
 No release from 0.13 to 0.15 breaks compatibility: they add components, props and form options. One case needs a

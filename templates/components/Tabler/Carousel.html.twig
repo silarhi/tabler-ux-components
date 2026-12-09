@@ -57,7 +57,7 @@
     },
 ) %}
 
-<div{% if id is not null %} id="{{ id }}"{% endif %} class="{{ carousel.apply({fade: fade}, attributes.render('class')) }}"{% if ride %} data-bs-ride="carousel"{% endif %} {{ attributes.without('class', 'id') }}>
+<div{% if id is not null %} id="{{ id }}"{% endif %} class="{{ carousel.apply({fade: fade}, attributes.render('class')) }}"{% if ride %} data-bs-ride="carousel"{% endif %}{{ attributes.without('class', 'id') }}>
     {## The indicators: `Carousel:Indicators` with `indicators` as `count`, when set. -#}
     {% block indicators %}
         {%- if indicators is not null -%}

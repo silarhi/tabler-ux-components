@@ -47,7 +47,7 @@
     },
 ) %}
 
-<div class="{{ list.apply({stacked: stacked, size: size ?? ''}, attributes.render('class')) }}" {{ attributes.without('class') }}>{## The avatars: a `Tabler:Avatar` for each entry of `items`. -#}
+<div class="{{ list.apply({stacked: stacked, size: size ?? ''}, attributes.render('class')) }}"{{ attributes.without('class') }}>{## The avatars: a `Tabler:Avatar` for each entry of `items`. -#}
     {%- block content -%}
         {%- for item in items ?? [] -%}
             {%- if item.text is defined and item.text is not null -%}

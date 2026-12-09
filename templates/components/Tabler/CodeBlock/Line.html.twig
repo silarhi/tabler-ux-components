@@ -15,5 +15,5 @@
     highlight = false,
 %}
 
-<span class="{{ html_cva(base: 'code-line', variants: {highlight: {true: 'code-line-highlight', false: ''}}).apply({highlight: highlight}, attributes.render('class')) }}" {{ attributes.without('class') }}>{## The line of code. #}{%- block content %}{% endblock -%}</span>
+<span class="{{ html_cva(base: 'code-line', variants: {highlight: {true: 'code-line-highlight', false: ''}}).apply({highlight: highlight}, attributes.render('class')) }}"{{ attributes.without('class') }}>{## The line of code. #}{%- block content %}{% endblock -%}</span>
 {% endapply ~%}

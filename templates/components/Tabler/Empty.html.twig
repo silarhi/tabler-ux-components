@@ -32,7 +32,7 @@
     bordered = false,
 %}
 
-<div {{ attributes.defaults({class: bordered ? 'empty empty-bordered' : 'empty'}) }}>
+<div{{ attributes.defaults({class: bordered ? 'empty empty-bordered' : 'empty'}) }}>
     {## The whole empty state: `icon`, `title`, `subtitle` and `action`; replace it to compose freely. -#}
     {% block content %}
         {## Empty by default: put an `Empty:Icon`, `Empty:Header` or `Empty:Img` in it. -#}

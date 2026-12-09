@@ -75,7 +75,7 @@
     {%- if copy -%}<twig:Tabler:CodeBlock:Copy target="#{{ id }}" label="{{ copyLabel }}" />{%- endif -%}
 {% endblock %}{% endset %}
 
-<div class="{{ code_block.apply({numbered: numbered, scroll: scroll}, attributes.render('class')) }}" {{ attributes.without('class') }}>
+<div class="{{ code_block.apply({numbered: numbered, scroll: scroll}, attributes.render('class')) }}"{{ attributes.without('class') }}>
     {## The whole block content: `header`, the copy button and `code`; replace it to compose freely. -#}
     {% block content %}
         {% set header_html %}

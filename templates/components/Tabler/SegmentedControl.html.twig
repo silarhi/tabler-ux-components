@@ -35,7 +35,7 @@
     },
 ) %}
 
-<nav class="{{ segmented.apply({fullWidth: fullWidth, vertical: vertical, size: size}, attributes.render('class')) }}" role="{{ attributes.render('role') ?? 'tablist' }}" {{ attributes.without('class', 'role') }}>
+<nav class="{{ segmented.apply({fullWidth: fullWidth, vertical: vertical, size: size}, attributes.render('class')) }}" role="{{ attributes.render('role') ?? 'tablist' }}"{{ attributes.without('class', 'role') }}>
     {## The segments: `SegmentedControl:Item` components. -#}
     {% block content %}{% endblock %}
 </nav>

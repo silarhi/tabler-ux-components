@@ -49,7 +49,7 @@
     },
 ) %}
 
-<li class="{{ item.apply({variant: variant ?? ''}, attributes.render('class')) }}"{% if current %} aria-current="step"{% endif %} {{ attributes.without('class') }}>{## The visually hidden `label`, when set. -#}
+<li class="{{ item.apply({variant: variant ?? ''}, attributes.render('class')) }}"{% if current %} aria-current="step"{% endif %}{{ attributes.without('class') }}>{## The visually hidden `label`, when set. -#}
     {%- block content -%}
         {%- if label is not null -%}<span class="visually-hidden">{{ label }}</span>{%- endif -%}
     {%- endblock -%}
