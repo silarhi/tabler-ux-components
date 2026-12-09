@@ -19,7 +19,9 @@
       appearance   — filled (default) | outline | ghost | link (btn-link) | action (btn-action: quiet icon
                      button for card headers and table rows; give it an aria-label) — link and action ignore `variant`
       size         — sm | md (default) | lg | xl
-      href         — when set, renders <a href> instead of <button> (unless `tag` names another element)
+      href         — when set, renders <a href> instead of <button> (unless `tag` names another element); the
+                     link gets `role="button"` only when it is a trigger (`modal`, `offcanvas`, `collapse`) or
+                     goes nowhere (no `href`, `#`, `javascript:`), since a real link must be announced as a link
       tag          — button | a | label | span: the root element; null (default) picks <a> with `href`, else
                      <button>. A label or span gets no `type`, `href` nor `role`
       type         — button (default) | submit | reset (only on a <button>)
@@ -64,7 +66,7 @@
     appearance = 'filled',
     ## 'sm'|'md'|'lg'|'xl' The button size.
     size = 'md',
-    ## string|null The link target; renders an `<a>` instead of a `<button>` when set.
+    ## string|null The link target; renders an `<a>` instead of a `<button>` when set, with `role="button"` only on a trigger or a link going nowhere (`#`).
     href = null,
     ## 'button'|'a'|'label'|'span'|null The root element; `null` renders an `<a>` when `href` is set, else a `<button>`. A `label` or a `span` gets no `type`, `href` nor `role`.
     tag = null,
@@ -156,8 +158,9 @@
 {% set classes = button.apply({size: size, pill: pill, square: square, iconOnly: iconOnly, loading: loading, block: block, disabled: element != 'button' and disabled, floating: floating, animateIcon: animateIcon ?? '', appearance: appearance, variant: variant}, attributes.render('class')) %}
 
 {# Generated attributes, given as defaults so the user's explicit attributes win #}
-{% set defaults = link ? {role: 'button'} : {} %}
 {% set toggle = modal is not null ? 'modal' : (offcanvas is not null ? 'offcanvas' : (collapse is not null ? 'collapse' : null)) %}
+{# A link is announced as a button only when it acts as one: a trigger, or an <a> that goes nowhere #}
+{% set defaults = link and (toggle is not null or href is null or href == '#' or href starts with 'javascript:') ? {role: 'button'} : {} %}
 {% if toggle is not null %}
     {% set target = modal ?? offcanvas ?? collapse %}
     {% set defaults = defaults|merge({'data-bs-toggle': toggle, 'data-bs-target': '#' ~ target, 'aria-controls': target}) %}

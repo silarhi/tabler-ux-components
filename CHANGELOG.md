@@ -12,6 +12,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Chat:Message` takes a `width` prop, the classes sizing its bubble column after `col` (`col-lg-6` by default):
   `width="col-lg-8"` for wider bubbles, `width=""` for the whole row. `Chat` passes its own `width` to its messages.
 
+### Changed
+
+- **BC break:** a `Button` with `href` no longer gets `role="button"` when it is a real link: screen readers announced
+  every link styled as a button as a button. The `<a>` keeps the role when it is a trigger (`modal`, `offcanvas`,
+  `collapse`) or goes nowhere (no `href`, `#`, a `javascript:` URL). Pass `role="button"` to keep it on a link whose
+  script does something else, and update the tests comparing the HTML of a button link.
+
 ## [0.17.0] - 2026-12-09
 
 ### Added

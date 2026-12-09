@@ -6,7 +6,7 @@ description: A button or a link styled as a button, with colors, appearances, si
 import Since from '@silarhi/docs-kit/components/Since.astro'
 import Example from '../../../../components/Example.astro'
 
-Renders a `<button type="button">`, an `<a role="button">` when `href` is set, or the element named by
+Renders a `<button type="button">`, an `<a>` when `href` is set, or the element named by
 [`tag`](#other-elements).
 
 <Example name="button/all-in-one" />
@@ -97,6 +97,15 @@ default:
 
 <Example name="button/links" />
 
+### The link role
+
+<Since version="0.18" />
+
+A link styled as a button is still a link: screen readers announce it as one, and it opens with Enter, in a new tab,
+or from the links list of the page. So the `<a>` only gets `role="button"` when it acts as a button: a
+[trigger](#triggers) (`modal`, `offcanvas` or `collapse`), or a link that goes nowhere (no `href`, `#` or a
+`javascript:` URL). Pass `role="button"` yourself on a link whose script does something else than following it.
+
 ## Other elements
 
 <Since version="0.14" />
@@ -130,28 +139,28 @@ forwarded to the button:
 
 ## Props
 
-| Prop          | Type    | Default     | Description                                                                                                   |
-| ------------- | ------- | ----------- | ------------------------------------------------------------------------------------------------------------- |
-| `variant`     | string  | `'primary'` | `default` (neutral) `primary` `secondary` `success` `danger` `warning` `info` `dark` `light`                  |
-| `appearance`  | string  | `'filled'`  | `filled` `outline` `ghost` `link` (`btn-link`) `action` (`btn-action`); `link` and `action` ignore `variant`  |
-| `size`        | string  | `'md'`      | `sm` `md` `lg` `xl`                                                                                           |
-| `href`        | string? | `null`      | Renders `<a href role="button">` instead of `<button>`, unless `tag` names another element                    |
-| `tag`         | string? | `null`      | <Since version="0.14" /> `button` `a` `label` `span`; `null` for `<a>` with `href`, else `<button>`           |
-| `type`        | string  | `'button'`  | `button` `submit` `reset`, only on a `<button>`                                                               |
-| `pill`        | bool    | `false`     | Fully rounded corners (`btn-pill`)                                                                            |
-| `square`      | bool    | `false`     | No border radius (`btn-square`)                                                                               |
-| `iconOnly`    | bool    | `false`     | Icon-only button (`btn-icon`)                                                                                 |
-| `loading`     | bool    | `false`     | Spinner instead of the label (`btn-loading`)                                                                  |
-| `block`       | bool    | `false`     | Full width (`w-100`)                                                                                          |
-| `disabled`    | bool    | `false`     | `disabled` attribute on `<button>`; `disabled` class and `aria-disabled` on the others, `tabindex` on `<a>`   |
-| `floating`    | bool    | `false`     | Pinned to the bottom corner of the viewport (`btn-floating`)                                                  |
-| `animateIcon` | string? | `null`      | Animates the icon on hover: `pulse` `rotate` `shake` `tada` `move-start` (`btn-animate-icon-*`)               |
-| `icon`        | string? | `null`      | Leading icon name, rendered with `Icon` (`icon`)                                                              |
-| `iconEnd`     | string? | `null`      | Trailing icon name, rendered with `Icon` (`icon icon-end`)                                                    |
-| `modal`       | string? | `null`      | Id of the modal to open (`data-bs-toggle="modal"`, `data-bs-target`, `aria-controls`)                         |
-| `offcanvas`   | string? | `null`      | Id of the offcanvas to open (`data-bs-toggle="offcanvas"`, `data-bs-target`, `aria-controls`)                 |
-| `collapse`    | string? | `null`      | Id of the element to toggle (`data-bs-toggle="collapse"`, `data-bs-target`, `aria-controls`, `aria-expanded`) |
-| `tooltip`     | string? | `null`      | Tooltip text (`title`, `data-bs-toggle="tooltip"` unless a trigger is set); `aria-label` of an `iconOnly` one |
+| Prop          | Type    | Default     | Description                                                                                                       |
+| ------------- | ------- | ----------- | ----------------------------------------------------------------------------------------------------------------- |
+| `variant`     | string  | `'primary'` | `default` (neutral) `primary` `secondary` `success` `danger` `warning` `info` `dark` `light`                      |
+| `appearance`  | string  | `'filled'`  | `filled` `outline` `ghost` `link` (`btn-link`) `action` (`btn-action`); `link` and `action` ignore `variant`      |
+| `size`        | string  | `'md'`      | `sm` `md` `lg` `xl`                                                                                               |
+| `href`        | string? | `null`      | Renders `<a href>` instead of `<button>`, unless `tag` names another element; see [the link role](#the-link-role) |
+| `tag`         | string? | `null`      | <Since version="0.14" /> `button` `a` `label` `span`; `null` for `<a>` with `href`, else `<button>`               |
+| `type`        | string  | `'button'`  | `button` `submit` `reset`, only on a `<button>`                                                                   |
+| `pill`        | bool    | `false`     | Fully rounded corners (`btn-pill`)                                                                                |
+| `square`      | bool    | `false`     | No border radius (`btn-square`)                                                                                   |
+| `iconOnly`    | bool    | `false`     | Icon-only button (`btn-icon`)                                                                                     |
+| `loading`     | bool    | `false`     | Spinner instead of the label (`btn-loading`)                                                                      |
+| `block`       | bool    | `false`     | Full width (`w-100`)                                                                                              |
+| `disabled`    | bool    | `false`     | `disabled` attribute on `<button>`; `disabled` class and `aria-disabled` on the others, `tabindex` on `<a>`       |
+| `floating`    | bool    | `false`     | Pinned to the bottom corner of the viewport (`btn-floating`)                                                      |
+| `animateIcon` | string? | `null`      | Animates the icon on hover: `pulse` `rotate` `shake` `tada` `move-start` (`btn-animate-icon-*`)                   |
+| `icon`        | string? | `null`      | Leading icon name, rendered with `Icon` (`icon`)                                                                  |
+| `iconEnd`     | string? | `null`      | Trailing icon name, rendered with `Icon` (`icon icon-end`)                                                        |
+| `modal`       | string? | `null`      | Id of the modal to open (`data-bs-toggle="modal"`, `data-bs-target`, `aria-controls`)                             |
+| `offcanvas`   | string? | `null`      | Id of the offcanvas to open (`data-bs-toggle="offcanvas"`, `data-bs-target`, `aria-controls`)                     |
+| `collapse`    | string? | `null`      | Id of the element to toggle (`data-bs-toggle="collapse"`, `data-bs-target`, `aria-controls`, `aria-expanded`)     |
+| `tooltip`     | string? | `null`      | Tooltip text (`title`, `data-bs-toggle="tooltip"` unless a trigger is set); `aria-label` of an `iconOnly` one     |
 
 Other attributes go to the root element, and win over the generated `role`, `data-bs-*`, `aria-*` and `title`.
 The children are the label.

@@ -31,7 +31,7 @@ final class SmallGapsTest extends ComponentTestCase
 
         self::assertHtmlSame(
             '<div class="btn-actions">'
-            . '<a href="/edit" class="btn btn-action" role="button" aria-label="Edit"><i class="ti ti-edit"></i></a>'
+            . '<a href="/edit" class="btn btn-action" aria-label="Edit"><i class="ti ti-edit"></i></a>'
             . '<button type="button" class="btn btn-action" aria-label="Delete"><i class="ti ti-trash"></i></button>'
             . '</div>',
             $html,
