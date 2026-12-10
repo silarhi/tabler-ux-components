@@ -3,7 +3,16 @@
 
     Usage:
       <twig:Tabler:Empty:Title>No results found</twig:Tabler:Empty:Title>
+      <twig:Tabler:Empty:Title tag="h1">Page not found</twig:Tabler:Empty:Title>
+
+    Props:
+      tag  — the element: p (default), or a heading (h1 to h6) when the empty state is the page or a section of it
 #}
 {% apply trim %}
-<p{{ attributes.defaults({class: 'empty-title'}) }}>{## The title text. #}{%- block content %}{% endblock -%}</p>
+{% props
+    ## 'p'|'h1'|'h2'|'h3'|'h4'|'h5'|'h6' The element: `p` by default, or a heading when the empty state is the page or a section of it, e.g. `h1` on a 404 page.
+    tag = 'p',
+%}
+
+<{{ tag }}{{ attributes.defaults({class: 'empty-title'}) }}>{## The title text. #}{%- block content %}{% endblock -%}</{{ tag }}>
 {% endapply ~%}

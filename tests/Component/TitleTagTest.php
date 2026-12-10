@@ -31,6 +31,7 @@ final class TitleTagTest extends ComponentTestCase
         yield 'Modal:Title' => ['<twig:Tabler:Modal:Title tag="h1">Edit</twig:Tabler:Modal:Title>', '<h1 class="modal-title">Edit</h1>'];
         yield 'Offcanvas:Title' => ['<twig:Tabler:Offcanvas:Title tag="h2">Filters</twig:Tabler:Offcanvas:Title>', '<h2 class="offcanvas-title">Filters</h2>'];
         yield 'Timeline:Event:Title' => ['<twig:Tabler:Timeline:Event:Title tag="h3">Backup done</twig:Tabler:Timeline:Event:Title>', '<h3>Backup done</h3>'];
+        yield 'Empty:Title' => ['<twig:Tabler:Empty:Title tag="h1">Page not found</twig:Tabler:Empty:Title>', '<h1 class="empty-title">Page not found</h1>'];
         yield 'div' => ['<twig:Tabler:Alert:Title tag="div" class="alert-title">Saved</twig:Tabler:Alert:Title>', '<div class="alert-heading alert-title">Saved</div>'];
     }
 
@@ -53,6 +54,7 @@ final class TitleTagTest extends ComponentTestCase
         yield 'Offcanvas' => ['<twig:Tabler:Offcanvas id="filters" title="Filters" titleTag="h2" />', '<h2 class="offcanvas-title">Filters</h2>'];
         yield 'Offcanvas:Header' => ['<twig:Tabler:Offcanvas:Header title="Filters" titleTag="h2" />', '<h2 class="offcanvas-title">Filters</h2>'];
         yield 'Timeline:Event' => ['<twig:Tabler:Timeline:Event title="Backup done" titleTag="h3" />', '<h3>Backup done</h3>'];
+        yield 'Empty' => ['<twig:Tabler:Empty title="Page not found" titleTag="h1" />', '<h1 class="empty-title">Page not found</h1>'];
     }
 
     #[DataProvider('components')]
