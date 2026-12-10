@@ -3,6 +3,7 @@ title: Footer
 description: The page footer, with a copyright line and links on the start side and more links on the end side.
 ---
 
+import Since from '@silarhi/docs-kit/components/Since.astro'
 import Example from '../../../../components/Example.astro'
 
 The footer at the bottom of a page: a copyright line and links on the start side, more links on the end side. Put it
@@ -54,7 +55,8 @@ Other attributes go to the root `<footer>`.
 | ------ | ------- | ------- | ----------------------------------------------- |
 | `href` | string? | `null`  | Link target; without it, the item is plain text |
 
-Other attributes go to the `<li>`, not to the link.
+Other attributes go to the `<li>`, not to the link; <Since version="0.18" /> those prefixed with `link:` go to the
+`<a class="link-secondary">` (`link:class="link-primary"` adds a class, `link:target="_blank"`).
 
 ## Blocks
 

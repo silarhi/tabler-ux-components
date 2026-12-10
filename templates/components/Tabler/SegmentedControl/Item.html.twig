@@ -22,5 +22,5 @@
     },
 ) %}
 
-<button type="{{ attributes.render('type') ?? 'button' }}" class="{{ item.apply({active: active}, attributes.render('class')) }}" role="tab" data-bs-toggle="tab" aria-selected="{{ active ? 'true' : 'false' }}"{{ attributes.without('class', 'type').defaults({tabindex: active ? null : '-1'}|filter(v => v is not null)) }}>{## The segment label. #}{%- block content %}{% endblock -%}</button>
+<button{{ attributes.without('class').defaults({type: 'button', class: item.apply({active: active}, attributes.render('class')), role: 'tab', 'data-bs-toggle': 'tab', 'aria-selected': active ? 'true' : 'false', tabindex: active ? null : '-1'}|filter(v => v is not null)) }}>{## The segment label. #}{%- block content %}{% endblock -%}</button>
 {% endapply ~%}

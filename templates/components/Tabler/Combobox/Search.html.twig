@@ -28,6 +28,6 @@
 {% endguard %}
 
 <div class="combobox-search">
-    <input type="text" class="{{ html_cva(base: 'form-control form-control-sm combobox-search-input').apply({}, attributes.render('class')) }}" placeholder="{{ placeholder ?? default_placeholder }}" autocomplete="off" aria-label="{{ label ?? default_label }}"{{ attributes.without('class', 'type') }}>
+    <input{{ attributes.without('class').defaults({type: 'text', class: html_cva(base: 'form-control form-control-sm combobox-search-input').apply({}, attributes.render('class')), placeholder: placeholder ?? default_placeholder, autocomplete: 'off', 'aria-label': label ?? default_label}) }}>
 </div>
 {% endapply ~%}

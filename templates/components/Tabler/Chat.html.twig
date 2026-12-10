@@ -29,11 +29,15 @@
 
     Props:
       messages  — optional array of messages, rendered as Chat:Message rows; mirrored by the `content` block
+      width     — classes sizing the bubble column of each message, after `col`, passed to Chat:Message when
+                  set (its own default, `col-lg-6`, otherwise)
 #}
 {% apply trim %}
 {% props
     ## list<array{author?:string|null,date?:string|null,text?:string|null,avatar?:string|null,me?:bool}>|null The messages, rendered as `Chat:Message` rows.
     messages = null,
+    ## string|null The classes sizing the bubble column of each message, after `col`, passed to `Chat:Message` when set (`col-lg-6`, its default, otherwise).
+    width = null,
 %}
 
 <div{{ attributes.defaults({class: 'chat'}) }}>{## The conversation: `Chat:Bubbles` with a `Chat:Message` per message, when `messages` is set. -#}
@@ -47,6 +51,7 @@
                         text="{{ message.text ?? null }}"
                         avatar="{{ message.avatar ?? null }}"
                         me="{{ message.me ?? false }}"
+                        {{ ...{width: width}|filter(v => v is not null) }}
                     />
                 {%- endfor -%}
             </twig:Tabler:Chat:Bubbles>

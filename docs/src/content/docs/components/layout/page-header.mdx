@@ -32,6 +32,22 @@ look. Composed, give the level to `PageHeader:Title` with `tag`:
 <twig:Tabler:PageHeader:Title tag="h1">Invoices</twig:Tabler:PageHeader:Title>
 ```
 
+## Container
+
+<Since version="0.18" />
+
+Inside [`Page`](/components/layout/page/), the header sits in the page container. In a layout of your own whose
+header spans the whole width, `container` wraps the content of the header in a `container-*` (`xl`, `fluid`…), so
+the title lines up with the page body:
+
+```twig
+{# templates/base.html.twig #}
+<twig:Tabler:PageHeader title="Invoices" titleTag="h1" container="xl" />
+<main class="page-body">
+    <div class="container-xl">…</div>
+</main>
+```
+
 ## Composed
 
 Direct children replace the `content` block, which holds the whole grid row: the `pretitle` and `title` props are no
@@ -41,11 +57,12 @@ longer rendered. Rebuild the `.row` yourself, here to add an avatar next to the 
 
 ## Props
 
-| Prop       | Type    | Default | Description                                                                                              |
-| ---------- | ------- | ------- | -------------------------------------------------------------------------------------------------------- |
-| `pretitle` | string? | `null`  | Rendered with `PageHeader:Pretitle`                                                                      |
-| `title`    | string? | `null`  | Rendered with `PageHeader:Title`                                                                         |
-| `titleTag` | string  | `'h2'`  | <Since version="0.17" /> `h1` to `h6`: the heading element of the title, the `tag` of `PageHeader:Title` |
+| Prop        | Type    | Default | Description                                                                                                                          |
+| ----------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `pretitle`  | string? | `null`  | Rendered with `PageHeader:Pretitle`                                                                                                  |
+| `title`     | string? | `null`  | Rendered with `PageHeader:Title`                                                                                                     |
+| `titleTag`  | string? | `null`  | <Since version="0.17" /> `h1` to `h6`: the heading element of the title, the `tag` of `PageHeader:Title` when set (`h2` otherwise)   |
+| `container` | string? | `null`  | <Since version="0.18" /> `sm` `md` `lg` `xl` `xxl` `fluid` `narrow` `tight` `slim`: the suffix of a `container-*` around the content |
 
 Other attributes go to the root `<div class="page-header d-print-none">`.
 

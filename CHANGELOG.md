@@ -5,6 +5,53 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.18.0] - Unreleased
+
+### Added
+
+- `Chat:Message` takes a `width` prop, the classes sizing its bubble column after `col` (`col-lg-6` by default):
+  `width="col-lg-8"` for wider bubbles, `width=""` for the whole row. `Chat` passes its own `width` to its messages.
+- `Card` documents `form` and `li` for its `tag` prop, which rendered them already: `tag="form"` makes the whole card
+  a form (`method` and `action` as attributes).
+- `Tooltip` takes a `tag` prop, the element carrying the tooltip (`span` by default): name the target's own element
+  (`tag="a" href="…"`) to put the tooltip on the target itself, with no wrapper. An attribute you pass now replaces
+  the `data-bs-*` one the tooltip sets instead of rendering twice.
+- `Nav` takes a `tag` prop, `ul` by default: `tag="nav"` renders a `<nav>` of plain links, its `items` without their
+  `<li>`, and `tag="ol"` an ordered list. Composed, `Nav:Item` leaves its `<li>` out with `listItem="{{ false }}"`.
+- `Table:Sort` takes an `href` prop, which renders a link instead of a button, for a header that reloads the page
+  sorted.
+- `Alert:Title`, `Card:Title`, `Modal:Title`, `Offcanvas:Title` and `Timeline:Event:Title` take a `tag` prop, the
+  element of the title (`h1` to `h6`, or `div`; their heading level so far by default), and `Alert`, `Card`,
+  `Card:Header`, `Modal`, `Modal:Header`, `Offcanvas`, `Offcanvas:Header` and `Timeline:Event` forward it as
+  `titleTag`: `<twig:Tabler:Modal title="Edit" titleTag="h1">` makes the title of a modal page its `<h1>`.
+- `Popover` takes a `tag` prop too, `span` by default: `tag="button" type="button"` makes the popover element the
+  button that opens it.
+- The attributes prefixed with `link:` go to the `<a>` of `Navbar:Item`, `Footer:Item`, `Pagination:Item` and
+  `Breadcrumb:Item`, whose other attributes go to the `<li>`: `link:data-turbo="false"`, `link:target="_blank"`. A
+  `link:class` is added to the link's own class.
+- `PageHeader` takes a `container` prop, the suffix of a `container-*` around its content (none by default), for a
+  header outside the page container.
+
+### Changed
+
+- The `titleTag` of `Page`, `PageHeader` and `PageSection` defaults to `null`, which renders the same `<h2>`: the level
+  is only passed to the title when you set it, so an application template replacing `PageHeader:Title` or
+  `PageSection:Title` no longer receives a `tag="h2"` attribute.
+- **BC break:** a `Button` with `href` no longer gets `role="button"` when it is a real link: screen readers announced
+  every link styled as a button as a button. The `<a>` keeps the role when it is a trigger (`modal`, `offcanvas`,
+  `collapse`) or goes nowhere (no `href`, `#`, a `javascript:` URL). Pass `role="button"` to keep it on a link whose
+  script does something else, and update the tests comparing the HTML of a button link.
+
+### Fixed
+
+- An attribute you pass replaces the one the component writes itself instead of rendering twice (the browser kept
+  the component's) on `Accordion:Button`, `Card:Stamp`, `Dropdown:Toggle`, `Navbar:Toggler`, `NumberInput`,
+  `NumberInput:Button`, `Progress:Bar`, `SegmentedControl:Item`, `Spinner`, `SwitchIcon`, `Tabs:Item`, `Tabs:Pane`
+  and `Toast`: `role="presentation"` on a `Spinner`, `data-bs-toggle="offcanvas"` on a `Navbar:Toggler`.
+- A `type` you pass wins over the one a component without a `type` prop sets, instead of being ignored or rendered
+  twice: `type="submit"` on `Card:Btn`, `Combobox:Item` or a close button, `type="search"` on `Combobox:Search`,
+  `type="radio"` on `Tag:Check` or `Table:Check`.
+
 ## [0.17.0] - 2026-12-09
 
 ### Added
@@ -324,6 +371,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 First release: Tabler components as anonymous Symfony UX Twig Components (`<twig:Tabler:…>`), each with an all-in-one form driven by props and sub-components for fine-grained composition. Alert, Avatar, Badge, Breadcrumb, Button, Card, Carousel, Datagrid, Divider, Dropdown, Empty, Icon, Modal, Nav, Navbar, Offcanvas, PageHeader, Pagination, Placeholder, Popover, Progress, Prose, Ribbon, SegmentedControl, Spinner, Status, Step, SwitchIcon, Table, Tabs, Timeline, Toast, Tooltip and Tracking. Requires PHP 8.2+, Symfony 6.4 / 7.x / 8.x, Symfony UX Twig Component 2.21+ / 3.x and Twig 3.12+.
 
+[0.18.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.17.0...HEAD
 [0.17.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.16.0...v0.17.0
 [0.16.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.15.0...v0.16.0
 [0.15.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.14.0...v0.15.0

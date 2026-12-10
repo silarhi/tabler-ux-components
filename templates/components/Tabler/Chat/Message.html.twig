@@ -19,6 +19,11 @@
       text    — message text; passed to the bubble body
       avatar  — sender avatar image URL; mirrored by the `avatar` block
       me      — sent by the current user (chat-bubble-me, row aligned to the end)
+      width   — classes sizing the bubble column after `col`: `col-lg-6` (default, half of the row from
+                `lg`), `col-lg-8` for wider bubbles, `''` for the whole row
+
+    Wider bubbles:
+        <twig:Tabler:Chat:Message author="Alice Marlin" text="A long message…" width="col-lg-8" />
 #}
 {% apply trim %}
 {% props
@@ -32,6 +37,8 @@
     avatar = null,
     ## bool Whether the message is sent by the current user: tinted bubble, row aligned to the end.
     me = false,
+    ## string The classes sizing the bubble column, after `col`: half of the row from `lg` by default, `''` for the whole row.
+    width = 'col-lg-6',
 %}
 
 {% set avatar_html %}{## The avatar: a `<span class="avatar">` with the `avatar` image, when set. #}{% block avatar %}
@@ -41,7 +48,7 @@
 <div{{ attributes }}>
     <div class="{{ html_classes('row align-items-end', {'justify-content-end': me}) }}">
         {%- if not me and avatar_html|trim is not empty -%}<div class="col-auto">{{ avatar_html }}</div>{%- endif -%}
-        <div class="col col-lg-6">{## The bubble column: `Chat:Bubble` with `author`, `date`, `text` and `me`. -#}
+        <div class="{{ html_classes('col', width) }}">{## The bubble column: `Chat:Bubble` with `author`, `date`, `text` and `me`. -#}
             {%- block content -%}
                 <twig:Tabler:Chat:Bubble me="{{ me }}" author="{{ author }}" date="{{ date }}" text="{{ text }}" />
             {%- endblock -%}

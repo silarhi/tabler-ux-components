@@ -60,11 +60,31 @@ final class MiscComponentsTest extends ComponentTestCase
         self::assertHtmlSame('<span data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="More info">Hover</span>', $html);
     }
 
+    public function testTooltipOnTheTargetItself(): void
+    {
+        self::assertHtmlSame(
+            '<a data-bs-toggle="tooltip" data-bs-placement="right" data-bs-title="Paid on March 3" href="/invoices/42" class="fw-bold">INV-0042</a>',
+            $this->renderComponent('<twig:Tabler:Tooltip tag="a" href="/invoices/42" class="fw-bold" title="Paid on March 3" placement="right">INV-0042</twig:Tabler:Tooltip>'),
+        );
+        self::assertHtmlSame(
+            '<span data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="More info" data-bs-trigger="focus">Hover</span>',
+            $this->renderComponent('<twig:Tabler:Tooltip title="More info" data-bs-trigger="focus">Hover</twig:Tabler:Tooltip>'),
+        );
+    }
+
     public function testPopover(): void
     {
         $html = $this->renderComponent('<twig:Tabler:Popover title="Heads up" content="Details here." placement="bottom">Click</twig:Tabler:Popover>');
 
         self::assertHtmlSame('<span data-bs-toggle="popover" data-bs-placement="bottom" data-bs-title="Heads up" data-bs-content="Details here.">Click</span>', $html);
+    }
+
+    public function testPopoverOnTheTargetItself(): void
+    {
+        self::assertHtmlSame(
+            '<button data-bs-toggle="popover" data-bs-placement="top" data-bs-content="Retried 3 times." type="button" class="btn">Retry policy</button>',
+            $this->renderComponent('<twig:Tabler:Popover tag="button" type="button" class="btn" content="Retried 3 times.">Retry policy</twig:Tabler:Popover>'),
+        );
     }
 
     public function testTableResponsiveWrapper(): void
@@ -108,6 +128,10 @@ final class MiscComponentsTest extends ComponentTestCase
         self::assertHtmlSame(
             '<button type="button" class="table-sort asc" data-sort="name">Name</button>',
             $this->renderComponent('<twig:Tabler:Table:Sort field="name" direction="asc">Name</twig:Tabler:Table:Sort>'),
+        );
+        self::assertHtmlSame(
+            '<a href="?sort=name&amp;direction=desc" class="table-sort asc" data-turbo-action="replace">Name</a>',
+            $this->renderComponent('<twig:Tabler:Table:Sort href="?sort=name&direction=desc" direction="asc" data-turbo-action="replace">Name</twig:Tabler:Table:Sort>'),
         );
         self::assertHtmlSame(
             '<input type="checkbox" class="form-check-input table-selectable-check" aria-label="Select all rows">',

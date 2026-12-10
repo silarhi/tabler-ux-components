@@ -28,5 +28,5 @@
     {% set default_label = action == 'increment' ? 'Increase' : 'Decrease' %}
 {% endguard %}
 
-<button type="button" class="{{ html_cva(base: 'btn btn-icon').apply({}, attributes.render('class')) }}" data-bs-number-input-action="{{ action }}" aria-label="{{ label ?? default_label }}"{{ attributes.without('class', 'type') }}{% if disabled %} disabled{% endif %}>{## The icon; empty, Tabler's CSS draws a minus or a plus. #}{%- block content %}{% endblock -%}</button>
+<button{{ attributes.without('class').defaults({type: 'button', class: html_cva(base: 'btn btn-icon').apply({}, attributes.render('class')), 'data-bs-number-input-action': action, 'aria-label': label ?? default_label}) }}{% if disabled %} disabled{% endif %}>{## The icon; empty, Tabler's CSS draws a minus or a plus. #}{%- block content %}{% endblock -%}</button>
 {% endapply ~%}

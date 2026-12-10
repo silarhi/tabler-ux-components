@@ -50,7 +50,7 @@
     },
 ) %}
 
-<div class="{{ toast.apply({show: show}, attributes.render('class')) }}" role="{{ urgent ? 'alert' : 'status' }}" aria-live="{{ urgent ? 'assertive' : 'polite' }}" aria-atomic="true"{{ attributes.without('class').defaults({'data-bs-autohide': autohide ? null : 'false'}|filter(v => v is not null)) }}>
+<div{{ attributes.without('class').defaults({class: toast.apply({show: show}, attributes.render('class')), role: urgent ? 'alert' : 'status', 'aria-live': urgent ? 'assertive' : 'polite', 'aria-atomic': 'true', 'data-bs-autohide': autohide ? null : 'false'}|filter(v => v is not null)) }}>
     {## The toast parts: `header` and `body`; replace it to compose freely. -#}
     {% block content %}
         {## The header: `Toast:Header` with the `title`, `time` and `dismissible` props, when `title` is set. -#}

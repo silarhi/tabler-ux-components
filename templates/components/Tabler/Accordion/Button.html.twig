@@ -44,7 +44,7 @@
     },
 ) %}
 
-<button class="{{ button.apply({open: open}, attributes.render('class')) }}" type="button" data-bs-toggle="collapse"{{ attributes.without('class', 'type').defaults({'data-bs-target': target is not null ? '#' ~ target : null, 'aria-controls': target, 'aria-expanded': open ? 'true' : 'false'}|filter(v => v is not null)) }}>{## The leading icon: `Accordion:Icon` with a `Tabler:Icon` named `icon`, when set. #}
+<button{{ attributes.without('class').defaults({class: button.apply({open: open}, attributes.render('class')), type: 'button', 'data-bs-toggle': 'collapse', 'data-bs-target': target is not null ? '#' ~ target : null, 'aria-controls': target, 'aria-expanded': open ? 'true' : 'false'}|filter(v => v is not null)) }}>{## The leading icon: `Accordion:Icon` with a `Tabler:Icon` named `icon`, when set. #}
     {%- block icon -%}
         {%- if icon is not null -%}<twig:Tabler:Accordion:Icon><twig:Tabler:Icon name="{{ icon }}" aria-hidden="true" /></twig:Tabler:Accordion:Icon>{%- endif -%}
     {%- endblock -%}

@@ -30,6 +30,7 @@
       scrollable      — scroll the body instead of the page
       status          — variant of the status bar at the top of the dialog
       title           — optional title; mirrored by the `header` block
+      titleTag        — `tag` of Modal:Title when set: h1 to h6 or div (h5 otherwise)
       text            — optional body text; mirrored by the `body` block
       footer          — optional footer text; mirrored by the `footer` block
       dismissible     — show a close button in the header (default true); turn it off with
@@ -51,6 +52,8 @@
     status = null,
     ## string|null The title, rendered with `Modal:Header` and `Modal:Title`.
     title = null,
+    ## 'h1'|'h2'|'h3'|'h4'|'h5'|'h6'|'div'|null The element of the title, the `tag` of `Modal:Title`, when set (`h5` otherwise): another heading level to fit the outline of the page.
+    titleTag = null,
     ## string|null The body text, rendered with `Modal:Body`.
     text = null,
     ## string|null The footer text, rendered with `Modal:Footer`.
@@ -88,7 +91,7 @@
                 {## The header: `Modal:Header` with the `title` and `dismissible` props, when `title` is set. -#}
                 {% block header %}
                     {%- if title is not null -%}
-                        <twig:Tabler:Modal:Header title="{{ title }}" dismissible="{{ dismissible }}" />
+                        <twig:Tabler:Modal:Header title="{{ title }}" {{ ...{titleTag: titleTag}|filter(v => v is not null) }} dismissible="{{ dismissible }}" />
                     {%- endif -%}
                 {% endblock %}
                 {## The body: `Modal:Body` with the `text` prop, when set. -#}

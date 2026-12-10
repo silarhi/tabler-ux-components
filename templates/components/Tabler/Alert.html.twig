@@ -31,6 +31,7 @@
                      <twig:Tabler:Icon> inside Alert:Icon; for any other markup (an inline SVG…) override
                      the `icon` block with Alert:Icon
       title        — optional title; mirrored by the `title` block
+      titleTag     — `tag` of Alert:Title when set: h1 to h6 or div (h4 otherwise)
       description  — optional description; mirrored by the `description` block
       dismissible  — show a close button; mirrored by the `dismiss` block
 
@@ -47,6 +48,8 @@
     icon = null,
     ## string|null The title, rendered with `Alert:Title`.
     title = null,
+    ## 'h1'|'h2'|'h3'|'h4'|'h5'|'h6'|'div'|null The element of the title, the `tag` of `Alert:Title`, when set (`h4` otherwise): another heading level to fit the outline of the page.
+    titleTag = null,
     ## string|null The description, rendered with `Alert:Description`.
     description = null,
     ## bool Whether to add a close button (`Alert:Dismiss`).
@@ -85,7 +88,7 @@
 {# Capture title/description blocks so we can decide whether to render the wrapping <div> based on actual output (not just props).
    A captured block is already escaped and marked safe: print it as is, never through |raw, and never joined with ~ (that escapes it twice). #}
 {% set title_html %}{## The title: `Alert:Title` with the `title` prop, when set. #}{% block title %}
-    {%- if title is not null -%}<twig:Tabler:Alert:Title>{{ title }}</twig:Tabler:Alert:Title>{%- endif -%}
+    {%- if title is not null -%}<twig:Tabler:Alert:Title {{ ...{tag: titleTag}|filter(v => v is not null) }}>{{ title }}</twig:Tabler:Alert:Title>{%- endif -%}
 {% endblock %}{% endset %}
 
 {% set description_html %}{## The description: `Alert:Description` with the `description` prop, when set. #}{% block description %}

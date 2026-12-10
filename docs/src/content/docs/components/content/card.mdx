@@ -94,6 +94,13 @@ without JavaScript: give its `Card:Header` `tag="summary"`, the toggle, and the 
 
 <Example name="card/tag" />
 
+<Since version="0.18" />
+
+`tag="form"` makes the whole card a form, its fields in the body and its submit button in the footer; pass `method`
+and `action` as attributes. `tag="li"` makes it an item of a list of cards:
+
+<Example name="card/form" />
+
 ## Images
 
 `Card:Img` renders an image on an edge of the card. `position` sets the edge whose corners are rounded: `top` (the
@@ -172,31 +179,39 @@ Override one, and the others keep rendering from their props:
 Passing children replaces the `content` block, and so the three blocks. The status border is rendered before
 `content`, so it is kept. See [Composition](/getting-started/composition/) for how blocks work.
 
+## Heading level
+
+<Since version="0.18" />
+
+The title is an `<h3>`. Set `titleTag` to another level, `h1` to `h6`, to fit the outline of the page, or to `div`
+when the title is not a heading; the `card-title` class keeps the look. Composed, give the element to `Card:Title` with `tag`.
+
 ## Props
 
-| Prop                | Type          | Default | Description                                                                                                                 |
-| ------------------- | ------------- | ------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `size`              | string        | `'md'`  | `sm` `md` `lg`: the padding                                                                                                 |
-| `status`            | string?       | `null`  | Status border color, rendered with `Card:Status`: `primary` `secondary` `success` `danger` `warning` `info` `dark` `light`  |
-| `statusPosition`    | string        | `'top'` | `top` `bottom` `start`                                                                                                      |
-| `gradient`          | bool\|string? | `null`  | Gradient background: `true` for the default, a color as for `status`, or a preset (see above)                               |
-| `gradientDirection` | string?       | `null`  | `start` `end` `bottom`: where the gradient starts                                                                           |
-| `gradientAnimated`  | bool          | `false` | Slowly shifts the gradient (`card-gradient-animated`)                                                                       |
-| `dashed`            | bool          | `false` | Dashed border (`card-dashed`)                                                                                               |
-| `borderless`        | bool          | `false` | No border on the card, its header and its footer (`card-borderless`)                                                        |
-| `transparent`       | bool          | `false` | No background and no shadow, a dashed border (`card-transparent`)                                                           |
-| `stacked`           | bool          | `false` | Draws a second card behind this one (`card-stacked`)                                                                        |
-| `active`            | bool          | `false` | Marks the card as selected (`card-active`)                                                                                  |
-| `inactive`          | bool          | `false` | Dims the body and disables pointer events (`card-inactive`)                                                                 |
-| `rotate`            | string?       | `null`  | `start` `end` `left` `right`: tilts the card (`card-rotate-*`)                                                              |
-| `link`              | bool\|string  | `false` | Hover effect for a link card: `true` (`card-link`), `pop` (`card-link-pop`) or `rotate` (`card-link-rotate`)                |
-| `title`             | string?       | `null`  | Rendered with `Card:Header` and `Card:Title`                                                                                |
-| `subtitle`          | string?       | `null`  | Rendered with `Card:Header` and `Card:Subtitle`, under the title                                                            |
-| `text`              | string?       | `null`  | Rendered with `Card:Body`                                                                                                   |
-| `footer`            | string?       | `null`  | Rendered with `Card:Footer`                                                                                                 |
-| `tag`               | string        | `'div'` | <Since version="0.13" /> `div` `article` `section` `aside` `nav` `details`: the root element                                |
-| `href`              | string?       | `null`  | Renders an `<a href>` instead of the `tag` element                                                                          |
-| `tooltip`           | string?       | `null`  | <Since version="0.14" /> Tooltip text (`title`, `data-bs-toggle="tooltip"`) on the card, e.g. the hover hint of a link card |
+| Prop                | Type          | Default | Description                                                                                                                         |
+| ------------------- | ------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `size`              | string        | `'md'`  | `sm` `md` `lg`: the padding                                                                                                         |
+| `status`            | string?       | `null`  | Status border color, rendered with `Card:Status`: `primary` `secondary` `success` `danger` `warning` `info` `dark` `light`          |
+| `statusPosition`    | string        | `'top'` | `top` `bottom` `start`                                                                                                              |
+| `gradient`          | bool\|string? | `null`  | Gradient background: `true` for the default, a color as for `status`, or a preset (see above)                                       |
+| `gradientDirection` | string?       | `null`  | `start` `end` `bottom`: where the gradient starts                                                                                   |
+| `gradientAnimated`  | bool          | `false` | Slowly shifts the gradient (`card-gradient-animated`)                                                                               |
+| `dashed`            | bool          | `false` | Dashed border (`card-dashed`)                                                                                                       |
+| `borderless`        | bool          | `false` | No border on the card, its header and its footer (`card-borderless`)                                                                |
+| `transparent`       | bool          | `false` | No background and no shadow, a dashed border (`card-transparent`)                                                                   |
+| `stacked`           | bool          | `false` | Draws a second card behind this one (`card-stacked`)                                                                                |
+| `active`            | bool          | `false` | Marks the card as selected (`card-active`)                                                                                          |
+| `inactive`          | bool          | `false` | Dims the body and disables pointer events (`card-inactive`)                                                                         |
+| `rotate`            | string?       | `null`  | `start` `end` `left` `right`: tilts the card (`card-rotate-*`)                                                                      |
+| `link`              | bool\|string  | `false` | Hover effect for a link card: `true` (`card-link`), `pop` (`card-link-pop`) or `rotate` (`card-link-rotate`)                        |
+| `title`             | string?       | `null`  | Rendered with `Card:Header` and `Card:Title`                                                                                        |
+| `titleTag`          | string?       | `null`  | <Since version="0.18" /> `h1` to `h6` or `div`: the element of the title, the `tag` of `Card:Title` when set (`h3` otherwise)       |
+| `subtitle`          | string?       | `null`  | Rendered with `Card:Header` and `Card:Subtitle`, under the title                                                                    |
+| `text`              | string?       | `null`  | Rendered with `Card:Body`                                                                                                           |
+| `footer`            | string?       | `null`  | Rendered with `Card:Footer`                                                                                                         |
+| `tag`               | string        | `'div'` | <Since version="0.13" /> `div` `article` `section` `aside` `nav` `details` `form` `li` (<Since version="0.18" />): the root element |
+| `href`              | string?       | `null`  | Renders an `<a href>` instead of the `tag` element                                                                                  |
+| `tooltip`           | string?       | `null`  | <Since version="0.14" /> Tooltip text (`title`, `data-bs-toggle="tooltip"`) on the card, e.g. the hover hint of a link card         |
 
 Other attributes go to the root `<div class="card">` (or the `tag` element, or `<a>`).
 
@@ -205,7 +220,7 @@ Other attributes go to the root `<div class="card">` (or the `tag` element, or `
 | Component         | Renders                                                                            |
 | ----------------- | ---------------------------------------------------------------------------------- |
 | `Card:Header`     | `<div class="card-header">` (or `<header>`, `<summary>` with `tag`)                |
-| `Card:Title`      | `<h3 class="card-title">`                                                          |
+| `Card:Title`      | `<h3 class="card-title">`, or the `tag` element (<Since version="0.18" />)         |
 | `Card:Subtitle`   | `<div class="card-subtitle">`: small muted text under the title                    |
 | `Card:Actions`    | `<div class="card-actions">`: buttons or links at the end of the header            |
 | `Card:Body`       | `<div class="card-body">`                                                          |
@@ -223,11 +238,12 @@ Other attributes go to the root `<div class="card">` (or the `tag` element, or `
 
 `Card:Header`:
 
-| Prop       | Type    | Default | Description                                                                                                        |
-| ---------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
-| `title`    | string? | `null`  | Rendered with `Card:Title`                                                                                         |
-| `subtitle` | string? | `null`  | Rendered with `Card:Subtitle`; the title and the subtitle are then wrapped in a `<div>`                            |
-| `tag`      | string  | `'div'` | <Since version="0.13" /> `div` `header` `summary`: the element, `summary` for the toggle of a `tag="details"` card |
+| Prop       | Type    | Default | Description                                                                                                                   |
+| ---------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `title`    | string? | `null`  | Rendered with `Card:Title`                                                                                                    |
+| `titleTag` | string? | `null`  | <Since version="0.18" /> `h1` to `h6` or `div`: the element of the title, the `tag` of `Card:Title` when set (`h3` otherwise) |
+| `subtitle` | string? | `null`  | Rendered with `Card:Subtitle`; the title and the subtitle are then wrapped in a `<div>`                                       |
+| `tag`      | string  | `'div'` | <Since version="0.13" /> `div` `header` `summary`: the element, `summary` for the toggle of a `tag="details"` card            |
 
 Its children replace its `content` block, as before: `<twig:Tabler:Card:Header><twig:Tabler:Card:Title>…` still works.
 

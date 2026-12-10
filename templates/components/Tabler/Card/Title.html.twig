@@ -3,7 +3,17 @@
 
     Usage:
       <twig:Tabler:Card:Title>Card title</twig:Tabler:Card:Title>
+      <twig:Tabler:Card:Title tag="h2">…</twig:Tabler:Card:Title>
+
+    Props:
+      tag  — the element: h3 (default), another heading level (h1 to h6), or div when the title is
+             not a heading
 #}
 {% apply trim %}
-<h3{{ attributes.defaults({class: 'card-title'}) }}>{## The title. #}{%- block content %}{% endblock -%}</h3>
+{% props
+    ## 'h1'|'h2'|'h3'|'h4'|'h5'|'h6'|'div' The element: `h3` by default, another heading level to fit the outline of the page, or `div` when the title is not a heading.
+    tag = 'h3',
+%}
+
+<{{ tag }}{{ attributes.defaults({class: 'card-title'}) }}>{## The title. #}{%- block content %}{% endblock -%}</{{ tag }}>
 {% endapply ~%}

@@ -40,8 +40,7 @@
     check = false,
 %}
 
-<button type="button" class="{{ html_cva(base: 'dropdown-item', variants: {selected: {true: 'selected', false: ''}}).apply({selected: selected}, attributes.render('class')) }}" data-bs-value="{{ value }}"
-    {{- attributes.without('class', 'type').defaults({'aria-selected': selected ? 'true' : null}|filter(v => v is not null)) }}{% if disabled %} disabled{% endif %}>
+<button{{ attributes.without('class').defaults({type: 'button', class: html_cva(base: 'dropdown-item', variants: {selected: {true: 'selected', false: ''}}).apply({selected: selected}, attributes.render('class')), 'data-bs-value': value, 'aria-selected': selected ? 'true' : null}|filter(v => v is not null)) }}{% if disabled %} disabled{% endif %}>
     {## The item content: the `icon` indicator, the label or the label and the `description`, and the check mark. -#}
     {%- block content -%}
         {%- if icon is not null -%}

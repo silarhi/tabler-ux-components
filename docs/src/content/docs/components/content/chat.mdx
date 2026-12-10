@@ -4,6 +4,7 @@ description: A conversation shown as a column of message bubbles, with avatars, 
 ---
 
 import Example from '../../../../components/Example.astro'
+import Since from '@silarhi/docs-kit/components/Since.astro'
 
 A conversation: a support ticket thread, comments on an order, messages between team members.
 
@@ -23,6 +24,15 @@ no title line; without `avatar`, the row has no avatar column:
 
 The bubble column (`col col-lg-6`) fills the row next to the avatar, and half of the row from the `lg` breakpoint, as
 in Tabler. A long message wraps inside it.
+
+### Width
+
+<Since version="0.18" />
+
+`width` replaces the classes that size the bubble column after `col`: `col-lg-8` for wider bubbles, `''` for the
+whole row. `Chat` passes its own `width` to the messages it renders:
+
+<Example name="chat/width" />
 
 ## Avatars
 
@@ -67,21 +77,23 @@ sent a message. The avatar is a decorative background image with no text alterna
 
 `Chat`:
 
-| Prop       | Type   | Default | Description                                                                          |
-| ---------- | ------ | ------- | ------------------------------------------------------------------------------------ |
-| `messages` | array? | `null`  | Messages (`author`, `date`, `text`, `avatar`, `me`), rendered as `Chat:Message` rows |
+| Prop       | Type    | Default | Description                                                                                                               |
+| ---------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `messages` | array?  | `null`  | Messages (`author`, `date`, `text`, `avatar`, `me`), rendered as `Chat:Message` rows                                      |
+| `width`    | string? | `null`  | <Since version="0.18" /> Classes sizing the bubble column of each message, after `col`, passed to `Chat:Message` when set |
 
 Other attributes go to the root `<div class="chat">`.
 
 `Chat:Message`:
 
-| Prop     | Type    | Default | Description                                                     |
-| -------- | ------- | ------- | --------------------------------------------------------------- |
-| `author` | string? | `null`  | Sender name, passed to the bubble                               |
-| `date`   | string? | `null`  | Time of the message, passed to the bubble                       |
-| `text`   | string? | `null`  | Message text, passed to the bubble                              |
-| `avatar` | string? | `null`  | Sender avatar image URL                                         |
-| `me`     | bool    | `false` | Sent by the current user: tinted bubble, row aligned to the end |
+| Prop     | Type    | Default      | Description                                                                                    |
+| -------- | ------- | ------------ | ---------------------------------------------------------------------------------------------- |
+| `author` | string? | `null`       | Sender name, passed to the bubble                                                              |
+| `date`   | string? | `null`       | Time of the message, passed to the bubble                                                      |
+| `text`   | string? | `null`       | Message text, passed to the bubble                                                             |
+| `avatar` | string? | `null`       | Sender avatar image URL                                                                        |
+| `me`     | bool    | `false`      | Sent by the current user: tinted bubble, row aligned to the end                                |
+| `width`  | string  | `'col-lg-6'` | <Since version="0.18" /> Classes sizing the bubble column, after `col`; `''` for the whole row |
 
 Other attributes go to the root `<div>` of the row.
 

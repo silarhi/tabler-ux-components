@@ -3,7 +3,17 @@
 
     Usage:
       <twig:Tabler:Modal:Title>Modal title</twig:Tabler:Modal:Title>
+      <twig:Tabler:Modal:Title tag="h2">…</twig:Tabler:Modal:Title>
+
+    Props:
+      tag  — the element: h5 (default), another heading level (h1 to h6), or div when the title is
+             not a heading
 #}
 {% apply trim %}
-<h5{{ attributes.defaults({class: 'modal-title'}) }}>{## The title. #}{%- block content %}{% endblock -%}</h5>
+{% props
+    ## 'h1'|'h2'|'h3'|'h4'|'h5'|'h6'|'div' The element: `h5` by default, another heading level to fit the outline of the page, or `div` when the title is not a heading.
+    tag = 'h5',
+%}
+
+<{{ tag }}{{ attributes.defaults({class: 'modal-title'}) }}>{## The title. #}{%- block content %}{% endblock -%}</{{ tag }}>
 {% endapply ~%}

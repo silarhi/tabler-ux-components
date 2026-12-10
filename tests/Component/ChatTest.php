@@ -71,6 +71,34 @@ final class ChatTest extends ComponentTestCase
         );
     }
 
+    public function testMessageWidth(): void
+    {
+        self::assertHtmlSame(
+            '<div><div class="row align-items-end"><div class="col col-lg-8"><div class="chat-bubble"><div class="chat-bubble-body"><p>Hi</p></div></div></div></div></div>',
+            $this->renderComponent('<twig:Tabler:Chat:Message text="Hi" width="col-lg-8" />'),
+        );
+
+        self::assertHtmlSame(
+            '<div><div class="row align-items-end"><div class="col"><div class="chat-bubble"><div class="chat-bubble-body"><p>Hi</p></div></div></div></div></div>',
+            $this->renderComponent('<twig:Tabler:Chat:Message text="Hi" width="" />'),
+        );
+    }
+
+    public function testChatPassesTheWidthToItsMessages(): void
+    {
+        $html = $this->renderComponent(
+            '<twig:Tabler:Chat messages="{{ messages }}" width="col-md-10 col-lg-8" />',
+            ['messages' => [['text' => 'Hey!']]],
+        );
+
+        self::assertHtmlSame(
+            '<div class="chat"><div class="chat-bubbles"><div><div class="row align-items-end">'
+            . '<div class="col col-md-10 col-lg-8"><div class="chat-bubble"><div class="chat-bubble-body"><p>Hey!</p></div></div></div>'
+            . '</div></div></div></div>',
+            $html,
+        );
+    }
+
     public function testComposedBubble(): void
     {
         $html = $this->renderComponent(<<<TWIG

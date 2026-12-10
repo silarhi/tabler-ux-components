@@ -46,8 +46,10 @@
     },
 ) %}
 
-<button type="button" class="{{ toggle.apply({size: size ?? ''}, attributes.render('class')) }}" data-bs-toggle="combobox"
-    {{- attributes.without('class', 'type').defaults({
+<button{{ attributes.without('class').defaults({
+        type: 'button',
+        class: toggle.apply({size: size ?? ''}, attributes.render('class')),
+        'data-bs-toggle': 'combobox',
         id: id,
         'aria-label': label,
         'data-bs-placeholder': placeholder,

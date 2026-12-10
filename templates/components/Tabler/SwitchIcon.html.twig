@@ -53,7 +53,7 @@
     },
 ) %}
 
-<button type="button" class="{{ switch.apply({animation: animation ?? '', active: active, loading: loading}, attributes.render('class')) }}" data-bs-toggle="switch-icon" aria-pressed="{{ active ? 'true' : 'false' }}"{{ attributes.without('class', 'type').defaults({'aria-busy': loading ? 'true' : null}|filter(v => v is not null)) }}>
+<button{{ attributes.without('class').defaults({type: 'button', class: switch.apply({animation: animation ?? '', active: active, loading: loading}, attributes.render('class')), 'data-bs-toggle': 'switch-icon', 'aria-pressed': active ? 'true' : 'false', 'aria-busy': loading ? 'true' : null}|filter(v => v is not null)) }}>
     {## The whole button content: `a` and `b`; replace it to compose freely. -#}
     {% block content %}
         {## The first icon: `SwitchIcon:A` with a `Tabler:Icon` named `iconA`, when set. -#}

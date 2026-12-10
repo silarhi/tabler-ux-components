@@ -13,5 +13,5 @@
     {% set default_label = 'Close' %}
 {% endguard %}
 
-<button type="button"{{ attributes.defaults({class: 'btn-close', 'data-bs-dismiss': 'offcanvas', 'aria-label': default_label}) }}></button>
+<button{{ attributes.defaults({type: 'button', class: 'btn-close', 'data-bs-dismiss': 'offcanvas', 'aria-label': default_label}) }}></button>
 {% endapply ~%}

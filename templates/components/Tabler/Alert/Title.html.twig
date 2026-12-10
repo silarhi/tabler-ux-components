@@ -3,7 +3,17 @@
 
     Usage:
       <twig:Tabler:Alert:Title>Saved!</twig:Tabler:Alert:Title>
+      <twig:Tabler:Alert:Title tag="h2">…</twig:Tabler:Alert:Title>
+
+    Props:
+      tag  — the element: h4 (default), another heading level (h1 to h6), or div when the title is
+             not a heading
 #}
 {% apply trim %}
-<h4{{ attributes.defaults({class: 'alert-heading'}) }}>{## The title. #}{%- block content %}{% endblock -%}</h4>
+{% props
+    ## 'h1'|'h2'|'h3'|'h4'|'h5'|'h6'|'div' The element: `h4` by default, another heading level to fit the outline of the page, or `div` when the title is not a heading.
+    tag = 'h4',
+%}
+
+<{{ tag }}{{ attributes.defaults({class: 'alert-heading'}) }}>{## The title. #}{%- block content %}{% endblock -%}</{{ tag }}>
 {% endapply ~%}

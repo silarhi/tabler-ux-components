@@ -125,6 +125,18 @@ final class CardTest extends ComponentTestCase
             HTML, $html);
     }
 
+    public function testFormAndListItemTags(): void
+    {
+        self::assertHtmlSame(
+            '<form class="card" method="post" action="/account"><div class="card-body">Fields</div></form>',
+            $this->renderComponent('<twig:Tabler:Card tag="form" method="post" action="/account" text="Fields" />'),
+        );
+        self::assertHtmlSame(
+            '<li class="card"><div class="card-body">Item</div></li>',
+            $this->renderComponent('<twig:Tabler:Card tag="li" text="Item" />'),
+        );
+    }
+
     public function testHeaderTagIsNotInheritedFromTheCard(): void
     {
         $html = $this->renderComponent(<<<'TWIG'

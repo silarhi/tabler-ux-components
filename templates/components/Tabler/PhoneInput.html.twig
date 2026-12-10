@@ -71,8 +71,10 @@
     },
 ) %}
 
-<input type="tel" class="{{ input.apply({size: size ?? ''}, attributes.render('class')) }}" data-bs-toggle="phone-input"
-    {{- attributes.without('class', 'type').defaults({
+<input{{ attributes.without('class').defaults({
+        type: 'tel',
+        class: input.apply({size: size ?? ''}, attributes.render('class')),
+        'data-bs-toggle': 'phone-input',
         name: name,
         id: id,
         value: value,

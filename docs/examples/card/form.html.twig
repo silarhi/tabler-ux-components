@@ -1,0 +1,11 @@
+{# templates/account/edit.html.twig #}
+<twig:Tabler:Card tag="form" method="post" action="/account">
+    <twig:Tabler:Card:Header title="Account" />
+    <twig:Tabler:Card:Body>
+        <label class="form-label" for="account-email">Email</label>
+        <input type="email" class="form-control" id="account-email" name="email" value="jane@example.com">
+    </twig:Tabler:Card:Body>
+    <twig:Tabler:Card:Footer class="text-end">
+        <twig:Tabler:Button type="submit">Save</twig:Tabler:Button>
+    </twig:Tabler:Card:Footer>
+</twig:Tabler:Card>

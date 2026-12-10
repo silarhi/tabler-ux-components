@@ -20,6 +20,13 @@ breaking change with **BC break:** and says what to change. Then check:
 - the Tabler version on the front-end: a component added for a newer Tabler release says "Requires Tabler 1.7+" or
   "Requires Tabler 1.8+" on its page, and the others keep working with Tabler 1.6+.
 
+## From 0.17 to 0.18
+
+A `Button` with an `href` is no longer announced as a button when it is a real link: the `<a>` loses
+`role="button"`, except on a trigger (`modal`, `offcanvas`, `collapse`) and on a link that goes nowhere (no `href`,
+`#`, a `javascript:` URL). Add `role="button"` to a link whose script does something else than following it, and
+update the tests comparing the HTML of a button link. See [the link role](/components/actions/button/#the-link-role).
+
 ## From 0.16 to 0.17
 
 0.17 requires `symfony/ux-twig-component` 2.25.1+ or 3.x, and changes the HTML the components render in three ways,

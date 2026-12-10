@@ -1,5 +1,5 @@
 {#
-    Table sort — a sortable-looking header button, to put inside a <th> (`.table-sort`).
+    Table sort — a sortable-looking header button, to put inside a <th> (`.table-sort`), or a link with `href`.
 
     The classes only style the header; sorting itself is up to you (e.g. List.js
     reads `data-sort`, or a link/form that reloads the page sorted).
@@ -7,9 +7,13 @@
     Usage:
         <th><twig:Tabler:Table:Sort field="name" direction="asc">Name</twig:Tabler:Table:Sort></th>
 
+    A link reloading the page sorted:
+        <th><twig:Tabler:Table:Sort href="?sort=name&direction=desc" direction="asc">Name</twig:Tabler:Table:Sort></th>
+
     Props:
       field      — sort key, rendered as `data-sort`
       direction  — asc | desc: marks the current sort direction
+      href       — renders an <a href> instead of the <button>, for a link that reloads the page sorted
 #}
 {% apply trim %}
 {% props
@@ -17,6 +21,8 @@
     field = null,
     ## 'asc'|'desc'|null The current sort direction.
     direction = null,
+    ## string|null The URL of the page sorted by this column; renders an `<a href>` instead of a `<button>` when set.
+    href = null,
 %}
 
 {% set sort = html_cva(
@@ -26,7 +32,8 @@
     },
 ) %}
 
-<button type="button" class="{{ sort.apply({direction: direction ?? ''}, attributes.render('class')) }}"{{ attributes.without('class', 'type').defaults({'data-sort': field}|filter(v => v is not null)) }}>{## The header label. #}
+{% set element = href is not null ? 'a' : 'button' %}
+<{{ element }}{{ attributes.without('class', 'href').defaults({type: href is null ? 'button' : null, href: href, class: sort.apply({direction: direction ?? ''}, attributes.render('class')), 'data-sort': field}|filter(v => v is not null)) }}>{## The header label. #}
     {%- block content %}{% endblock -%}
-</button>
+</{{ element }}>
 {% endapply ~%}

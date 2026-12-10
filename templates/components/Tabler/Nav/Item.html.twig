@@ -12,6 +12,12 @@
       icon      — optional leading Tabler icon name (or ux-icons name, `lucide:house`), rendered with
                   <twig:Tabler:Icon> in a `.nav-link-icon`
       keep      — never moved into the More menu of an overflowing nav (nav-overflow-keep on the <li>, Tabler 1.7+)
+      listItem  — wrap the link in its <li class="nav-item"> (default); `false` in a Nav with `tag="nav"` or `div`
+
+    In a <nav> of plain links:
+        <twig:Tabler:Nav tag="nav">
+            <twig:Tabler:Nav:Item href="/" listItem="{{ false }}" active>Active</twig:Tabler:Nav:Item>
+        </twig:Tabler:Nav>
 #}
 {% apply trim %}
 {% props
@@ -25,6 +31,8 @@
     icon = null,
     ## bool Whether the item stays in the bar of an overflowing nav, never moved into its More menu (`nav-overflow-keep`).
     keep = false,
+    ## bool Whether to wrap the link in its `<li class="nav-item">`; `false` in a `Nav` whose `tag` is `nav` or `div`.
+    listItem = true,
 %}
 
 {% set link = html_cva(
@@ -35,11 +43,11 @@
     },
 ) %}
 
-<li class="{{ html_classes('nav-item', {'nav-overflow-keep': keep}) }}">
+{% if listItem %}<li class="{{ html_classes('nav-item', {'nav-overflow-keep': keep}) }}">{% endif %}
     <a class="{{ link.apply({active: active, disabled: disabled}, attributes.render('class')) }}"{{ attributes.without('class', 'href').defaults({href: href, 'aria-current': active ? 'page' : null, 'aria-disabled': disabled ? 'true' : null}|filter(v => v is not null)) }}>
         {%- if icon is not null -%}<span class="nav-link-icon"><twig:Tabler:Icon name="{{ icon }}" /></span>{%- endif -%}
         {## The link text, after the `icon`. -#}
         {%- block content %}{% endblock -%}
     </a>
-</li>
+{% if listItem %}</li>{% endif %}
 {% endapply ~%}

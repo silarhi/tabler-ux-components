@@ -16,14 +16,17 @@
         </twig:Tabler:Timeline:Event>
 
     Props (each mirrored by a same-named block rendering its sub-component):
-      title  — optional event heading; mirrored by the `title` block
-      time   — optional timestamp shown on the right; mirrored by the `time` block
-      text   — optional body text; mirrored by the `body` block
+      title     — optional event heading; mirrored by the `title` block
+      titleTag  — `tag` of Timeline:Event:Title when set: h1 to h6 or div (h4 otherwise)
+      time      — optional timestamp shown on the right; mirrored by the `time` block
+      text      — optional body text; mirrored by the `body` block
 #}
 {% apply trim %}
 {% props
     ## string|null The event heading, rendered with `Timeline:Event:Title`.
     title = null,
+    ## 'h1'|'h2'|'h3'|'h4'|'h5'|'h6'|'div'|null The element of the title, the `tag` of `Timeline:Event:Title`, when set (`h4` otherwise): another heading level to fit the outline of the page.
+    titleTag = null,
     ## string|null The timestamp shown on the right, rendered with `Timeline:Event:Time`.
     time = null,
     ## string|null The body text, rendered with `Timeline:Event:Body`.
@@ -43,7 +46,7 @@
                 {% endblock %}
                 {## The heading: `Timeline:Event:Title` with the `title` prop, when set. -#}
                 {% block title %}
-                    {%- if title is not null -%}<twig:Tabler:Timeline:Event:Title>{{ title }}</twig:Tabler:Timeline:Event:Title>{%- endif -%}
+                    {%- if title is not null -%}<twig:Tabler:Timeline:Event:Title {{ ...{tag: titleTag}|filter(v => v is not null) }}>{{ title }}</twig:Tabler:Timeline:Event:Title>{%- endif -%}
                 {% endblock %}
                 {## The body: `Timeline:Event:Body` with the `text` prop, when set. -#}
                 {% block body %}

@@ -20,7 +20,12 @@
     Props:
       pretitle  — small overline above the title; mirrored by the `pretitle` block
       title     — page title; mirrored by the `title` block
-      titleTag  — heading element of the title: h2 (default) | h1 | h3 | h4 | h5 | h6
+      titleTag  — heading element of the title, the `tag` of PageHeader:Title when set: h1 to h6 (h2 otherwise)
+      container — suffix of a `container-*` around the content (`xl`, `fluid`…), for a header placed
+                  outside the page container; none by default
+
+    In a layout whose header is not inside the page container:
+        <twig:Tabler:PageHeader title="Dashboard" titleTag="h1" container="xl" />
 #}
 {% apply trim %}
 {% props
@@ -28,11 +33,13 @@
     pretitle = null,
     ## string|null The page title, rendered with `PageHeader:Title`.
     title = null,
-    ## 'h1'|'h2'|'h3'|'h4'|'h5'|'h6' The heading element of the title, e.g. `h1` when it is the top-level heading of the page.
-    titleTag = 'h2',
+    ## 'h1'|'h2'|'h3'|'h4'|'h5'|'h6'|null The heading element of the title, the `tag` of `PageHeader:Title` when set (`h2` otherwise), e.g. `h1` when it is the top-level heading of the page.
+    titleTag = null,
+    ## 'sm'|'md'|'lg'|'xl'|'xxl'|'fluid'|'narrow'|'tight'|'slim'|null The suffix of a `container-*` around the content, for a header outside the page container; none by default.
+    container = null,
 %}
 
-<div{{ attributes.defaults({class: 'page-header d-print-none'}) }}>
+<div{{ attributes.defaults({class: 'page-header d-print-none'}) }}>{% if container is not null %}<div class="container-{{ container }}">{% endif ~%}
     {## The whole header row; replacing it drops the `pretitle` and `title` props. -#}
     {% block content %}
         <div class="row align-items-center">
@@ -43,12 +50,12 @@
                 {% endblock %}
                 {## The title: `PageHeader:Title` with the `title` prop, when set. -#}
                 {% block title %}
-                    {%- if title is not null -%}<twig:Tabler:PageHeader:Title tag="{{ titleTag }}">{{ title }}</twig:Tabler:PageHeader:Title>{%- endif -%}
+                    {%- if title is not null -%}<twig:Tabler:PageHeader:Title {{ ...{tag: titleTag}|filter(v => v is not null) }}>{{ title }}</twig:Tabler:PageHeader:Title>{%- endif -%}
                 {% endblock %}
             </div>
             {## The right-aligned actions, e.g. a `PageHeader:Actions`; empty by default. -#}
             {% block actions %}{% endblock %}
         </div>
     {% endblock %}
-</div>
+{% if container is not null %}</div>{% endif %}</div>
 {% endapply ~%}

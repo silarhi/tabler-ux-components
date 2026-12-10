@@ -15,6 +15,7 @@ namespace Silarhi\TablerUxComponents\Tests\Component;
 
 use DOMDocument;
 use DOMElement;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Silarhi\TablerUxComponents\Tests\ComponentTestCase;
 
 final class ButtonTest extends ComponentTestCase
@@ -30,7 +31,36 @@ final class ButtonTest extends ComponentTestCase
     {
         $html = $this->renderComponent('<twig:Tabler:Button href="/profile" variant="secondary">Profile</twig:Tabler:Button>');
 
-        self::assertHtmlSame('<a href="/profile" class="btn btn-secondary" role="button">Profile</a>', $html);
+        self::assertHtmlSame('<a href="/profile" class="btn btn-secondary">Profile</a>', $html);
+    }
+
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function linksActingAsButtons(): iterable
+    {
+        yield 'no href' => ['<twig:Tabler:Button tag="a">Open</twig:Tabler:Button>', '<a class="btn btn-primary" role="button">Open</a>'];
+        yield 'empty fragment' => ['<twig:Tabler:Button href="#">Open</twig:Tabler:Button>', '<a href="#" class="btn btn-primary" role="button">Open</a>'];
+        yield 'javascript URL' => ['<twig:Tabler:Button href="javascript:void(0)">Open</twig:Tabler:Button>', '<a href="javascript:void(0)" class="btn btn-primary" role="button">Open</a>'];
+        yield 'modal trigger' => ['<twig:Tabler:Button href="/users/new" modal="new-user">New</twig:Tabler:Button>', '<a href="/users/new" class="btn btn-primary" role="button" data-bs-toggle="modal" data-bs-target="#new-user" aria-controls="new-user">New</a>'];
+    }
+
+    #[DataProvider('linksActingAsButtons')]
+    public function testLinkActingAsAButtonHasTheButtonRole(string $template, string $expected): void
+    {
+        self::assertHtmlSame($expected, $this->renderComponent($template));
+    }
+
+    public function testNavigationLinkKeepsTheLinkRole(): void
+    {
+        self::assertHtmlSame(
+            '<a href="#billing" class="btn btn-primary">Billing</a>',
+            $this->renderComponent('<twig:Tabler:Button href="#billing">Billing</twig:Tabler:Button>'),
+        );
+        self::assertHtmlSame(
+            '<a href="/export" class="btn btn-primary" role="button">Export</a>',
+            $this->renderComponent('<twig:Tabler:Button href="/export" role="button">Export</twig:Tabler:Button>'),
+        );
     }
 
     public function testOutlineAppearance(): void
@@ -112,7 +142,7 @@ final class ButtonTest extends ComponentTestCase
             $this->renderComponent('<twig:Tabler:Button icon="plus">New user</twig:Tabler:Button>'),
         );
         self::assertHtmlSame(
-            '<a href="/next" class="btn" role="button">Next<i class="ti ti-arrow-right icon icon-end" aria-hidden="true"></i></a>',
+            '<a href="/next" class="btn">Next<i class="ti ti-arrow-right icon icon-end" aria-hidden="true"></i></a>',
             $this->renderComponent('<twig:Tabler:Button href="/next" variant="default" iconEnd="arrow-right">Next</twig:Tabler:Button>'),
         );
     }
@@ -259,7 +289,7 @@ final class ButtonTest extends ComponentTestCase
             $this->renderComponent('<twig:Tabler:Button tag="button" href="/save">Save</twig:Tabler:Button>'),
         );
         self::assertHtmlSame(
-            '<a href="/profile" class="btn disabled btn-primary" role="button" aria-disabled="true" tabindex="-1">Profile</a>',
+            '<a href="/profile" class="btn disabled btn-primary" aria-disabled="true" tabindex="-1">Profile</a>',
             $this->renderComponent('<twig:Tabler:Button tag="a" href="/profile" disabled>Profile</twig:Tabler:Button>'),
         );
     }

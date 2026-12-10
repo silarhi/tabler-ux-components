@@ -20,6 +20,7 @@
       id           — DOM id used by triggers
       placement    — start (default) | end | top | bottom
       title        — optional title; mirrored by the `header` block
+      titleTag     — `tag` of Offcanvas:Title when set: h1 to h6 or div (h5 otherwise)
       text         — optional body text; mirrored by the `body` block
       footer       — optional footer text; mirrored by the `footer` block
       dismissible  — show a close button in the header (default true)
@@ -35,6 +36,8 @@
     placement = 'start',
     ## string|null The title, rendered with `Offcanvas:Header` and `Offcanvas:Title`.
     title = null,
+    ## 'h1'|'h2'|'h3'|'h4'|'h5'|'h6'|'div'|null The element of the title, the `tag` of `Offcanvas:Title`, when set (`h5` otherwise): another heading level to fit the outline of the page.
+    titleTag = null,
     ## string|null The body text, rendered with `Offcanvas:Body`.
     text = null,
     ## string|null The footer text, rendered with `Offcanvas:Footer`.
@@ -69,7 +72,7 @@
         {## The header: `Offcanvas:Header` with the `title` and `dismissible` props, when `title` is set. -#}
         {% block header %}
             {%- if title is not null -%}
-                <twig:Tabler:Offcanvas:Header title="{{ title }}" dismissible="{{ dismissible }}" />
+                <twig:Tabler:Offcanvas:Header title="{{ title }}" {{ ...{titleTag: titleTag}|filter(v => v is not null) }} dismissible="{{ dismissible }}" />
             {%- endif -%}
         {% endblock %}
         {## The body: `Offcanvas:Body` with the `text` prop, when set. -#}

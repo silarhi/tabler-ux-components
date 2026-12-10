@@ -14,15 +14,15 @@
 
     Props:
       title        — mirrored by the `title` block
-      titleTag     — heading element of the title: h2 (default) | h1 | h3 | h4 | h5 | h6
+      titleTag     — heading element of the title, the `tag` of PageSection:Title when set: h1 to h6 (h2 otherwise)
       description  — mirrored by the `description` block
 #}
 {% apply trim %}
 {% props
     ## string|null The section title, rendered with `PageSection:Title`.
     title = null,
-    ## 'h1'|'h2'|'h3'|'h4'|'h5'|'h6' The heading element of the title, one level below the heading the section belongs to.
-    titleTag = 'h2',
+    ## 'h1'|'h2'|'h3'|'h4'|'h5'|'h6'|null The heading element of the title, the `tag` of `PageSection:Title` when set (`h2` otherwise), one level below the heading the section belongs to.
+    titleTag = null,
     ## string|null The description, rendered with `PageSection:Description`.
     description = null,
 %}
@@ -32,7 +32,7 @@
     {% block content %}
         {## The title: `PageSection:Title` with the `title` prop, when set. -#}
         {% block title %}
-            {%- if title is not null -%}<twig:Tabler:PageSection:Title tag="{{ titleTag }}">{{ title }}</twig:Tabler:PageSection:Title>{%- endif -%}
+            {%- if title is not null -%}<twig:Tabler:PageSection:Title {{ ...{tag: titleTag}|filter(v => v is not null) }}>{{ title }}</twig:Tabler:PageSection:Title>{%- endif -%}
         {% endblock %}
         {## The description: `PageSection:Description` with the `description` prop, when set. -#}
         {% block description %}

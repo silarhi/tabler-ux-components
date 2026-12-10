@@ -52,7 +52,7 @@
 {# the width goes first so a user `style` can still override it #}
 {% set style = [determinate ? 'width: ' ~ value ~ '%' : null, attributes.render('style')]|filter(v => v is not empty)|join('; ') %}
 
-<div class="{{ bar.apply({variant: variant, indeterminate: indeterminate, striped: striped and not animated, animated: animated ? true : false}, attributes.render('class')) }}" role="progressbar"{{ attributes.without('class', 'style').defaults({style: style ?: null, 'aria-valuenow': determinate ? value : null, 'aria-valuemin': determinate ? '0' : null, 'aria-valuemax': determinate ? '100' : null}|filter(v => v is not null)) }}>{## The bar content: the visually-hidden `label`, when set. #}
+<div{{ attributes.without('class', 'style').defaults({class: bar.apply({variant: variant, indeterminate: indeterminate, striped: striped and not animated, animated: animated ? true : false}, attributes.render('class')), role: 'progressbar', style: style ?: null, 'aria-valuenow': determinate ? value : null, 'aria-valuemin': determinate ? '0' : null, 'aria-valuemax': determinate ? '100' : null}|filter(v => v is not null)) }}>{## The bar content: the visually-hidden `label`, when set. #}
     {%- block content -%}
         {%- if label -%}<span class="visually-hidden">{{ label }}</span>{%- endif -%}
     {%- endblock -%}
