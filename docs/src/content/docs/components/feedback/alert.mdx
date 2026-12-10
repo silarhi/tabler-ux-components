@@ -56,16 +56,16 @@ when the title is not a heading; the `alert-heading` class keeps the look. Compo
 
 ## Props
 
-| Prop          | Type    | Default  | Description                                                                                          |
-| ------------- | ------- | -------- | ---------------------------------------------------------------------------------------------------- |
-| `variant`     | string  | `'info'` | `primary` `secondary` `success` `danger` `warning` `info`                                            |
-| `important`   | bool    | `false`  | Filled background (`alert-important`)                                                                |
-| `minor`       | bool    | `false`  | Plain border, no tinted background (`alert-minor`)                                                   |
-| `icon`        | string? | `null`   | Tabler icon or UX Icons name, rendered with `Tabler:Icon` inside `Alert:Icon`                        |
-| `title`       | string? | `null`   | Rendered with `Alert:Title`                                                                          |
-| `titleTag`    | string  | `'h4'`   | <Since version="0.18" /> `h1` to `h6` or `div`: the element of the title, the `tag` of `Alert:Title` |
-| `description` | string? | `null`   | Rendered with `Alert:Description`                                                                    |
-| `dismissible` | bool    | `false`  | Adds a close button (`Alert:Dismiss`)                                                                |
+| Prop          | Type    | Default  | Description                                                                                                                      |
+| ------------- | ------- | -------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `variant`     | string  | `'info'` | `primary` `secondary` `success` `danger` `warning` `info`                                                                        |
+| `important`   | bool    | `false`  | Filled background (`alert-important`)                                                                                            |
+| `minor`       | bool    | `false`  | Plain border, no tinted background (`alert-minor`)                                                                               |
+| `icon`        | string? | `null`   | Tabler icon or UX Icons name, rendered with `Tabler:Icon` inside `Alert:Icon`                                                    |
+| `title`       | string? | `null`   | Rendered with `Alert:Title`                                                                                                      |
+| `titleTag`    | string? | `null`   | <Since version=\"0.18\" /> `h1` to `h6` or `div`: the element of the title, the `tag` of `Alert:Title` when set (`h4` otherwise) |
+| `description` | string? | `null`   | Rendered with `Alert:Description`                                                                                                |
+| `dismissible` | bool    | `false`  | Adds a close button (`Alert:Dismiss`)                                                                                            |
 
 Other attributes go to the root `<div role="alert">`.
 

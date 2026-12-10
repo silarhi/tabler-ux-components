@@ -77,10 +77,10 @@ sent a message. The avatar is a decorative background image with no text alterna
 
 `Chat`:
 
-| Prop       | Type   | Default      | Description                                                                            |
-| ---------- | ------ | ------------ | -------------------------------------------------------------------------------------- |
-| `messages` | array? | `null`       | Messages (`author`, `date`, `text`, `avatar`, `me`), rendered as `Chat:Message` rows   |
-| `width`    | string | `'col-lg-6'` | <Since version="0.18" /> Classes sizing the bubble column of each message, after `col` |
+| Prop       | Type    | Default | Description                                                                                                               |
+| ---------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `messages` | array?  | `null`  | Messages (`author`, `date`, `text`, `avatar`, `me`), rendered as `Chat:Message` rows                                      |
+| `width`    | string? | `null`  | <Since version="0.18" /> Classes sizing the bubble column of each message, after `col`, passed to `Chat:Message` when set |
 
 Other attributes go to the root `<div class="chat">`.
 
