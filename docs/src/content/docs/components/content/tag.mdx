@@ -3,6 +3,7 @@ title: Tag
 description: A compact label with an optional icon, avatar, status dot or checkbox, a counter and a remove button.
 ---
 
+import Since from '@silarhi/docs-kit/components/Since.astro'
 import Example from '../../../../components/Example.astro'
 
 A small bordered label: an active filter, an assignee, a category on a ticket. Group tags with `Tag:List`, which
@@ -41,8 +42,8 @@ tag with `Tag:Check`, which takes any attribute of an `<input>`:
 
 <Example name="tag/selectable" />
 
-`Tag:Check` is always a checkbox: a `type` attribute is ignored. Give it an `aria-label`, since the tag text is not a
-`<label>` for it.
+`Tag:Check` is a checkbox (`type="radio"` makes it a radio, <Since version="0.18" />). Give it an `aria-label`, since
+the tag text is not a `<label>` for it.
 
 ## Composed
 

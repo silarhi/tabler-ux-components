@@ -18,7 +18,8 @@
     {% set default_label = 'Close' %}
 {% endguard %}
 
-<button type="button"{{ attributes.defaults({
+<button{{ attributes.defaults({
+    type: 'button',
     class: 'btn-close',
     'data-bs-dismiss': 'banner',
     'aria-label': default_label,

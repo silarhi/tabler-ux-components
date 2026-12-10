@@ -30,7 +30,7 @@
 ) %}
 
 {% set tag = href is not null ? 'a' : 'button' %}
-<{{ tag }}{{ attributes.without('class', 'href', 'type').defaults({href: href, type: href is null ? 'button' : null, class: upload.apply({size: size}, attributes.render('class'))}|filter(v => v is not null)) }}>{## The slot content: the `icon` and the `text`, each when set. -#}
+<{{ tag }}{{ attributes.without('class', 'href').defaults({href: href, type: href is null ? 'button' : null, class: upload.apply({size: size}, attributes.render('class'))}|filter(v => v is not null)) }}>{## The slot content: the `icon` and the `text`, each when set. -#}
     {%- block content -%}
         {%- if icon is not null -%}<twig:Tabler:Icon name="{{ icon }}" />{%- endif -%}
         {%- if text is not null -%}<span class="avatar-upload-text">{{ text }}</span>{%- endif -%}

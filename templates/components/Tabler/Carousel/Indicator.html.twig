@@ -33,7 +33,8 @@
 {%- set classes = html_classes({'ratio ratio-4x3': image is not null, active: active}, attributes.render('class') ?? '') -%}
 {#- the thumbnail goes first so a user `style` can still override it -#}
 {%- set style = [image is not null ? 'background-image: url(' ~ image ~ ')' : null, attributes.render('style')]|filter(v => v is not empty)|join('; ') -%}
-<button type="button"{{ attributes.without('class', 'style').defaults({
+<button{{ attributes.without('class', 'style').defaults({
+    type: 'button',
     'data-bs-target': target is not null ? '#' ~ target : null,
     'data-bs-slide-to': slideTo,
     'aria-label': default_label,

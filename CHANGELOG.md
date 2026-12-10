@@ -48,6 +48,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the component's) on `Accordion:Button`, `Card:Stamp`, `Dropdown:Toggle`, `Navbar:Toggler`, `NumberInput`,
   `NumberInput:Button`, `Progress:Bar`, `SegmentedControl:Item`, `Spinner`, `SwitchIcon`, `Tabs:Item`, `Tabs:Pane`
   and `Toast`: `role="presentation"` on a `Spinner`, `data-bs-toggle="offcanvas"` on a `Navbar:Toggler`.
+- A `type` you pass wins over the one a component without a `type` prop sets, instead of being ignored or rendered
+  twice: `type="submit"` on `Card:Btn`, `Combobox:Item` or a close button, `type="search"` on `Combobox:Search`,
+  `type="radio"` on `Tag:Check` or `Table:Check`.
 
 ## [0.17.0] - 2026-12-09
 

@@ -12,5 +12,5 @@
     {% set default_label = 'Remove' %}
 {% endguard %}
 
-<button type="button"{{ attributes.defaults({class: 'btn-close', 'aria-label': default_label}) }}></button>
+<button{{ attributes.defaults({type: 'button', class: 'btn-close', 'aria-label': default_label}) }}></button>
 {% endapply ~%}

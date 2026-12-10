@@ -35,7 +35,7 @@
     {% set default_label = 'Copy code' %}
 {% endguard %}
 
-<button type="button"{{ attributes.without('type').defaults({class: 'code-block-copy', 'aria-label': label ?? default_label, 'data-bs-toggle': 'clipboard', 'data-bs-target': target, 'data-bs-text': text}|filter(v => v is not null)) }}>
+<button{{ attributes.defaults({type: 'button', class: 'code-block-copy', 'aria-label': label ?? default_label, 'data-bs-toggle': 'clipboard', 'data-bs-target': target, 'data-bs-text': text}|filter(v => v is not null)) }}>
     {## The copy and check icons, shown before and after a copy. -#}
     {%- block content -%}
         <twig:Tabler:Icon name="copy" class="icon clipboard-label" />

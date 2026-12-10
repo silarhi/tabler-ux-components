@@ -33,7 +33,7 @@
 ) %}
 
 {% set element = href is not null ? 'a' : 'button' %}
-<{{ element }}{{ attributes.without('class', 'type', 'href').defaults({type: href is null ? 'button' : null, href: href, class: sort.apply({direction: direction ?? ''}, attributes.render('class')), 'data-sort': field}|filter(v => v is not null)) }}>{## The header label. #}
+<{{ element }}{{ attributes.without('class', 'href').defaults({type: href is null ? 'button' : null, href: href, class: sort.apply({direction: direction ?? ''}, attributes.render('class')), 'data-sort': field}|filter(v => v is not null)) }}>{## The header label. #}
     {%- block content %}{% endblock -%}
 </{{ element }}>
 {% endapply ~%}

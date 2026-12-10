@@ -28,8 +28,7 @@
     disabled = false,
 %}
 
-<input type="file" class="{{ html_cva(base: 'dropzone-input').apply({}, attributes.render('class')) }}"
-    {{- attributes.without('class', 'type').defaults({name: name, id: id, accept: accept}|filter(v => v is not null)) }}
+<input{{ attributes.without('class').defaults({type: 'file', class: html_cva(base: 'dropzone-input').apply({}, attributes.render('class')), name: name, id: id, accept: accept}|filter(v => v is not null)) }}
     {%- if multiple %} multiple{% endif %}
     {%- if required %} required{% endif %}
     {%- if disabled %} disabled{% endif %}>

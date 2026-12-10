@@ -90,7 +90,7 @@
 
 {% set classes = legend.apply({size: size, variant: variant ?? '', active: active, off: off}, attributes.render('class')) %}
 {% set tag = href is not null ? 'a' : (button ? 'button' : 'span') %}
-<{{ tag }}{{ attributes.without('class', 'href', 'type').defaults({href: href, type: href is null and button ? 'button' : null, class: classes}|filter(v => v is not null)) }}>{## The legend content: `dot`, `label` and `value`; replace it to compose freely. -#}
+<{{ tag }}{{ attributes.without('class', 'href').defaults({href: href, type: href is null and button ? 'button' : null, class: classes}|filter(v => v is not null)) }}>{## The legend content: `dot`, `label` and `value`; replace it to compose freely. -#}
     {%- block content -%}
         {## The colored marker: `Legend:Dot`. -#}
         {%- block dot -%}<twig:Tabler:Legend:Dot />{%- endblock %}

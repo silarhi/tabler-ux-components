@@ -99,7 +99,7 @@
 }, attributes.render('class')) %}
 {# with an `href`, the item is a link even when `button` is set #}
 {% set element = href is not null ? 'a' : (button ? 'button' : tag) %}
-<{{ element }}{{ attributes.without('class', 'href', 'type').defaults({
+<{{ element }}{{ attributes.without('class', 'href').defaults({
     href: not disabled ? href : null,
     type: element == 'button' ? 'button' : null,
     class: classes,
