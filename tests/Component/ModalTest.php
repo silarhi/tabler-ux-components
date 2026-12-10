@@ -121,6 +121,14 @@ final class ModalTest extends ComponentTestCase
             HTML, $html);
     }
 
+    public function testHeaderIsAForm(): void
+    {
+        self::assertHtmlSame(
+            '<form class="modal-header py-2" method="get" action="/search" role="search"><input type="search" name="q"><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></form>',
+            $this->renderComponent('<twig:Tabler:Modal:Header tag="form" class="py-2" method="get" action="/search" role="search"><input type="search" name="q"><twig:Tabler:Modal:Close /></twig:Tabler:Modal:Header>'),
+        );
+    }
+
     public function testComposedMode(): void
     {
         $html = $this->renderComponent(<<<TWIG

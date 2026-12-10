@@ -19,13 +19,22 @@
             <twig:Tabler:Modal:Close />
         </twig:Tabler:Modal:Header>
 
+    A search form as the header (`tag="form"`, its attributes on the header):
+        <twig:Tabler:Modal:Header tag="form" method="get" action="/search" role="search">
+            <input type="search" name="q" class="form-control" aria-label="Search">
+            <twig:Tabler:Modal:Close />
+        </twig:Tabler:Modal:Header>
+
     Props:
+      tag          — the element of the header: div (default) or form
       title        — optional title; mirrored by the `title` block
       titleTag     — `tag` of Modal:Title when set: h1 to h6 or div (h5 otherwise)
       dismissible  — add a close button (Modal:Close); mirrored by the `close` block (default true)
 #}
 {% apply trim %}
 {% props
+    ## 'div'|'form' The element of the header: `form` makes the header a form, e.g. the search field of a search modal.
+    tag = 'div',
     ## string|null The title, rendered with `Modal:Title`.
     title = null,
     ## 'h1'|'h2'|'h3'|'h4'|'h5'|'h6'|'div'|null The element of the title, the `tag` of `Modal:Title`, when set (`h5` otherwise): another heading level to fit the outline of the page.
@@ -34,7 +43,7 @@
     dismissible = true,
 %}
 
-<div{{ attributes.defaults({class: 'modal-header'}) }}>{## The header content: `title` and `close`; replace it to compose freely. #}
+<{{ tag }}{{ attributes.defaults({class: 'modal-header'}) }}>{## The header content: `title` and `close`; replace it to compose freely. #}
     {%- block content -%}
         {## The title: `Modal:Title` with the `title` prop, when set. -#}
         {% block title %}
@@ -45,5 +54,5 @@
             {%- if dismissible -%}<twig:Tabler:Modal:Close />{%- endif -%}
         {% endblock %}
     {%- endblock -%}
-</div>
+</{{ tag }}>
 {% endapply ~%}
