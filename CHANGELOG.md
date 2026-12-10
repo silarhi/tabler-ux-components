@@ -9,9 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- First stable release, with the same API as 0.19.0: from 1.0 on, the bundle's releases follow
+- First stable release, with the same API as 0.20.0: from 1.0 on, the bundle's releases follow
   [Semantic Versioning](https://semver.org/spec/v2.0.0.html), so a BC break waits for the next major release and a
   minor release only adds features.
+
+## [0.20.0] - 2026-12-10
+
+### Added
+
+- `Tooltip` renders a void `tag` (`input`, `img`, `br`…) without content or closing tag:
+  `<twig:Tabler:Tooltip tag="input" type="checkbox" class="form-check-input" title="Select all" />` puts the tooltip on
+  the checkbox itself.
+- `Modal:Header` takes a `tag` prop, `div` by default: `tag="form"` makes the header a form (`method` and `action` as
+  attributes), e.g. the search field of a search modal.
+- `Dropdown:Menu` takes a `tag` prop, `div` by default: `tag="ul"` renders Bootstrap's `<ul class="dropdown-menu">`, each
+  entry of `items` in an `<li>`; composed, wrap each item in an `<li>`.
 
 ## [0.19.0] - 2026-12-10
 
@@ -386,7 +398,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 First release: Tabler components as anonymous Symfony UX Twig Components (`<twig:Tabler:…>`), each with an all-in-one form driven by props and sub-components for fine-grained composition. Alert, Avatar, Badge, Breadcrumb, Button, Card, Carousel, Datagrid, Divider, Dropdown, Empty, Icon, Modal, Nav, Navbar, Offcanvas, PageHeader, Pagination, Placeholder, Popover, Progress, Prose, Ribbon, SegmentedControl, Spinner, Status, Step, SwitchIcon, Table, Tabs, Timeline, Toast, Tooltip and Tracking. Requires PHP 8.2+, Symfony 6.4 / 7.x / 8.x, Symfony UX Twig Component 2.21+ / 3.x and Twig 3.12+.
 
-[1.0.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.19.0...HEAD
+[1.0.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.20.0...HEAD
+[0.20.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.19.0...v0.20.0
 [0.19.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.18.0...v0.19.0
 [0.18.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.17.0...v0.18.0
 [0.17.0]: https://github.com/silarhi/tabler-ux-components/compare/v0.16.0...v0.17.0

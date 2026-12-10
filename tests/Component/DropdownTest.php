@@ -125,6 +125,28 @@ final class DropdownTest extends ComponentTestCase
         );
     }
 
+    public function testMenuAsAList(): void
+    {
+        self::assertHtmlSame(
+            '<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="switch">'
+            . '<li><div class="dropdown-header">Branches</div></li>'
+            . '<li><a href="/a" class="dropdown-item active">A</a></li>'
+            . '<li><div class="dropdown-divider"></div></li>'
+            . '<li><a href="/b" class="dropdown-item">B</a></li>'
+            . '</ul>',
+            $this->renderComponent('<twig:Tabler:Dropdown:Menu tag="ul" end="{{ true }}" aria-labelledby="switch" items="{{ items }}" />', ['items' => [
+                ['header' => 'Branches'],
+                ['label' => 'A', 'href' => '/a', 'active' => true],
+                ['divider' => true],
+                ['label' => 'B', 'href' => '/b'],
+            ]]),
+        );
+        self::assertHtmlSame(
+            '<ul class="dropdown-menu"><li class="d-flex"><a href="/a" class="dropdown-item">A</a></li></ul>',
+            $this->renderComponent('<twig:Tabler:Dropdown:Menu tag="ul"><li class="d-flex"><twig:Tabler:Dropdown:Item href="/a">A</twig:Tabler:Dropdown:Item></li></twig:Tabler:Dropdown:Menu>'),
+        );
+    }
+
     public function testAllInOneDefaults(): void
     {
         // Without `variant`, the toggle is a plain .btn; without `items`, there is no menu

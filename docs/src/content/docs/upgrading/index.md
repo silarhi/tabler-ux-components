@@ -5,7 +5,7 @@ description: How to move to a newer release of Tabler UX Components, and what ch
 
 Since 1.0, the bundle follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html): only a major release (2.0)
 can break compatibility, and `^1.0` takes every 1.x release. In 0.x, a minor release could, so Composer treated it as a
-major one: `^0.18` does not install 0.19. Require the new release to upgrade from 0.x:
+major one: `^0.19` does not install 0.20. Require the new release to upgrade from 0.x:
 
 ```bash
 composer require silarhi/tabler-ux-components:^1.0
@@ -21,9 +21,9 @@ breaking change with **BC break:** and says what to change. Then check:
 - the Tabler version on the front-end: a component added for a newer Tabler release says "Requires Tabler 1.7+" or
   "Requires Tabler 1.8+" on its page, and the others keep working with Tabler 1.6+.
 
-## From 0.19 to 1.0
+## From 0.20 to 1.0
 
-1.0 has the same components and markup as 0.19: change the constraint to `^1.0`, nothing else.
+1.0 has the same components and markup as 0.20: change the constraint to `^1.0`, nothing else.
 
 ## From 0.17 to 0.18
 

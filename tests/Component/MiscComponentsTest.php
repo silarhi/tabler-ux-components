@@ -72,6 +72,18 @@ final class MiscComponentsTest extends ComponentTestCase
         );
     }
 
+    public function testTooltipOnAVoidElement(): void
+    {
+        self::assertHtmlSame(
+            '<input data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Select all" type="checkbox" class="form-check-input">',
+            $this->renderComponent('<twig:Tabler:Tooltip tag="input" type="checkbox" class="form-check-input" title="Select all" />'),
+        );
+        self::assertHtmlSame(
+            '<img data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Logo" src="/logo.svg" alt="">',
+            $this->renderComponent('<twig:Tabler:Tooltip tag="img" src="/logo.svg" alt="" title="Logo">ignored</twig:Tabler:Tooltip>'),
+        );
+    }
+
     public function testPopover(): void
     {
         $html = $this->renderComponent('<twig:Tabler:Popover title="Heads up" content="Details here." placement="bottom">Click</twig:Tabler:Popover>');

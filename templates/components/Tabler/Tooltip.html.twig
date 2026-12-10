@@ -9,13 +9,16 @@
     On the target itself, with no wrapper (`tag` names the target's element, its attributes go on it):
         <twig:Tabler:Tooltip tag="a" href="/invoices/42" title="Paid on March 3">INV-0042</twig:Tabler:Tooltip>
 
+    A void element (input, img…) has no content and no closing tag:
+        <twig:Tabler:Tooltip tag="input" type="checkbox" class="form-check-input" title="Select all" />
+
     Requires Bootstrap's tooltip JS to be initialized.
 
     Props:
       title      — tooltip text
       placement  — top (default) | bottom | left | right
       tag        — the element carrying the tooltip: span (default), or the target's own element (a, button,
-                   abbr…) to make the tooltip element the target itself
+                   abbr, or a void element such as input) to make the tooltip element the target itself
 #}
 {% apply trim %}
 {% props
@@ -23,9 +26,15 @@
     title,
     ## 'top'|'bottom'|'left'|'right' Where the tooltip opens (`data-bs-placement`).
     placement = 'top',
-    ## string The element carrying the tooltip: a `span` wrapper, or the target's own element (`a`, `button`, `abbr`…) to make it the target, with no wrapper.
+    ## string The element carrying the tooltip: a `span` wrapper, or the target's own element (`a`, `button`, `abbr`, a void `input`…) to make it the target, with no wrapper.
     tag = 'span',
 %}
 
-<{{ tag }}{{ attributes.defaults({'data-bs-toggle': 'tooltip', 'data-bs-placement': placement, 'data-bs-title': title}) }}>{## The element the tooltip is attached to, or the content of the target when `tag` names it. #}{%- block content %}{% endblock -%}</{{ tag }}>
+{#- A void element (input, img…) takes no content and no closing tag -#}
+{% set void = tag in ['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr'] %}
+
+<{{ tag }}{{ attributes.defaults({'data-bs-toggle': 'tooltip', 'data-bs-placement': placement, 'data-bs-title': title}) }}>
+{%- if not void -%}
+    {## The element the tooltip is attached to, or the content of the target when `tag` names it; none for a void element. #}{%- block content %}{% endblock -%}</{{ tag }}>
+{%- endif %}
 {% endapply ~%}

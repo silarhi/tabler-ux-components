@@ -90,11 +90,12 @@ Other attributes go to the root `<div class="modal" tabindex="-1">`.
 
 `Modal:Header`:
 
-| Prop          | Type    | Default | Description                                                                                                                    |
-| ------------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `title`       | string? | `null`  | Rendered with `Modal:Title`                                                                                                    |
-| `titleTag`    | string? | `null`  | <Since version="0.18" /> `h1` to `h6` or `div`: the element of the title, the `tag` of `Modal:Title` when set (`h5` otherwise) |
-| `dismissible` | bool    | `true`  | Adds a close button (`Modal:Close`)                                                                                            |
+| Prop          | Type    | Default | Description                                                                                                                         |
+| ------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `tag`         | string  | `'div'` | <Since version="0.20" /> `div` or `form`: a form header, e.g. the search field of a search modal (`method`, `action` as attributes) |
+| `title`       | string? | `null`  | Rendered with `Modal:Title`                                                                                                         |
+| `titleTag`    | string? | `null`  | <Since version="0.18" /> `h1` to `h6` or `div`: the element of the title, the `tag` of `Modal:Title` when set (`h5` otherwise)      |
+| `dismissible` | bool    | `true`  | Adds a close button (`Modal:Close`)                                                                                                 |
 
 ## Blocks
 

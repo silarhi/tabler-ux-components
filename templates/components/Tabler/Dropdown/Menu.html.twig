@@ -15,7 +15,11 @@
             <twig:Tabler:Dropdown:Item href="/edit">Edit</twig:Tabler:Dropdown:Item>
         </twig:Tabler:Dropdown:Menu>
 
+    As a list (Bootstrap's `<ul class="dropdown-menu">`): `items` render in `<li>`; composed, wrap each item in a `<li>`:
+        <twig:Tabler:Dropdown:Menu tag="ul" items="{{ […] }}" />
+
     Props:
+      tag         — div (default) | ul: the root element; in a `ul`, each entry of `items` is in an `<li>`
       items       — optional array of entries, rendered with Dropdown:Item (with a Badge after the label when
                     `badge` is set), Dropdown:Divider and Dropdown:Header; mirrored by the `content` block
       end         — align the menu to the end (dropdown-menu-end)
@@ -28,6 +32,8 @@
 #}
 {% apply trim %}
 {% props
+    ## 'div'|'ul' The root element; in a `ul`, each entry of `items` is in an `<li>`.
+    tag = 'div',
     ## list<array{label?:string,href?:string,icon?:string,active?:bool,disabled?:bool,badge?:string|int,divider?:bool,header?:string}>|null The entries: links (`Dropdown:Item`), `{divider: true}` separators and `{header: '…'}` labels.
     items = null,
     ## bool Whether to align the menu to the end (`dropdown-menu-end`).
@@ -53,10 +59,13 @@
     },
 ) %}
 
-<div class="{{ menu.apply({end: end, arrow: arrow, dark: dark, scrollable: scrollable, card: card}, attributes.render('class')) }}"{{ attributes.without('class') }}>
+{% set list = tag == 'ul' %}
+
+<{{ tag }} class="{{ menu.apply({end: end, arrow: arrow, dark: dark, scrollable: scrollable, card: card}, attributes.render('class')) }}"{{ attributes.without('class') }}>
     {## The menu entries: a `Dropdown:Item`, `Dropdown:Divider` or `Dropdown:Header` for each entry of `items`. -#}
     {% block content %}
         {%- for entry in items ?? [] -%}
+            {%- if list %}<li>{% endif -%}
             {%- if entry.divider ?? false -%}
                 <twig:Tabler:Dropdown:Divider />
             {%- elseif entry.header is defined -%}
@@ -72,7 +81,8 @@
                     {%- if (entry.badge ?? null) is not null %} <twig:Tabler:Badge class="ms-auto">{{ entry.badge }}</twig:Tabler:Badge>{% endif -%}
                 </twig:Tabler:Dropdown:Item>
             {%- endif -%}
+            {%- if list %}</li>{% endif -%}
         {%- endfor -%}
     {% endblock %}
-</div>
+</{{ tag }}>
 {% endapply ~%}
