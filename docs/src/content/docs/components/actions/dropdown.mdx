@@ -3,6 +3,7 @@ title: Dropdown
 description: A toggle button that opens a menu of actions or links.
 ---
 
+import Since from '@silarhi/docs-kit/components/Since.astro'
 import Example from '../../../../components/Example.astro'
 
 A Bootstrap dropdown: a toggle and a menu of items. It needs `tabler.js`.
@@ -137,14 +138,15 @@ The toggle renders when `label` or `icon` is set, the menu when `items` is.
 
 ### Dropdown:Menu
 
-| Prop         | Type   | Default | Description                                                                                  |
-| ------------ | ------ | ------- | -------------------------------------------------------------------------------------------- |
-| `items`      | array? | `null`  | `{label, href?, icon?, active?, disabled?, badge?}`, `{divider: true}` or `{header}` entries |
-| `end`        | bool   | `false` | Aligns the menu to the end (`dropdown-menu-end`)                                             |
-| `arrow`      | bool   | `false` | Arrow pointing at the toggle (`dropdown-menu-arrow`)                                         |
-| `dark`       | bool   | `false` | Dark menu (`dropdown-menu-dark`)                                                             |
-| `scrollable` | bool   | `false` | Caps the height and scrolls (`dropdown-menu-scrollable`)                                     |
-| `card`       | bool   | `false` | Panel for rich content (`dropdown-menu-card`)                                                |
+| Prop         | Type   | Default | Description                                                                                                                     |
+| ------------ | ------ | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `tag`        | string | `'div'` | <Since version="0.20" /> `div` or `ul`: in a `ul`, each entry of `items` is in an `<li>`; composed, wrap each item in an `<li>` |
+| `items`      | array? | `null`  | `{label, href?, icon?, active?, disabled?, badge?}`, `{divider: true}` or `{header}` entries                                    |
+| `end`        | bool   | `false` | Aligns the menu to the end (`dropdown-menu-end`)                                                                                |
+| `arrow`      | bool   | `false` | Arrow pointing at the toggle (`dropdown-menu-arrow`)                                                                            |
+| `dark`       | bool   | `false` | Dark menu (`dropdown-menu-dark`)                                                                                                |
+| `scrollable` | bool   | `false` | Caps the height and scrolls (`dropdown-menu-scrollable`)                                                                        |
+| `card`       | bool   | `false` | Panel for rich content (`dropdown-menu-card`)                                                                                   |
 
 ### Dropdown:Item
 
