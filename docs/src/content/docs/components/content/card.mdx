@@ -205,7 +205,7 @@ when the title is not a heading; the `card-title` class keeps the look. Composed
 | `rotate`            | string?       | `null`  | `start` `end` `left` `right`: tilts the card (`card-rotate-*`)                                                                      |
 | `link`              | bool\|string  | `false` | Hover effect for a link card: `true` (`card-link`), `pop` (`card-link-pop`) or `rotate` (`card-link-rotate`)                        |
 | `title`             | string?       | `null`  | Rendered with `Card:Header` and `Card:Title`                                                                                        |
-| `titleTag`          | string?       | `null`  | <Since version=\"0.18\" /> `h1` to `h6` or `div`: the element of the title, the `tag` of `Card:Title` when set (`h3` otherwise)     |
+| `titleTag`          | string?       | `null`  | <Since version="0.18" /> `h1` to `h6` or `div`: the element of the title, the `tag` of `Card:Title` when set (`h3` otherwise)       |
 | `subtitle`          | string?       | `null`  | Rendered with `Card:Header` and `Card:Subtitle`, under the title                                                                    |
 | `text`              | string?       | `null`  | Rendered with `Card:Body`                                                                                                           |
 | `footer`            | string?       | `null`  | Rendered with `Card:Footer`                                                                                                         |
@@ -238,12 +238,12 @@ Other attributes go to the root `<div class="card">` (or the `tag` element, or `
 
 `Card:Header`:
 
-| Prop       | Type    | Default | Description                                                                                                                     |
-| ---------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `title`    | string? | `null`  | Rendered with `Card:Title`                                                                                                      |
-| `titleTag` | string? | `null`  | <Since version=\"0.18\" /> `h1` to `h6` or `div`: the element of the title, the `tag` of `Card:Title` when set (`h3` otherwise) |
-| `subtitle` | string? | `null`  | Rendered with `Card:Subtitle`; the title and the subtitle are then wrapped in a `<div>`                                         |
-| `tag`      | string  | `'div'` | <Since version="0.13" /> `div` `header` `summary`: the element, `summary` for the toggle of a `tag="details"` card              |
+| Prop       | Type    | Default | Description                                                                                                                   |
+| ---------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `title`    | string? | `null`  | Rendered with `Card:Title`                                                                                                    |
+| `titleTag` | string? | `null`  | <Since version="0.18" /> `h1` to `h6` or `div`: the element of the title, the `tag` of `Card:Title` when set (`h3` otherwise) |
+| `subtitle` | string? | `null`  | Rendered with `Card:Subtitle`; the title and the subtitle are then wrapped in a `<div>`                                       |
+| `tag`      | string  | `'div'` | <Since version="0.13" /> `div` `header` `summary`: the element, `summary` for the toggle of a `tag="details"` card            |
 
 Its children replace its `content` block, as before: `<twig:Tabler:Card:Header><twig:Tabler:Card:Title>…` still works.
 

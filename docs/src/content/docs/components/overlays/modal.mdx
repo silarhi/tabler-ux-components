@@ -58,20 +58,20 @@ when the title is not a heading; the `modal-title` class keeps the look. Compose
 
 ## Props
 
-| Prop             | Type    | Default | Description                                                                                                                      |
-| ---------------- | ------- | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `id`             | string? | `null`  | DOM id targeted by triggers (`data-bs-target="#id"`)                                                                             |
-| `size`           | string  | `'md'`  | `sm` `md` `lg` `xl` `full` (`modal-full-width`) `fullscreen` (`modal-fullscreen`)                                                |
-| `centered`       | bool    | `false` | Vertically centered dialog (`modal-dialog-centered`)                                                                             |
-| `scrollable`     | bool    | `false` | Scrolls the body instead of the page (`modal-dialog-scrollable`)                                                                 |
-| `status`         | string? | `null`  | Color of the status bar, rendered with `Modal:Status`                                                                            |
-| `title`          | string? | `null`  | Rendered with `Modal:Header` and `Modal:Title`                                                                                   |
-| `titleTag`       | string? | `null`  | <Since version=\"0.18\" /> `h1` to `h6` or `div`: the element of the title, the `tag` of `Modal:Title` when set (`h5` otherwise) |
-| `text`           | string? | `null`  | Rendered with `Modal:Body`                                                                                                       |
-| `footer`         | string? | `null`  | Rendered with `Modal:Footer`                                                                                                     |
-| `dismissible`    | bool    | `true`  | Close button in the header rendered from `title` (`Modal:Close`)                                                                 |
-| `staticBackdrop` | bool    | `false` | The backdrop and the Escape key do not close the modal                                                                           |
-| `blur`           | bool    | `false` | Blurs the page behind the backdrop (`modal-blur`)                                                                                |
+| Prop             | Type    | Default | Description                                                                                                                    |
+| ---------------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `id`             | string? | `null`  | DOM id targeted by triggers (`data-bs-target="#id"`)                                                                           |
+| `size`           | string  | `'md'`  | `sm` `md` `lg` `xl` `full` (`modal-full-width`) `fullscreen` (`modal-fullscreen`)                                              |
+| `centered`       | bool    | `false` | Vertically centered dialog (`modal-dialog-centered`)                                                                           |
+| `scrollable`     | bool    | `false` | Scrolls the body instead of the page (`modal-dialog-scrollable`)                                                               |
+| `status`         | string? | `null`  | Color of the status bar, rendered with `Modal:Status`                                                                          |
+| `title`          | string? | `null`  | Rendered with `Modal:Header` and `Modal:Title`                                                                                 |
+| `titleTag`       | string? | `null`  | <Since version="0.18" /> `h1` to `h6` or `div`: the element of the title, the `tag` of `Modal:Title` when set (`h5` otherwise) |
+| `text`           | string? | `null`  | Rendered with `Modal:Body`                                                                                                     |
+| `footer`         | string? | `null`  | Rendered with `Modal:Footer`                                                                                                   |
+| `dismissible`    | bool    | `true`  | Close button in the header rendered from `title` (`Modal:Close`)                                                               |
+| `staticBackdrop` | bool    | `false` | The backdrop and the Escape key do not close the modal                                                                         |
+| `blur`           | bool    | `false` | Blurs the page behind the backdrop (`modal-blur`)                                                                              |
 
 Other attributes go to the root `<div class="modal" tabindex="-1">`.
 
@@ -90,11 +90,11 @@ Other attributes go to the root `<div class="modal" tabindex="-1">`.
 
 `Modal:Header`:
 
-| Prop          | Type    | Default | Description                                                                                                                      |
-| ------------- | ------- | ------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| `title`       | string? | `null`  | Rendered with `Modal:Title`                                                                                                      |
-| `titleTag`    | string? | `null`  | <Since version=\"0.18\" /> `h1` to `h6` or `div`: the element of the title, the `tag` of `Modal:Title` when set (`h5` otherwise) |
-| `dismissible` | bool    | `true`  | Adds a close button (`Modal:Close`)                                                                                              |
+| Prop          | Type    | Default | Description                                                                                                                    |
+| ------------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `title`       | string? | `null`  | Rendered with `Modal:Title`                                                                                                    |
+| `titleTag`    | string? | `null`  | <Since version="0.18" /> `h1` to `h6` or `div`: the element of the title, the `tag` of `Modal:Title` when set (`h5` otherwise) |
+| `dismissible` | bool    | `true`  | Adds a close button (`Modal:Close`)                                                                                            |
 
 ## Blocks
 
