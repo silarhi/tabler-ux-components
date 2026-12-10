@@ -3,11 +3,11 @@ title: Upgrading
 description: How to move to a newer 0.x release of Tabler UX Components, and what changed in the last releases.
 ---
 
-While the bundle is in 0.x, a minor release may break compatibility, so Composer treats it as a major one: `^0.16` does
-not install 0.17. Require the new release to upgrade:
+While the bundle is in 0.x, a minor release may break compatibility, so Composer treats it as a major one: `^0.17` does
+not install 0.18. Require the new release to upgrade:
 
 ```bash
-composer require silarhi/tabler-ux-components:^0.17
+composer require silarhi/tabler-ux-components:^0.18
 ```
 
 Read the [CHANGELOG](https://github.com/silarhi/tabler-ux-components/blob/main/CHANGELOG.md) first: it starts each
