@@ -3,6 +3,7 @@ title: Empty
 description: An empty state for a list, a table or a search with nothing to show.
 ---
 
+import Since from '@silarhi/docs-kit/components/Since.astro'
 import Example from '../../../../components/Example.astro'
 
 An empty state: a list with no items yet, a search with no results.
@@ -34,13 +35,22 @@ Children replace the whole content, for rich text in the subtitle:
 
 <Example name="empty/composed" />
 
+## Heading level
+
+<Since version="0.19" />
+
+The title is a `<p>`. When the empty state is the page, a 404 page say, or a section of it, set `titleTag` to a
+heading level, `h1` to `h6`; the `empty-title` class keeps the look. Composed, give the element to `Empty:Title` with
+`tag`.
+
 ## Props
 
-| Prop       | Type    | Default | Description                                      |
-| ---------- | ------- | ------- | ------------------------------------------------ |
-| `title`    | string? | `null`  | Rendered with `Empty:Title`                      |
-| `subtitle` | string? | `null`  | Rendered with `Empty:Subtitle`                   |
-| `bordered` | bool    | `false` | Border around the empty state (`empty-bordered`) |
+| Prop       | Type    | Default | Description                                                                                                 |
+| ---------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------- |
+| `title`    | string? | `null`  | Rendered with `Empty:Title`                                                                                 |
+| `titleTag` | string? | `null`  | <Since version="0.19" /> `h1` to `h6`: the element of the title, the `tag` of `Empty:Title` (`p` otherwise) |
+| `subtitle` | string? | `null`  | Rendered with `Empty:Subtitle`                                                                              |
+| `bordered` | bool    | `false` | Border around the empty state (`empty-bordered`)                                                            |
 
 Other attributes go to the root `<div class="empty">`.
 
@@ -51,7 +61,7 @@ Other attributes go to the root `<div class="empty">`.
 | `Empty:Icon`     | `<div class="empty-icon">`: put any icon inside (Tabler Icons, SVG, ux-icons) |
 | `Empty:Header`   | `<div class="empty-header">`: a large text, such as an error code             |
 | `Empty:Img`      | `<div class="empty-img">`: put an illustration inside                         |
-| `Empty:Title`    | `<p class="empty-title">`                                                     |
+| `Empty:Title`    | `<p class="empty-title">`, or the `tag` element (<Since version="0.19" />)    |
 | `Empty:Subtitle` | `<p class="empty-subtitle text-secondary">`                                   |
 | `Empty:Action`   | `<div class="empty-action">`: buttons or links                                |
 

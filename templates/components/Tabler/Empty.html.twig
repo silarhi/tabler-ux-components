@@ -19,6 +19,7 @@
 
     Props:
       title     — mirrored by the `title` block
+      titleTag  — `tag` of Empty:Title when set: h1 to h6 (p otherwise)
       subtitle  — mirrored by the `subtitle` block
       bordered  — border around the empty state (empty-bordered)
 #}
@@ -26,6 +27,8 @@
 {% props
     ## string|null The title, rendered with `Empty:Title`.
     title = null,
+    ## 'p'|'h1'|'h2'|'h3'|'h4'|'h5'|'h6'|null The element of the title, the `tag` of `Empty:Title` when set (`p` otherwise), e.g. `h1` when the empty state is the page.
+    titleTag = null,
     ## string|null The subtitle, rendered with `Empty:Subtitle`.
     subtitle = null,
     ## bool Whether to draw a border around the empty state (`empty-bordered`).
@@ -39,7 +42,7 @@
         {% block icon %}{% endblock %}
         {## The title: `Empty:Title` with the `title` prop, when set. -#}
         {% block title %}
-            {%- if title is not null -%}<twig:Tabler:Empty:Title>{{ title }}</twig:Tabler:Empty:Title>{%- endif -%}
+            {%- if title is not null -%}<twig:Tabler:Empty:Title {{ ...{tag: titleTag}|filter(v => v is not null) }}>{{ title }}</twig:Tabler:Empty:Title>{%- endif -%}
         {% endblock %}
         {## The subtitle: `Empty:Subtitle` with the `subtitle` prop, when set. -#}
         {% block subtitle %}
