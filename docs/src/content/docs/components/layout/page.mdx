@@ -125,14 +125,14 @@ header, through the `header` block.
 
 ## Props
 
-| Prop        | Type    | Default | Description                                                                                        |
-| ----------- | ------- | ------- | -------------------------------------------------------------------------------------------------- |
-| `title`     | string? | `null`  | Page title, rendered with `PageHeader`                                                             |
-| `pretitle`  | string? | `null`  | Small overline above the title, rendered with `PageHeader`                                         |
-| `titleTag`  | string  | `'h2'`  | <Since version="0.17" /> `h1` to `h6`: the heading element of the title, forwarded to `PageHeader` |
-| `container` | string  | `'xl'`  | Suffix of the `container-*` of the header and the body                                             |
-| `fluid`     | bool    | `false` | Full-width containers in the whole page (`layout-fluid`)                                           |
-| `center`    | bool    | `false` | Centers the children of the page vertically (`page-center`), e.g. a sign-in card                   |
+| Prop        | Type    | Default | Description                                                                                                                  |
+| ----------- | ------- | ------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `title`     | string? | `null`  | Page title, rendered with `PageHeader`                                                                                       |
+| `pretitle`  | string? | `null`  | Small overline above the title, rendered with `PageHeader`                                                                   |
+| `titleTag`  | string? | `null`  | <Since version="0.17" /> `h1` to `h6`: the heading element of the title, forwarded to `PageHeader` when set (`h2` otherwise) |
+| `container` | string  | `'xl'`  | Suffix of the `container-*` of the header and the body                                                                       |
+| `fluid`     | bool    | `false` | Full-width containers in the whole page (`layout-fluid`)                                                                     |
+| `center`    | bool    | `false` | Centers the children of the page vertically (`page-center`), e.g. a sign-in card                                             |
 
 Other attributes go to the root `<div class="page">`.
 

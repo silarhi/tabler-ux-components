@@ -41,8 +41,8 @@
     Props:
       title      — page title, rendered with `PageHeader`
       pretitle   — small overline above the title, rendered with `PageHeader`
-      titleTag   — heading element of the title: h2 (default) | h1, the single top-level heading of
-                   the page | h3 | h4 | h5 | h6
+      titleTag   — heading element of the title, passed to PageHeader when set: h1, the single top-level
+                   heading of the page, to h6 (h2 otherwise)
       container  — container of the header and the body: xl (default) | sm | md | lg | xxl | fluid |
                    narrow | tight | slim
       fluid      — full-width containers in the whole page (layout-fluid)
@@ -55,8 +55,8 @@
     title = null,
     ## string|null The small overline above the title, rendered with `PageHeader`.
     pretitle = null,
-    ## 'h1'|'h2'|'h3'|'h4'|'h5'|'h6' The heading element of the title, e.g. `h1` when it is the top-level heading of the page.
-    titleTag = 'h2',
+    ## 'h1'|'h2'|'h3'|'h4'|'h5'|'h6'|null The heading element of the title, passed to `PageHeader` when set (`h2` otherwise), e.g. `h1` when it is the top-level heading of the page.
+    titleTag = null,
     ## 'sm'|'md'|'lg'|'xl'|'xxl'|'fluid'|'narrow'|'tight'|'slim' The suffix of the `container-*` around the header and the body.
     container = 'xl',
     ## bool Whether every container of the page spans the full width (`layout-fluid`).
@@ -85,7 +85,7 @@
             {% block header %}
                 {%- if title is not null or pretitle is not null or actions_html|trim is not empty -%}
                     <div class="container-{{ container }}">
-                        <twig:Tabler:PageHeader pretitle="{{ pretitle }}" title="{{ title }}" titleTag="{{ titleTag }}">
+                        <twig:Tabler:PageHeader pretitle="{{ pretitle }}" title="{{ title }}" {{ ...{titleTag: titleTag}|filter(v => v is not null) }}>
                             <twig:block name="actions">{{ actions_html }}</twig:block>
                         </twig:Tabler:PageHeader>
                     </div>

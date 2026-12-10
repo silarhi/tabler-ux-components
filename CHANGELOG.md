@@ -34,6 +34,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The `titleTag` of `Page`, `PageHeader` and `PageSection` defaults to `null`, which renders the same `<h2>`: the level
+  is only passed to the title when you set it, so an application template replacing `PageHeader:Title` or
+  `PageSection:Title` no longer receives a `tag="h2"` attribute.
 - **BC break:** a `Button` with `href` no longer gets `role="button"` when it is a real link: screen readers announced
   every link styled as a button as a button. The `<a>` keeps the role when it is a trigger (`modal`, `offcanvas`,
   `collapse`) or goes nowhere (no `href`, `#`, a `javascript:` URL). Pass `role="button"` to keep it on a link whose

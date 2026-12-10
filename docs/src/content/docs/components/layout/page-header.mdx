@@ -61,7 +61,7 @@ longer rendered. Rebuild the `.row` yourself, here to add an avatar next to the 
 | ----------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `pretitle`  | string? | `null`  | Rendered with `PageHeader:Pretitle`                                                                                                  |
 | `title`     | string? | `null`  | Rendered with `PageHeader:Title`                                                                                                     |
-| `titleTag`  | string  | `'h2'`  | <Since version="0.17" /> `h1` to `h6`: the heading element of the title, the `tag` of `PageHeader:Title`                             |
+| `titleTag`  | string? | `null`  | <Since version="0.17" /> `h1` to `h6`: the heading element of the title, the `tag` of `PageHeader:Title` when set (`h2` otherwise)   |
 | `container` | string? | `null`  | <Since version="0.18" /> `sm` `md` `lg` `xl` `xxl` `fluid` `narrow` `tight` `slim`: the suffix of a `container-*` around the content |
 
 Other attributes go to the root `<div class="page-header d-print-none">`.
