@@ -19,3 +19,4 @@
 /renovate.json export-ignore
 /tests export-ignore
 /pnpm-lock.yaml export-ignore
+/pnpm-workspace.yaml export-ignore
