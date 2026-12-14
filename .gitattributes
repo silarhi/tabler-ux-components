@@ -8,6 +8,7 @@
 /.prettierignore export-ignore
 /.prettierrc export-ignore
 /.twig-cs-fixer.php export-ignore
+/.claude export-ignore
 /CLAUDE.md export-ignore
 /CONTRIBUTING.md export-ignore
 /docs export-ignore
